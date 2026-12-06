@@ -26,7 +26,7 @@ theme = []
   pagerSize = 20
 
 [params]
-  description  = "Ingénieur OpenStack à Genève. Exploitation à grande échelle, images système, contributions en amont."
+  description  = "Architecte Cloud & DevOps à Genève. OpenStack à grande échelle, infrastructure as code, images système, contributions en amont."
   author       = "Kevin Allioli"
   # Overridden at build time via HUGO_PARAMS_BUILDCOMMIT.
   buildCommit  = "dev"
@@ -35,7 +35,7 @@ theme = []
   githubOrg    = "https://github.com/open-img-cloud"
   linkedin     = "https://www.linkedin.com/in/kevin-allioli"
   oicSite      = "https://openimages.cloud"
-  email        = "kevin@stackops.ch"
+  email        = "kevin@etik.com"
   repo         = "https://github.com/kallioli/kevinallioli.com"
 
 [markup]
@@ -123,7 +123,7 @@ theme = []
     weight       = 1
     title        = "Kevin Allioli"
     [languages.fr.params]
-      tagline = "Ingénieur OpenStack. Exploitation à grande échelle, images système, contributions en amont."
+      tagline = "Architecte Cloud & DevOps. OpenStack à grande échelle, infrastructure as code, images système."
       # Read by the language switch from the *other* site, so each language
       # states its own availability to the reader who wants that language.
       translationAvailable = "Cette page existe aussi en français."
@@ -163,8 +163,8 @@ theme = []
     weight       = 2
     title        = "Kevin Allioli"
     [languages.en.params]
-      description = "OpenStack engineer in Geneva. Operations at scale, system images, upstream contributions."
-      tagline = "OpenStack engineer. Operations at scale, system images, upstream contributions."
+      description = "Cloud & DevOps architect in Geneva. OpenStack at scale, infrastructure as code, system images, upstream contributions."
+      tagline = "Cloud & DevOps architect. OpenStack at scale, infrastructure as code, system images."
       translationAvailable = "This page is also available in English."
       translationMissing = "This page is not available in English yet. This link goes to the home page."
     [languages.en.markup.goldmark.extensions.typographer]

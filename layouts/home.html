@@ -55,9 +55,9 @@
     {{- range .Params.stats }}
     <div class="stat">
       {{- if eq .computed "upstream" }}
-      <b>{{ len $merged }}</b><span>{{ i18n "statUpstream" (dict "Open" (len $open)) }}</span>
+      <b data-count>{{ len $merged }}</b><span>{{ i18n "statUpstream" (dict "Open" (len $open)) }}</span>
       {{- else }}
-      <b>{{ .value }}</b><span>{{ .label }}</span>
+      <b data-count>{{ .value }}</b><span>{{ .label }}</span>
       {{- end }}
     </div>
     {{- end }}

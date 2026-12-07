@@ -1,39 +1,35 @@
 {{ define "main" }}
-<div class="prose-wrap">
-<article itemscope itemtype="https://schema.org/BlogPosting">
+<div class="wrap">
+<article class="article">
 
   <header class="article-header">
+    {{ partial "crumbs.html" . }}
     {{- with .Params.pillar }}<span class="key">{{ . }}</span>{{ end }}
-    <h1 itemprop="headline">{{ if .Draft }}<span class="draft-badge">{{ i18n "draftBadge" }}</span> {{ end }}{{ .Title }}</h1>
+    <h1>{{ if .Draft }}<span class="draft-badge">{{ i18n "draftBadge" }}</span> {{ end }}{{ .Title }}</h1>
     {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <div class="byline">
+      <span class="byline__who">
+        {{- with resources.Get "img/kevin.jpg" }}<img src="{{ (.Process "fill 64x64 webp q85").RelPermalink }}" width="32" height="32" alt="">{{ end -}}
+        <span>Kevin Allioli</span>
+      </span>
+      {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}"><span class="visually-hidden">{{ i18n "publishedOn" }} </span>{{ .Format "2006-01-02" }}</time>{{ end }}
+      <span>{{ .ReadingTime }} {{ i18n "readingTime" }}</span>
+      {{- with .Params.tags }}<span class="byline__tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+    </div>
   </header>
 
-  {{- /* The rail carries what the record knows about this page, then the
-         way through it. It stays in view while the argument scrolls. */}}
-  <div class="track">
-    <div class="track__rail track__rail--sticky">
-      <p class="meta article-record">
-        {{- with .Date }}
-        <time datetime="{{ .Format "2006-01-02" }}" itemprop="datePublished"><span class="visually-hidden">{{ i18n "publishedOn" }} </span>{{ .Format "2006-01-02" }}</time>
-        {{- end }}
-        <span>{{ .ReadingTime }} {{ i18n "readingTime" }}</span>
-        {{- with .Params.tags }}<span>{{ delimit . ", " }}</span>{{ end }}
-      </p>
-
-      {{- if and (ge (len .Fragments.Identifiers) 4) (not .Params.hideToc) }}
-      <nav class="toc" aria-labelledby="toc-title">
-        <h2 id="toc-title">{{ i18n "tableOfContents" }}</h2>
-        {{ .Fragments.ToHTML 2 3 false }}
-      </nav>
-      {{- end }}
-    </div>
-
-    <div class="track__body">
-      <div class="prose" itemprop="articleBody">
-        {{ .Content }}
-      </div>
+  {{- $toc := and (ge (len .Fragments.Identifiers) 4) (not .Params.hideToc) }}
+  <div class="article-body{{ if $toc }} article-body--toc{{ end }}">
+    {{- if $toc }}
+    <aside class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">{{ i18n "tableOfContents" }}</h2>
+      {{ .Fragments.ToHTML 2 3 false }}
+    </aside>
+    {{- end }}
+    <div>
+      <div class="prose">{{ .Content }}</div>
       <footer class="article-footer">
-        <p><a href="{{ (.Site.GetPage "/articles").RelPermalink }}">{{ i18n "backTo" }}</a></p>
+        <p><a href="{{ (.Site.GetPage "/articles").RelPermalink }}">← {{ i18n "backTo" }}</a></p>
       </footer>
     </div>
   </div>

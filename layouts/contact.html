@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-header">
+    {{ partial "crumbs.html" . }}
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="contact-page">
+    <div class="contact-page__form">{{ .Content }}</div>
+
+    <aside class="contact-page__aside" aria-label="{{ i18n "contactAside" }}">
+      <a class="contact-link" href="mailto:{{ .Site.Params.email }}">
+        <span class="contact-link__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg></span>
+        <span><small>e-mail</small><b>{{ .Site.Params.email }}</b></span>
+      </a>
+      <a class="contact-link" href="{{ .Site.Params.linkedin }}" rel="me">
+        <span class="contact-link__ico contact-link__ico--txt" aria-hidden="true">in</span>
+        <span><small>LinkedIn</small><b>kevin-allioli</b></span>
+      </a>
+      <a class="contact-link" href="{{ .Site.Params.github }}" rel="me">
+        <span class="contact-link__ico" aria-hidden="true">{{ partial "icon.html" "github" }}</span>
+        <span><small>GitHub</small><b>kallioli</b></span>
+      </a>
+      <a class="contact-link" href="{{ .Site.Params.gerrit }}" rel="me">
+        <span class="contact-link__ico" aria-hidden="true">{{ partial "icon.html" "openstack" }}</span>
+        <span><small>Gerrit OpenDev</small><b>kallioli</b></span>
+      </a>
+      {{- with .Params.facts }}
+      <dl class="contact-facts">
+        {{- range . }}<div><dt>{{ .key }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      </dl>
+      {{- end }}
+      {{- with .Site.Params.cvPDF }}
+      <a class="btn" href="{{ . }}" download hreflang="fr" type="application/pdf"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>{{ i18n "ctaCV" }}</a>
+      {{- end }}
+    </aside>
+  </div>
+</div>
+{{ end }}

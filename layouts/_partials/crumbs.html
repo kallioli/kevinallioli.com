@@ -1,0 +1,6 @@
+{{- /* A path-style breadcrumb, "~/section / page", in the mono voice of the
+       rest of the site. Shown above the title of section and page views. */ -}}
+<nav class="crumbs" aria-label="{{ i18n "breadcrumbLabel" }}">
+  {{- with .Parent }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">~/{{ path.Base .RelPermalink }}</a> <span aria-hidden="true">/</span> {{ end }}{{ end -}}
+  <span aria-current="page">{{ if .IsSection }}~/{{ path.Base .RelPermalink }}{{ else }}{{ path.Base .RelPermalink }}{{ end }}</span>
+</nav>

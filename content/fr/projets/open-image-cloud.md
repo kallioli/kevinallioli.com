@@ -4,7 +4,8 @@ title: "Open Image Cloud"
 type: projects
 weight: 10
 description: "Des images cloud pour OpenStack et Proxmox : builds reproductibles, signature cosign keyless, provenance embarquée dans chaque image."
-status: "Actif - huit distributions Linux, plus les amphores Octavia"
+status: "Actif depuis 2022 - plus de 35 images, 23 familles de systèmes"
+icons: [openstack, proxmox, rockylinux, debian, nixos, talos, freebsd, opnsense]
 facts:
   - key: "site"
     value: "openimages.cloud"
@@ -19,8 +20,8 @@ facts:
     value: "Apache-2.0 / MIT selon les dépôts"
   - key: "rôle"
     value: "Auteur et mainteneur"
-summary: "Images cloud prêtes à l'emploi pour OpenStack et Proxmox. Huit distributions Linux et les amphores Octavia alignées sur chaque version d'OpenStack. Construites sur GitHub Actions, signées avec cosign sans clé à conserver, livrées avec leur provenance dans un MANIFEST.json."
-tags: ["Alpine", "Alpaquita", "Amazon Linux", "Gentoo", "NixOS", "Oracle Linux", "Octavia"]
+summary: "Images cloud prêtes à l'emploi pour OpenStack et Proxmox. Distributions Linux, FreeBSD, Talos, Flatcar, OPNsense et images de service OpenStack (Octavia, Manila, Trove). Construites sur GitHub Actions, signées avec cosign sans clé à conserver, livrées avec leur provenance dans un MANIFEST.json."
+tags: ["Rocky Linux", "Debian", "Ubuntu", "NixOS", "FreeBSD", "Talos", "Flatcar", "OPNsense", "Octavia"]
 verify:
   command: |-
     cosign verify-blob alpine-3.23.4-uefi-x86_64.qcow2 \
@@ -37,9 +38,10 @@ links:
 ---
 
 Open Image Cloud publie des images cloud prêtes à l'emploi pour OpenStack
-et Proxmox. Huit distributions Linux (Alpaquita, Alpine, Amazon Linux 2 et
-2023, Gentoo, NixOS, Oracle Linux 9 et 10), plus les amphores Octavia
-alignées sur chaque version d'OpenStack.
+et Proxmox : plus de 35 images réparties en 23 familles. Dix-sept
+distributions Linux (d'AlmaLinux et Rocky Linux à NixOS, Talos et
+Flatcar), FreeBSD, OPNsense, une image de secours, et les images de
+service OpenStack : amphores Octavia, Manila et Trove.
 
 Ce qui distingue ces images des images officielles des distributions n'est
 pas leur contenu. C'est ce qu'on peut en dire avec certitude.

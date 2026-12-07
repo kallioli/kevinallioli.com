@@ -42,6 +42,14 @@ tiers, c'est lui annoncer chacune de vos visites.
 Pas d'analytics, pas de balise de suivi, pas de CDN externe, pas de
 bandeau de consentement, parce qu'il n'y a rien à consentir.
 
+Une seule exception, limitée à la page [Contact](/contact/) : elle
+charge le widget anti-robot Turnstile de Cloudflare, et le formulaire est
+envoyé à un Worker séparé, sur `contact.kevinallioli.com`, qui vérifie
+le jeton Turnstile puis me transmet le message par e-mail. Rien n'est
+stocké. Cette page a sa propre politique de sécurité, qui n'autorise que
+`challenges.cloudflare.com` en plus du domaine ; toutes les autres pages
+gardent la politique stricte décrite plus bas.
+
 ## JavaScript
 
 Une fonction, en ligne dans le `<head>`, qui lit une préférence de thème

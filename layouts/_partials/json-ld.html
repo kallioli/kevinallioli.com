@@ -4,9 +4,9 @@
       "@id" (printf "%s#person" .Site.Home.Permalink)
       "name" "Kevin Allioli"
       "url" .Site.Home.Permalink
-      "jobTitle" (cond (eq .Site.Language.Lang "fr") "Ingénieur OpenStack" "OpenStack engineer")
+      "jobTitle" (cond (eq .Site.Language.Lang "fr") "Architecte Cloud & DevOps" "Cloud & DevOps architect")
       "address" (dict "@type" "PostalAddress" "addressLocality" "Genève" "addressCountry" "CH")
-      "knowsAbout" (slice "OpenStack" "Cloud infrastructure" "Reproducible builds" "System images" "Supply chain security")
+      "knowsAbout" (slice "OpenStack" "Cloud infrastructure" "DevOps" "Infrastructure as code" "Ansible" "OpenTofu" "Proxmox" "Zabbix" "Model Context Protocol" "Reproducible builds" "System images" "Supply chain security")
       "sameAs" (slice $p.githubOrg $p.github $p.gerrit $p.linkedin $p.oicSite)
 -}}
 {{- $graph := slice $person -}}

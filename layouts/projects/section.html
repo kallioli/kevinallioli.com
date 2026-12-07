@@ -1,24 +1,91 @@
 {{ define "main" }}
-<div class="prose-wrap">
+<div class="wrap">
   <header class="page-header">
     <span class="key">{{ i18n "projectsKey" }}</span>
     <h1>{{ .Title }}</h1>
     {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
   </header>
   {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  {{- with .Pages.ByWeight }}
-  <div class="project-list">
-    {{- range . }}
-    <article class="project">
+
+  {{- $pages := .Pages.ByWeight }}
+  {{- with index $pages 0 }}
+  {{- /* The first project by weight gets the full width: its logos, its
+         facts and, when it has one, the command that verifies it. */}}
+  <article class="featured">
+    <div class="featured__main">
+      <span class="key">{{ i18n "featuredKey" }}</span>
       <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{- with .Params.status }}<p class="meta">{{ . }}</p>{{ end }}
-      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      <p class="lede">{{ .Params.summary | default .Description }}</p>
+      {{- with .Params.icons }}
+      <ul class="logo-row">{{ range . }}<li title="{{ . }}">{{ partial "icon.html" . }}</li>{{ end }}</ul>
+      {{- end }}
+      {{- with .Params.facts }}
+      <dl class="facts">
+        {{- range . }}
+        <div><dt>{{ .key }}</dt><dd>{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd></div>
+        {{- end }}
+      </dl>
+      {{- end }}
+    </div>
+    {{- with .Params.verify }}
+    <div class="term term--code">
+      <div class="term__bar"><span></span><span></span><span></span><b>{{ i18n "verifyTitle" }}</b></div>
+      <pre><code>{{ .command }}</code></pre>
+    </div>
+    {{- end }}
+  </article>
+  {{- end }}
+
+  {{- with after 1 $pages }}
+  <div class="cards cards--wide">
+    {{- range . }}
+    <article class="card project-card">
+      <div class="card__top">
+        <span class="meta">{{ .Params.status }}</span>
+        <span class="card__tiles">{{ range .Params.icons }}<span class="tile">{{ partial "icon.html" . }}</span>{{ end }}</span>
+      </div>
+      <h2 class="h3"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Description }}</p>
+      {{- with .Params.points }}
+      <ul class="ticks">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- end }}
       {{- with .Params.links }}
       <ul class="link-row">{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>
       {{- end }}
     </article>
     {{- end }}
   </div>
+  {{- end }}
+
+  {{- with .Params.tools }}
+  <section class="home-section" aria-labelledby="h-tools">
+    <div class="section-head"><h2 id="h-tools">{{ $.Params.toolsTitle }}</h2></div>
+    <div class="cards">
+      {{- range . }}
+      <article class="card">
+        <div class="card__top">
+          <span class="meta">{{ .meta }}</span>
+          <span class="card__tiles"><span class="tile">{{ partial "icon.html" .icon }}</span></span>
+        </div>
+        <h3 class="mono">{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <code class="cmd"><i>$ </i>{{ .cmd }}</code>
+        <a class="card__foot" href="{{ .url }}">{{ .link }} →</a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.homelab }}
+  <section class="home-section" aria-labelledby="h-homelab">
+    <div class="section-head"><h2 id="h-homelab">{{ $.Params.homelabTitle }}</h2></div>
+    <ul class="mini-list">
+      {{- range . }}
+      <li>{{ partial "icon.html" "homeassistant" }}<a class="mono" href="{{ .url }}">{{ .title }}</a><span>{{ .text }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
   {{- end }}
 </div>
 {{ end }}

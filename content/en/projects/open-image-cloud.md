@@ -4,7 +4,8 @@ type: projects
 translationKey: "oic"
 weight: 10
 description: "Cloud images for OpenStack and Proxmox: reproducible builds, keyless cosign signatures, provenance embedded in every image."
-status: "Active - eight Linux distributions, plus Octavia amphorae"
+status: "Active since 2022 - more than 35 images, 23 operating system families"
+icons: [openstack, proxmox, rockylinux, debian, nixos, talos, freebsd, opnsense]
 facts:
   - key: "site"
     value: "openimages.cloud"
@@ -19,8 +20,8 @@ facts:
     value: "Apache-2.0 / MIT depending on the repository"
   - key: "role"
     value: "Author and maintainer"
-summary: "Ready-to-use cloud images for OpenStack and Proxmox. Eight Linux distributions and the Octavia amphorae pinned to each OpenStack release. Built on GitHub Actions, signed with keyless cosign, shipped with their provenance in a MANIFEST.json."
-tags: ["Alpine", "Alpaquita", "Amazon Linux", "Gentoo", "NixOS", "Oracle Linux", "Octavia"]
+summary: "Ready-to-use cloud images for OpenStack and Proxmox. Linux distributions, FreeBSD, Talos, Flatcar, OPNsense and OpenStack service images (Octavia, Manila, Trove). Built on GitHub Actions, signed with keyless cosign, shipped with their provenance in a MANIFEST.json."
+tags: ["Rocky Linux", "Debian", "Ubuntu", "NixOS", "FreeBSD", "Talos", "Flatcar", "OPNsense", "Octavia"]
 verify:
   command: |-
     cosign verify-blob alpine-3.23.4-uefi-x86_64.qcow2 \
@@ -37,9 +38,10 @@ links:
 ---
 
 Open Image Cloud publishes ready-to-use cloud images for OpenStack and
-Proxmox. Eight Linux distributions (Alpaquita, Alpine, Amazon Linux 2 and
-2023, Gentoo, NixOS, Oracle Linux 9 and 10), plus Octavia amphorae pinned
-to each OpenStack release.
+Proxmox: more than 35 images across 23 families. Seventeen Linux
+distributions (from AlmaLinux and Rocky Linux to NixOS, Talos and
+Flatcar), FreeBSD, OPNsense, a rescue image, and the OpenStack service
+images: Octavia amphorae, Manila and Trove.
 
 What separates these images from a distribution's official ones is not
 their contents. It is what you can say about them with certainty.

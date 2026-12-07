@@ -37,6 +37,13 @@ your visits.
 No analytics, no tracking pixel, no external CDN, no consent banner,
 because there is nothing to consent to.
 
+One exception, confined to the [Contact](/en/contact/) page: it loads
+Cloudflare's Turnstile anti-bot widget, and the form posts to a separate
+Worker on `contact.kevinallioli.com` that checks the Turnstile token, then
+forwards the message to me by e-mail. Nothing is stored. That page has its
+own security policy, which allows only `challenges.cloudflare.com` on top
+of this domain; every other page keeps the strict policy described below.
+
 ## JavaScript
 
 One function, inline in the `<head>`, that reads a theme preference from

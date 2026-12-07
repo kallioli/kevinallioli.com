@@ -1,0 +1,15 @@
+{{- /* One project as a card, for the home page and the projects list. */ -}}
+<article class="card project-card">
+  <div class="card__top">
+    <span class="meta">{{ .Params.status }}</span>
+    <span class="card__tiles">{{ range first 2 (.Params.icons | default slice) }}<span class="tile">{{ partial "icon.html" . }}</span>{{ end }}</span>
+  </div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Description }}</p>
+  {{- with .Params.tags }}
+  <ul class="tags">{{ range first 4 . }}<li class="tag">{{ . }}</li>{{ end }}</ul>
+  {{- end }}
+  {{- with .Params.links }}{{ with index . 0 }}
+  <a class="card__foot" href="{{ .url }}">{{ .label }} →</a>
+  {{- end }}{{ end }}
+</article>

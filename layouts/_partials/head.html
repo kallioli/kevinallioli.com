@@ -10,6 +10,11 @@
 <meta name="robots" content="{{ . }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* The site mark: the same prompt-and-cursor monogram as the header. */}}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1220">
 
 {{- /* Styles. One stylesheet, fingerprinted, served from this origin. */ -}}
 {{- $css := resources.Get "scss/main.scss"

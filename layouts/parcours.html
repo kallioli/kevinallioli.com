@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-header">
+    <span class="key">{{ .Title }}</span>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+
+  {{- with .Params.jobs }}
+  <section class="split" aria-labelledby="h-jobs">
+    <h2 id="h-jobs">{{ $.Params.jobsTitle }}</h2>
+    <ol class="jobs">
+      {{- range . }}
+      <li class="job">
+        {{ partial "company-logo.html" (dict "key" .logo "initials" .initials) }}
+        <div class="job__body">
+          <div class="job__head">
+            <h3>{{ .role }}</h3>
+            <span class="tl__when">{{ .when }}</span>
+          </div>
+          <p class="meta">{{ .org }}</p>
+          {{- with .points }}<ul class="ticks">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          {{- with .tags }}<ul class="tags">{{ range . }}<li class="tag">{{ . }}</li>{{ end }}</ul>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <div class="cards cards--2">
+    {{- with .Params.edu }}
+    <section class="card" aria-labelledby="h-edu">
+      <h2 id="h-edu" class="h3">{{ $.Params.eduTitle }}</h2>
+      <ul class="edu">
+        {{- range . }}
+        <li><span class="tl__when">{{ .when }}</span><div><b>{{ .title }}</b><small>{{ .school }}</small></div></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- with .Params.langs }}
+    <section class="card" aria-labelledby="h-langs">
+      <h2 id="h-langs" class="h3">{{ $.Params.langsTitle }}</h2>
+      <ul class="langs">
+        {{- range . }}
+        <li>
+          <span><b>{{ .name }}</b><small>{{ .level }}</small></span>
+          <meter min="0" max="100" value="{{ .pct }}">{{ .pct }} %</meter>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</div>
+{{ end }}

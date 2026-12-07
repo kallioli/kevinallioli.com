@@ -1,0 +1,48 @@
+{{- /*
+  Contact form. A plain HTML POST to the Worker in workers/contact: no
+  script of ours, only the Turnstile widget, which /contact/ is allowed to
+  load by its own CSP in home.headers. The Worker answers with a redirect
+  to the thanks or error page.
+*/ -}}
+{{- $en := eq .Page.Language.Lang "en" -}}
+{{- $t := dict
+  "name" (cond $en "Name" "Nom")
+  "email" (cond $en "E-mail" "E-mail")
+  "company" (cond $en "Company" "Entreprise")
+  "optional" (cond $en "(optional)" "(facultatif)")
+  "topic" (cond $en "Subject" "Sujet")
+  "message" (cond $en "Message" "Message")
+  "send" (cond $en "Send" "Envoyer")
+  "privacy" (cond $en "No cookies, no tracking. Your message is sent to me by e-mail and stored nowhere else." "Ni cookie ni traceur. Votre message m'est transmis par e-mail, et il n'est conservé nulle part ailleurs.")
+  "honeypot" (cond $en "Leave this field empty" "Laissez ce champ vide")
+-}}
+{{- $topics := slice
+  (slice "projet" (cond $en "Infrastructure project" "Projet d'infrastructure"))
+  (slice "openstack" "OpenStack")
+  (slice "oic" "Open Image Cloud")
+  (slice "formation" (cond $en "Training" "Formation"))
+  (slice "autre" (cond $en "Other" "Autre"))
+-}}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<form class="contact-form" action="{{ site.Params.contactEndpoint }}" method="POST">
+  <input type="hidden" name="lang" value="{{ .Page.Language.Lang }}">
+  <div class="contact-form__row">
+    <label>{{ $t.name }}<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+    <label>{{ $t.email }}<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  </div>
+  <label><span>{{ $t.company }} <span class="contact-form__hint">{{ $t.optional }}</span></span><input name="company" type="text" autocomplete="organization" maxlength="120"></label>
+  <fieldset class="contact-form__topics">
+    <legend>{{ $t.topic }}</legend>
+    {{- range $i, $tp := $topics }}
+    <label class="contact-form__chip"><input type="radio" name="topic" value="{{ index $tp 0 }}"{{ if eq $i 0 }} checked{{ end }}><span>{{ index $tp 1 }}</span></label>
+    {{- end }}
+  </fieldset>
+  <label>{{ $t.message }}<textarea name="message" rows="7" minlength="10" maxlength="5000" required></textarea></label>
+  <label class="contact-form__trap" aria-hidden="true">{{ $t.honeypot }}<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+  <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstileSitekey }}" data-action="contact" data-language="{{ .Page.Language.Lang }}" data-theme="auto"></div>
+  <div class="contact-form__foot">
+    <p class="contact-form__hint">{{ $t.privacy }}</p>
+    <button class="btn btn--primary" type="submit">{{ $t.send }}</button>
+  </div>
+</form>
+<p class="contact-form__alt">{{ cond $en "Or write directly to" "Ou écrivez directement à" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>

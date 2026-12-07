@@ -33,7 +33,7 @@ jobs:
     initials: "SO"
     role: "Independent systems engineer"
     when: "12/2017 · present"
-    org: "StackOps · Saint-Julien-en-Genevois, France · alongside"
+    org: "StackOps · Geneva area · alongside"
     points:
       - "\"Sentinel\" monitoring platform (self-hosted Zabbix)"
       - "MCP servers connecting AI agents to infrastructure"

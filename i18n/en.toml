@@ -60,6 +60,10 @@ since = "since"
 footerHosted = "Hugo · hosted on Cloudflare · CC BY 4.0"
 registerSummary = "Summary"
 
+readMore = "Read more"
+readLess = "Show less"
+prev = "Previous"
+next = "Next"
 [contribSummary]
 other = "{{ .Merged }} changes merged upstream, {{ .Open }} in review, {{ .Reviewed }} reviews given on Horizon, openstacksdk and Keystone. The register lists every change with its Gerrit number and state, abandoned ones included."
 

@@ -1,0 +1,22 @@
+{{- /* The social card of a page, drawn at build time on a fixed base: the
+       section as a mono key, the title in Plex Sans Bold, the name and role
+       at the bottom. One card per page, cached by Hugo between builds, so a
+       new article gets its own without anyone opening an image editor.
+       Returns the processed image resource. */ -}}
+{{- $base := resources.Get "og/base.png" -}}
+{{- $bold := resources.Get "og/plex-sans-bold.ttf" -}}
+{{- $reg := resources.Get "og/plex-sans-regular.ttf" -}}
+{{- $mono := resources.Get "og/plex-mono-medium.ttf" -}}
+{{- $role := cond (eq .Site.Language.Lang "fr") "Architecte Cloud & DevOps · Genève" "Cloud & DevOps architect · Geneva" -}}
+{{- $key := "kevinallioli.com" -}}
+{{- if not .IsHome }}{{ with .Section }}{{ $key = printf "kevinallioli.com / %s" . }}{{ end }}{{ end -}}
+{{- $title := cond .IsHome (cond (eq .Site.Language.Lang "fr") "OpenStack à grande échelle, infrastructure as code, images système." "OpenStack at scale, infrastructure as code, system images.") .Title -}}
+{{- $size := cond (gt (len $title) 60) 54 64 -}}
+{{- $filters := slice
+      (images.Text $key (dict "font" $mono "color" "#6fd0f2" "size" 26 "x" 176 "y" 90))
+      (images.Text $title (dict "font" $bold "color" "#f2f6fa" "size" $size "linespacing" 10 "x" 72 "y" 190))
+      (images.Text "Kevin Allioli" (dict "font" $bold "color" "#f2f6fa" "size" 34 "x" 72 "y" 478))
+      (images.Text $role (dict "font" $reg "color" "#9fb0c3" "size" 26 "x" 72 "y" 528))
+-}}
+{{- $img := $base | images.Filter $filters -}}
+{{- return ($img.Process "jpg q85") -}}

@@ -1,6 +1,7 @@
 ---
 translationKey: "career"
 title: "Parcours"
+seoTitle: "Parcours et expérience"
 layout: "parcours"
 description: "Treize ans d'infrastructure, de l'architecture technique à l'exploitation d'OpenStack à grande échelle."
 jobsTitle: "Expérience"

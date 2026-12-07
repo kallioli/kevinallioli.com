@@ -3,6 +3,7 @@ translationKey: "contact-thanks"
 title: "Message envoyé"
 url: "/contact/merci/"
 description: "Votre message est bien parti."
+robots: "noindex"
 sitemap:
   disable: true
 ---

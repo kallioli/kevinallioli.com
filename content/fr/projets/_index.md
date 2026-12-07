@@ -2,7 +2,8 @@
 translationKey: "projects"
 title: "Projets"
 type: projects
-description: "Ce que je publie en open source, et pourquoi."
+description: "Projets open source de Kevin Allioli : images cloud signées pour OpenStack et Proxmox, proxy Zabbix pour Windows, serveurs MCP, outils en ligne de commande."
+seoTitle: "Projets open source"
 toolsTitle: "Outils"
 tools:
   - title: "zabctl"

@@ -35,6 +35,10 @@ jobs:
       register-changed: ${{ steps.refresh.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: Hugo reads each page's last-modified date from git
+          # (enableGitInfo), for the sitemap and the article schema.
+          fetch-depth: 0
 
       # Fetched before the build so that the build is what validates it: a
       # status Gerrit reports and the register layout does not handle fails

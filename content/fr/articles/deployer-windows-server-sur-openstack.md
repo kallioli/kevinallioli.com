@@ -2,7 +2,7 @@
 title: "Déployer Windows Server sur OpenStack"
 date: 2024-03-24
 draft: false
-description: "Déployer une instance Windows Server sur OpenStack, de la création de l'instance à la connexion RDP, en passant par la paire de clés qui chiffre le mot de passe administrateur."
+description: "Déployer Windows Server sur OpenStack : création de l'instance, paire de clés qui chiffre le mot de passe administrateur, puis connexion RDP."
 pillar: "Terrain OpenStack"
 tags: ["openstack", "windows", "tutoriel"]
 ---

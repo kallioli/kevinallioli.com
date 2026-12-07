@@ -99,6 +99,16 @@ theme = []
   notAlternative = true
   permalinkable  = false
 
+# RFC 9116. Built from a template so its Expires date moves forward with
+# every build instead of silently lapsing a year after it was written.
+[outputFormats.securitytxt]
+  mediaType      = "text/plain"
+  baseName       = "security"
+  path           = ".well-known"
+  isPlainText    = true
+  notAlternative = true
+  permalinkable  = false
+
 [services.rss]
   limit = 30
 

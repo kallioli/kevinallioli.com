@@ -1,0 +1,7 @@
+{{- /* RFC 9116. Expires must be under a year away; the nightly build keeps
+       it at about eleven months. */ -}}
+Contact: mailto:{{ .Site.Params.email }}
+Contact: {{ absURL "contact/" }}
+Expires: {{ (now.UTC.AddDate 0 11 0).Format "2006-01-02T15:04:05Z" }}
+Preferred-Languages: fr, en
+Canonical: {{ absURL ".well-known/security.txt" }}

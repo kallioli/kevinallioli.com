@@ -59,4 +59,8 @@ location=$(curl -sSI "$www/articles/" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p
 feed=$(curl -sS "$base/index.xml")
 [[ "${feed:0:5}" == "<?xml" ]] || fail "the feed at $base/index.xml is not XML"
 
+# A dotted directory is the first thing a packaging step leaves out.
+sec=$(curl -sS "$base/.well-known/security.txt")
+[[ "$sec" == *"Contact: mailto:"* ]] || fail "$base/.well-known/security.txt is missing or has no Contact line"
+
 echo "smoke-test: ok, $base serves the built headers and www redirects to it"

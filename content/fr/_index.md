@@ -140,5 +140,5 @@ recos:
       Un plaisir d’avoir travaillé avec Kevin, ce fut une riche expérience
 seekingTitle: "Échangeons."
 seeking: "Architecture cloud, OpenStack, automatisation, images système ou outillage IA pour l'exploitation : si le sujet vous parle, écrivez-moi."
-outputs: ["html", "rss", "headers", "redirects"]
+outputs: ["html", "rss", "headers", "redirects", "securitytxt"]
 ---

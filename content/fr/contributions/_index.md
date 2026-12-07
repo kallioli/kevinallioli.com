@@ -3,6 +3,15 @@ translationKey: "contributions"
 title: "Contributions"
 description: "Le registre de mes changements en amont d'OpenStack, avec leur numéro Gerrit, leur état et un lien vers chaque revue."
 note: "Ce registre est régénéré depuis l'API Gerrit d'OpenDev par un script du dépôt. Il liste tout : les changements mergés, ceux en revue, et ceux qui ont été abandonnés. Un correctif abandonné veut souvent dire qu'on avait mal posé le problème, ou qu'une meilleure solution existait déjà. C'est une information, pas une tache."
+heading: "Registre des contributions OpenStack"
+highlightsTitle: "Points marquants"
+highlights:
+  - key: "sécurité"
+    changes: [1002877, 1002891, 1005130]
+  - key: "modernisation"
+    changes: [1002869, 1002871, 1012534]
+  - key: "openstacksdk"
+    changes: [984963]
 ---
 
 Je contribue à OpenStack sous le compte Gerrit `kallioli`. C'est récent :

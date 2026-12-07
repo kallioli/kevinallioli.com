@@ -1,19 +1,25 @@
 {{ define "main" }}
-<div class="prose-wrap">
-  <header class="page-header">
-    <span class="key">HTTP 404</span>
-    <h1>{{ i18n "pageNotFound" }}</h1>
-    <p class="lede">{{ i18n "pageNotFoundBody" }}</p>
-  </header>
-  <nav aria-label="{{ i18n "mainNav" }}">
-    <ul class="index-list">
-      {{- range .Site.Menus.main }}
-      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-      {{- end }}
-      {{- range .Site.Menus.footer }}
-      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-      {{- end }}
-    </ul>
-  </nav>
+<div class="wrap">
+  <section class="notfound" aria-labelledby="h-404">
+    <div class="term" aria-hidden="true">
+      <div class="term__bar"><span></span><span></span><span></span><b>kevin@geneva: ~</b></div>
+      <div class="term__body">
+        <p><i>$ </i>curl -I https://kevinallioli.com/…</p>
+        <p><em>HTTP/2 404</em></p>
+        <p><i>$ </i>cd ~ <span class="term__cursor"></span></p>
+      </div>
+    </div>
+    <div>
+      <span class="key">HTTP 404</span>
+      <h1 id="h-404">{{ i18n "pageNotFound" }}</h1>
+      <p class="lede">{{ i18n "pageNotFoundBody" }}</p>
+      <div class="cta"><a class="btn btn--primary" href="{{ .Site.Home.RelPermalink }}">{{ i18n "home404" }}</a></div>
+      <nav aria-label="{{ i18n "mainNav" }}">
+        <ul class="link-row notfound__links">
+          {{- range .Site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+        </ul>
+      </nav>
+    </div>
+  </section>
 </div>
 {{ end }}

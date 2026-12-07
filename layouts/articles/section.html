@@ -1,18 +1,52 @@
 {{ define "main" }}
-<div class="prose-wrap">
+<div class="wrap">
   <header class="page-header">
-    <span class="key">{{ i18n "articlesKey" }}</span>
-    <h1>{{ .Title }}</h1>
+    {{ partial "crumbs.html" . }}
+    <h1>{{ .Params.heading | default .Title }}</h1>
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
   </header>
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with .Content }}<div class="prose prose--capped">{{ . }}</div>{{ end }}
+
   {{- $pages := .RegularPages.ByDate.Reverse }}
-  {{- if $pages }}
-  <ul class="entry-list">
-    {{- range $pages }}{{ partial "entry.html" (dict "page" . "level" 2) }}{{ end }}
-  </ul>
-  {{- else }}
-  <p class="empty-state">{{ i18n "noArticles" }}</p>
+  {{- with index $pages 0 }}
+  {{- /* The latest piece gets the width, with what it is about in the
+         record voice beside it. */}}
+  <a class="featured featured--link" href="{{ .RelPermalink }}">
+    <div class="featured__main">
+      <span class="key">{{ i18n "latestArticle" }}{{ with .Params.pillar }} · {{ . }}{{ end }}</span>
+      <h2>{{ if .Draft }}<span class="draft-badge">{{ i18n "draftBadge" }}</span> {{ end }}{{ .Title }}</h2>
+      {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+      <span class="featured__go">{{ i18n "readArticle" }} →</span>
+    </div>
+    <dl class="term term--facts">
+      <div class="term__bar"><span></span><span></span><span></span><b>{{ path.Base .RelPermalink }}.md</b></div>
+      <div><dt>date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd></div>
+      <div><dt>read</dt><dd>{{ .ReadingTime }} min</dd></div>
+      {{- with .Params.tags }}<div><dt>tags</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+    </dl>
+  </a>
   {{- end }}
+
+  {{- with after 1 $pages }}
+  <section class="home-section" aria-labelledby="h-all">
+    <div class="section-head"><h2 id="h-all">{{ i18n "allArticlesTitle" }}</h2></div>
+    <ul class="article-list">
+      {{- range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="article-list__body">
+            <span class="article-list__title">{{ if .Draft }}<span class="draft-badge">{{ i18n "draftBadge" }}</span> {{ end }}{{ .Title }}</span>
+            {{- with .Description }}<span class="article-list__text">{{ . }}</span>{{ end }}
+            {{- with .Params.tags }}<span class="article-list__tags">{{ range first 4 . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+          </span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- if not $pages }}<p class="empty-state">{{ i18n "noArticles" }}</p>{{ end }}
 </div>
 {{ end }}

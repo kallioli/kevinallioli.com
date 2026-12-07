@@ -1,14 +1,48 @@
 {{ define "main" }}
 {{- $d := hugo.Data.contributions }}
 <div class="wrap">
+  {{- $merged := where $d.authored "status" "MERGED" }}
+  {{- $open := where $d.authored "status" "NEW" }}
+  {{- $abandoned := where $d.authored "status" "ABANDONED" }}
   <header class="page-header">
-    <span class="key">{{ i18n "upstreamTitle" }}</span>
-    <h1>{{ .Title }}</h1>
+    {{ partial "crumbs.html" . }}
+    <h1>{{ .Params.heading | default .Title }}</h1>
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
-    <p class="meta"><a href="{{ $d.profile }}">{{ i18n "gerritProfile" }}: review.opendev.org/q/owner:kallioli</a></p>
+    <p class="live-note"><span aria-hidden="true">●</span> {{ i18n "registerSource" }} · <a href="{{ $d.profile }}">owner:kallioli</a></p>
   </header>
 
-  {{ with .Content }}<div class="prose prose--capped">{{ . }}</div>{{ end }}
+  {{- /* The four numbers, each a way into its table. */}}
+  <section class="stats" aria-label="{{ i18n "registerSummary" }}">
+    <a class="stat" href="#reg-merged"><b data-count>{{ len $merged }}</b><span>{{ i18n "registerSummaryMerged" }}</span></a>
+    <a class="stat" href="#reg-new"><b data-count>{{ len $open }}</b><span>{{ i18n "registerSummaryOpen" }}</span></a>
+    <a class="stat" href="#reg-reviewed"><b data-count>{{ len $d.reviewed }}</b><span>{{ i18n "registerSummaryReviewed" }}</span></a>
+    <a class="stat" href="#reg-abandoned"><b data-count>{{ len $abandoned }}</b><span>{{ i18n "registerSummaryAbandoned" }}</span></a>
+  </section>
+
+  {{- with .Params.highlights }}
+  {{- /* Chosen by number in the front matter, read from the data: the
+         state shown is always the register's, never a copy of it. */}}
+  <section class="home-section" aria-labelledby="h-hl">
+    <div class="section-head"><h2 id="h-hl">{{ $.Params.highlightsTitle }}</h2></div>
+    <div class="cards">
+      {{- range . }}
+      <div class="card">
+        <span class="key">{{ .key }}</span>
+        <ul class="hl-list">
+          {{- range .changes }}
+          {{- $n := . }}
+          {{- range where $d.authored "number" $n }}
+          <li><a class="mono" href="{{ .url }}">{{ .number }}</a> <span>{{ .subject }}</span> {{ partial "state-pill.html" .status }}</li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{ with .Content }}<div class="prose prose--capped registry-intro">{{ . }}</div>{{ end }}
 
   {{- $groups := slice
       (dict "key" "MERGED"    "label" (i18n "contributionsMerged")    "class" "merged")

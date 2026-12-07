@@ -1,7 +1,7 @@
 ---
 title: "About"
 translationKey: "about"
-description: "Cloud & DevOps architect in Geneva. Thirteen years of infrastructure, five of them running OpenStack past 5,000 servers, signed cloud images and open source tooling."
+description: "Cloud & DevOps architect in Geneva: thirteen years of infrastructure, OpenStack past 5,000 servers, signed cloud images and open source tooling."
 ---
 
 I am a Cloud & DevOps architect. For thirteen years I have designed, built

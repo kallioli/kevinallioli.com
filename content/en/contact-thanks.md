@@ -3,6 +3,7 @@ title: "Message sent"
 translationKey: "contact-thanks"
 url: "/en/contact/thanks/"
 description: "Your message is on its way."
+robots: "noindex"
 sitemap:
   disable: true
 ---

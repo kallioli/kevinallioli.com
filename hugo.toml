@@ -6,6 +6,8 @@ locale                   = "fr"
 defaultContentLanguage   = "fr"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT          = true
+# Last-modified dates from git, for the sitemap and the article schema.
+enableGitInfo            = true
 # The generator meta tag is dropped: the Hugo version is stated deliberately
 # in the colophon instead of leaked from every page.
 disableHugoGeneratorInject = true
@@ -127,6 +129,7 @@ theme = []
     weight       = 1
     title        = "Kevin Allioli"
     [languages.fr.params]
+      homeTitle = "Kevin Allioli · Architecte Cloud & DevOps à Genève"
       tagline = "Architecte Cloud & DevOps. OpenStack à grande échelle, infrastructure as code, images système."
       # Read by the language switch from the *other* site, so each language
       # states its own availability to the reader who wants that language.
@@ -179,6 +182,7 @@ theme = []
     weight       = 2
     title        = "Kevin Allioli"
     [languages.en.params]
+      homeTitle = "Kevin Allioli · Cloud & DevOps architect in Geneva"
       description = "Cloud & DevOps architect in Geneva. OpenStack at scale, infrastructure as code, system images, upstream contributions."
       tagline = "Cloud & DevOps architect. OpenStack at scale, infrastructure as code, system images."
       translationAvailable = "This page is also available in English."

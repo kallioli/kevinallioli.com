@@ -1,7 +1,7 @@
 ---
 translationKey: "about"
 title: "À propos"
-description: "Architecte Cloud & DevOps à Genève. Treize ans d'infrastructure, cinq ans d'OpenStack à plus de 5 000 serveurs, des images cloud signées et de l'outillage open source."
+description: "Architecte Cloud & DevOps à Genève : treize ans d'infrastructure, OpenStack au-delà de 5 000 serveurs, images cloud signées et outillage open source."
 ---
 
 Je suis architecte Cloud & DevOps. Depuis treize ans je conçois, construis

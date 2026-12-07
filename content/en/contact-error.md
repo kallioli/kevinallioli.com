@@ -3,6 +3,7 @@ title: "Message not sent"
 translationKey: "contact-error"
 url: "/en/contact/error/"
 description: "The message could not be sent."
+robots: "noindex"
 sitemap:
   disable: true
 ---

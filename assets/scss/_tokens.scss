@@ -2,21 +2,22 @@
 // properties, so a theme is a token swap and nothing else knows which one
 // is active.
 //
-// The site is dark by default: a console, not a document. Light is an
-// explicit choice through the toggle, never the system preference, so the
-// first impression is the same for everyone.
+// The site is dark by default: a console, not a document. The palette is
+// the "terminal blue" of the LinkedIn banner, so both read as one
+// identity. Light is an explicit choice through the toggle, never the
+// system preference, so the first impression is the same for everyone.
 
 :root {
   // Ground and panels. A deep blue slate, three steps of it.
-  --c-bg:        #0b1118;
-  --c-surface:   #111a24;
-  --c-surface-2: #16222e;
-  --c-rule:      #223241;
-  --c-ink:       #e6edf3;
-  --c-muted:     #8aa0b4;
+  --c-bg:        #0b1220;
+  --c-surface:   #0f1a2b;
+  --c-surface-2: #13233a;
+  --c-rule:      #1f3047;
+  --c-ink:       #e4ebf2;
+  --c-muted:     #9fb0c3;
 
   // One accent, cool. Links, keys, the primary action.
-  --c-accent:     #7cc4ff;
+  --c-accent:     #6fd0f2;
   --c-accent-ink: #06131f;
 
   // State. Merged is green, in review is amber, abandoned is grey. The
@@ -27,8 +28,16 @@
   --c-signal-bg: #{rgba(#f0b35a, 0.14)};
   --c-off:       #6a7b8c;
   --c-off-bg:    #{rgba(#6a7b8c, 0.18)};
-  --c-selection: #{rgba(#7cc4ff, 0.28)};
-  --c-code:      #0a0f15;
+  --c-selection: #{rgba(#6fd0f2, 0.28)};
+  --c-code:      #0b1524;
+
+  // The commit heatmap, from empty to busiest. Light swaps the ramp.
+  --c-heat-0: #152234;
+  --c-heat-1: #0f3a5c;
+  --c-heat-2: #155f8f;
+  --c-heat-3: #2a8fc4;
+  --c-heat-4: #6fd0f2;
+  --c-prompt: #3fb27f;
 
   // Type. Plex Sans carries every sentence, Plex Mono every measurement:
   // change numbers, dates, digests, keys, code.
@@ -50,10 +59,10 @@
   --lh-display: 1.02;
 
   --measure:  66ch;
-  --wide:     73.75rem;
-  --gutter:   1.5rem;
+  --wide:     75rem;
+  --gutter:   2rem;
   --step:     1.5rem;
-  --radius:   10px;
+  --radius:   12px;
   --radius-s: 6px;
 
   --rule: 1px solid var(--c-rule);
@@ -71,7 +80,7 @@
   --c-ink:       #0f1a24;
   --c-muted:     #52637a;
 
-  --c-accent:     #1a66c2;
+  --c-accent:     #0b6a9a;
   --c-accent-ink: #ffffff;
 
   --c-ok:        #15803d;
@@ -80,8 +89,15 @@
   --c-signal-bg: #{rgba(#b45309, 0.12)};
   --c-off:       #6b7a8a;
   --c-off-bg:    #{rgba(#6b7a8a, 0.16)};
-  --c-selection: #{rgba(#1a66c2, 0.2)};
+  --c-selection: #{rgba(#0b6a9a, 0.2)};
   --c-code:      #0f1a24;
+
+  --c-heat-0: #e3e9ef;
+  --c-heat-1: #b9d8ea;
+  --c-heat-2: #7bb8da;
+  --c-heat-3: #2f8fc0;
+  --c-heat-4: #0b6a9a;
+  --c-prompt: #15803d;
 
   color-scheme: light;
 }

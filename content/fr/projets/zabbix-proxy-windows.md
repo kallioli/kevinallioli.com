@@ -5,6 +5,12 @@ type: projects
 weight: 20
 description: "Le proxy Zabbix compilé nativement pour Windows et livré en MSI : un service Windows, sans machine virtuelle Linux à maintenir sur le site."
 status: "Actif depuis 2026 - Zabbix 8.0 LTS et 7.4"
+icons: [zabbix]
+points:
+  - "Chaque worker devient un thread d'un seul processus"
+  - "ICMP natif, SNMP v1/v2c/v3 authPriv, traps SNMP"
+  - "Tampon SQLite en mode WAL"
+  - "CI sur Windows Server 2022 et 2025, AddressSanitizer, MSI"
 facts:
   - key: "code"
     value: "github.com/kallioli/zabbix-proxy-windows"

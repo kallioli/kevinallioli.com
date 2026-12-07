@@ -43,6 +43,22 @@ stateMerged = "MERGED"
 stateOpen = "REVIEW"
 stateAbandoned = "ABANDONED"
 
+home = "Accueil"
+menu = "Menu"
+openMenu = "Ouvrir le menu"
+closeMenu = "Fermer le menu"
+ctaCareer = "Voir le parcours"
+activityTitle = "Activité open source, 12 derniers mois"
+activitySources = "github.com/kallioli · gerrit"
+activityAlt = "Calendrier de contributions open source sur les 52 dernières semaines"
+figuresLabel = "Chiffres"
+projectsOssTitle = "Projets open source"
+moreProjects = "Tous les projets"
+featuredKey = "projet phare"
+since = "depuis"
+footerHosted = "Hugo · hébergé chez Cloudflare · CC BY 4.0"
+registerSummary = "Synthèse"
+
 [contribSummary]
 other = "{{ .Merged }} changements mergés en amont, {{ .Open }} en revue, {{ .Reviewed }} revues données sur Horizon, openstacksdk et Keystone. Le registre liste chaque changement avec son numéro Gerrit et son état, abandons compris."
 

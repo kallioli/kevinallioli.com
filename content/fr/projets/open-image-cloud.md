@@ -5,6 +5,7 @@ type: projects
 weight: 10
 description: "Des images cloud pour OpenStack et Proxmox : builds reproductibles, signature cosign keyless, provenance embarquée dans chaque image."
 status: "Actif depuis 2022 - plus de 35 images, 23 familles de systèmes"
+icons: [openstack, proxmox, rockylinux, debian, nixos, talos, freebsd, opnsense]
 facts:
   - key: "site"
     value: "openimages.cloud"

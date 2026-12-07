@@ -2,37 +2,56 @@
 {{- $d := hugo.Data.contributions }}
 {{- $merged := where $d.authored "status" "MERGED" }}
 {{- $open := where $d.authored "status" "NEW" }}
-{{- $recent := first 8 (sort $d.authored "created" "desc") }}
+{{- $projects := .Site.GetPage (cond (eq .Site.Language.Lang "fr") "/projets" "/projects") }}
+{{- $career := .Site.GetPage (cond (eq .Site.Language.Lang "fr") "/parcours" "/career") }}
 <div class="wrap">
 
-  {{- /* The person on the left, the register on the right. The panel is
-         read from data at build time, so it is never older than the
-         nightly refresh. */}}
-  <div class="hero">
-    <div>
-      <span class="key">{{ .Params.role }}</span>
-      <h1 class="hero__name">{{ .Title }}</h1>
-      {{- with .Params.lead }}<p class="hero__role">{{ . }}</p>{{ end }}
+  <section class="hero" aria-labelledby="h-name">
+    <div class="hero__text">
+      <div class="hero__id">
+        {{- with resources.Get "img/kevin.jpg" }}
+        {{- $p := .Process "fill 152x152 webp q85" }}
+        <img class="hero__photo" src="{{ $p.RelPermalink }}" width="76" height="76" alt="">
+        {{- end }}
+        <span class="key">{{ .Params.role }}</span>
+      </div>
+      <h1 id="h-name" class="hero__name">{{ .Title }}</h1>
+      {{- with .Params.lead }}<p class="hero__lead">{{ . }}</p>{{ end }}
       <div class="cta">
-        <a class="btn btn--primary" href="#contact">{{ i18n "ctaContact" }}</a>
-        <a class="btn" href="{{ (.Site.GetPage "/contributions").RelPermalink }}">{{ i18n "ctaContributions" }}</a>
+        <a class="btn btn--primary" href="{{ (.Site.GetPage "/contact").RelPermalink }}">{{ i18n "ctaContact" }}</a>
+        {{- with $career }}<a class="btn" href="{{ .RelPermalink }}">{{ i18n "ctaCareer" }}</a>{{ end }}
       </div>
     </div>
-    <div class="panel">
-      <div class="panel__head">review.opendev.org · owner:kallioli <span class="live">● {{ i18n "registerLive" }}</span></div>
-      <ul class="log">
-        {{- range $recent }}
-        <li>
-          <span class="log__n"><a href="{{ .url }}">{{ .number }}</a></span>
-          <span class="log__s">{{ .subject }}</span>
-          {{ partial "state-pill.html" .status }}
-        </li>
-        {{- end }}
-      </ul>
-    </div>
-  </div>
 
-  <div class="stats">
+    {{- /* A still terminal: the daily loop in five commands. Static text,
+           so nothing to load and nothing to break. */}}
+    <div class="term" aria-hidden="true">
+      <div class="term__bar"><span></span><span></span><span></span><b>kevin@geneva: ~/infra</b></div>
+      <div class="term__body">
+        <p><i>$ </i>tofu apply<em>  # IaC</em></p>
+        <p><i>$ </i>ansible-playbook site.yml</p>
+        <p><i>$ </i>openstack server create --image <u>rocky-10</u></p>
+        <p><i>$ </i>cosign verify-blob image.qcow2</p>
+        <p><i>Verified OK ✔</i></p>
+        <p><i>$ </i><span class="term__cursor"></span></p>
+      </div>
+    </div>
+  </section>
+
+  {{ partial "heatmap.html" . }}
+
+  {{- with .Params.stack }}
+  <section class="stack" aria-labelledby="h-stack">
+    <h2 id="h-stack" class="key">{{ $.Params.stackTitle }}</h2>
+    <ul>
+      {{- range . }}
+      <li>{{ partial "icon.html" .icon }}<span>{{ .name }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section class="stats" aria-label="{{ i18n "figuresLabel" }}">
     {{- range .Params.stats }}
     <div class="stat">
       {{- if eq .computed "upstream" }}
@@ -42,15 +61,18 @@
       {{- end }}
     </div>
     {{- end }}
-  </div>
+  </section>
 
   {{- with .Params.skills }}
   <section class="home-section" id="skills" aria-labelledby="h-skills">
     <div class="section-head"><h2 id="h-skills">{{ i18n "skillsTitle" }}</h2></div>
-    <div class="grid">
+    <div class="cards">
       {{- range . }}
       <div class="card">
-        <span class="key">{{ .key }}</span>
+        <div class="card__top">
+          <span class="key">{{ .key }}</span>
+          <span class="card__icons">{{ range .icons }}{{ partial "icon.html" . }}{{ end }}</span>
+        </div>
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
       </div>
@@ -59,34 +81,46 @@
   </section>
   {{- end }}
 
-  {{- with .Params.timeline }}
-  <section class="home-section" id="timeline" aria-labelledby="h-timeline">
-    <div class="section-head"><h2 id="h-timeline">{{ i18n "timelineTitle" }}</h2></div>
-    <ul class="tl">
-      {{- range . }}
-      <li>
-        <span class="key">{{ .when }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-      </li>
+  {{- with $projects }}
+  <section class="home-section" id="projects" aria-labelledby="h-projects">
+    <div class="section-head">
+      <h2 id="h-projects">{{ i18n "projectsOssTitle" }}</h2>
+      <p><a href="{{ .RelPermalink }}">{{ i18n "moreProjects" }} →</a></p>
+    </div>
+    <div class="cards cards--wide">
+      {{- range .Pages.ByWeight }}
+      {{ partial "project-card.html" . }}
       {{- end }}
-    </ul>
+    </div>
   </section>
   {{- end }}
 
-  {{- with .Site.GetPage "/projets" }}{{ template "home-project" . }}{{ end }}
-  {{- with .Site.GetPage "/projects" }}{{ template "home-project" . }}{{ end }}
+  {{- with .Params.timeline }}
+  <section class="home-section split" id="timeline" aria-labelledby="h-timeline">
+    <h2 id="h-timeline">{{ i18n "timelineTitle" }}{{ with $career }} <a class="split__more" href="{{ .RelPermalink }}">→</a>{{ end }}</h2>
+    <ol class="tl">
+      {{- range . }}
+      <li>
+        {{ partial "company-logo.html" (dict "key" .logo "initials" "") }}
+        <span class="tl__when">{{ .when }}</span>
+        <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
 
   {{- with .Site.GetPage "/contributions" }}
   <section class="home-section" id="upstream" aria-labelledby="h-upstream">
     <div class="section-head">
       <h2 id="h-upstream">{{ i18n "upstreamTitle" }}</h2>
-      <p><a href="{{ .RelPermalink }}">{{ i18n "allContributions" }}</a></p>
+      <p><a href="{{ .RelPermalink }}">{{ i18n "allContributions" }} →</a></p>
     </div>
-    <div class="grid grid--2-1">
-      <div class="card card--flush">
+    <div class="upstream">
+      <div class="panel">
+        <div class="panel__head">review.opendev.org · owner:kallioli <span class="live">● {{ i18n "registerLive" }}</span></div>
         <ul class="log log--wrap">
-          {{- range first 6 $merged }}
+          {{- range first 6 (sort $merged "created" "desc") }}
           <li>
             <span class="log__n"><a href="{{ .url }}">{{ .number }}</a></span>
             <span class="log__s">{{ .subject }}</span>
@@ -96,8 +130,8 @@
         </ul>
       </div>
       <div class="card">
-        <span class="key">{{ i18n "gerritAccount" }}</span>
-        <h3 style="font-family:var(--f-mono);font-weight:500">kallioli</h3>
+        <div class="card__top"><span class="key">{{ i18n "gerritAccount" }}</span><span class="card__icons">{{ partial "icon.html" "openstack" }}</span></div>
+        <h3 class="mono">kallioli</h3>
         <p>{{ i18n "contribSummary" (dict "Merged" (len $merged) "Open" (len $open) "Reviewed" (len $d.reviewed)) }}</p>
       </div>
     </div>
@@ -120,19 +154,43 @@
   <section class="home-section" id="articles" aria-labelledby="h-articles">
     <div class="section-head">
       <h2 id="h-articles">{{ i18n "latestArticles" }}</h2>
-      <p><a href="{{ (.Site.GetPage "/articles").RelPermalink }}">{{ i18n "allArticles" }}</a></p>
+      <p><a href="{{ (.Site.GetPage "/articles").RelPermalink }}">{{ i18n "allArticles" }} →</a></p>
     </div>
     {{- if $articles }}
     {{- if $fallback }}<p class="empty-state">{{ i18n "articlesOtherLanguage" }}</p>{{ end }}
-    <ul class="entry-list">
+    <div class="cards">
       {{- range first 3 $articles }}
-      {{ partial "entry.html" (dict "page" . "level" 3) }}
+      <a class="card card--link" href="{{ .RelPermalink }}"{{ if ne .Language.Lang $.Site.Language.Lang }} hreflang="{{ .Language.Lang }}"{{ end }}>
+        <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .Params.track }} · {{ . }}{{ end }}</span>
+        <span class="card__title">{{ .Title }}</span>
+        {{- with .Description }}<span class="card__text">{{ . }}</span>{{ end }}
+      </a>
       {{- end }}
-    </ul>
+    </div>
     {{- else }}
     <p class="empty-state">{{ i18n "noArticles" }}</p>
     {{- end }}
   </section>
+
+  {{- with .Params.recos }}
+  <section class="home-section" id="recos" aria-labelledby="h-recos">
+    <div class="section-head">
+      <h2 id="h-recos">{{ $.Params.recosTitle }}</h2>
+      {{- with $.Params.recosLink }}<p><a href="{{ .url }}">{{ .label }} →</a></p>{{ end }}
+    </div>
+    <div class="cards">
+      {{- range . }}
+      <figure class="card reco">
+        <blockquote lang="fr"><p>« {{ .quote }} »</p></blockquote>
+        <figcaption>
+          <span class="reco__badge" aria-hidden="true">{{ .initials }}</span>
+          <span><b>{{ .name }}</b><small>{{ .role }}</small></span>
+        </figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 
   <section class="home-section" id="contact" aria-labelledby="h-contact">
     <div class="contact">
@@ -141,45 +199,13 @@
         <p>{{ .Params.seeking }}</p>
       </div>
       <ul class="contact__links">
-        <li>{{ .Site.Params.email }}</li>
+        <li><a class="btn btn--primary" href="{{ (.Site.GetPage "/contact").RelPermalink }}">{{ i18n "ctaContact" }}</a></li>
+        <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
         <li><a href="{{ .Site.Params.linkedin }}">linkedin.com/in/kevin-allioli</a></li>
         <li><a href="{{ .Site.Params.github }}">github.com/kallioli</a></li>
-        <li><a href="{{ .Site.Params.gerrit }}">review.opendev.org/q/owner:kallioli</a></li>
       </ul>
     </div>
   </section>
 
 </div>
-{{ end }}
-
-{{ define "home-project" }}
-{{- with (.Pages.ByWeight | first 1) }}{{ with index . 0 }}
-<section class="home-section" id="project" aria-labelledby="h-project">
-  <div class="section-head">
-    <h2 id="h-project">{{ i18n "projectTitle" }}</h2>
-    <p><a href="{{ .Parent.RelPermalink }}">{{ i18n "allProjects" }}</a></p>
-  </div>
-  <div class="feature">
-    <div>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p>{{ .Params.summary | default .Description }}</p>
-      {{- with .Params.tags }}
-      <ul class="tags">{{ range . }}<li class="tag">{{ . }}</li>{{ end }}</ul>
-      {{- end }}
-      {{- with .Params.links }}
-      <ul class="link-row feature__links">
-        {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
-      </ul>
-      {{- end }}
-    </div>
-    {{- with .Params.verify }}
-    <div>
-      <div class="panel__head">{{ i18n "verifyTitle" }}</div>
-      <pre><code>{{ .command }}</code></pre>
-      {{- with .note }}<p style="margin-top:0.9rem;font-size:var(--fs-small)">{{ . }}</p>{{ end }}
-    </div>
-    {{- end }}
-  </div>
-</section>
-{{- end }}{{ end }}
 {{ end }}

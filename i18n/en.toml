@@ -44,6 +44,22 @@ stateMerged = "MERGED"
 stateOpen = "REVIEW"
 stateAbandoned = "ABANDONED"
 
+home = "Home"
+menu = "Menu"
+openMenu = "Open the menu"
+closeMenu = "Close the menu"
+ctaCareer = "See my career"
+activityTitle = "Open source activity, last 12 months"
+activitySources = "github.com/kallioli · gerrit"
+activityAlt = "Open source contribution calendar over the last 52 weeks"
+figuresLabel = "Figures"
+projectsOssTitle = "Open source projects"
+moreProjects = "All projects"
+featuredKey = "flagship project"
+since = "since"
+footerHosted = "Hugo · hosted on Cloudflare · CC BY 4.0"
+registerSummary = "Summary"
+
 [contribSummary]
 other = "{{ .Merged }} changes merged upstream, {{ .Open }} in review, {{ .Reviewed }} reviews given on Horizon, openstacksdk and Keystone. The register lists every change with its Gerrit number and state, abandoned ones included."
 

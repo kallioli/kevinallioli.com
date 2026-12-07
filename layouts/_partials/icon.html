@@ -1,0 +1,4 @@
+{{- /* Inline a technology mark from assets/icons by name. The marks use
+       currentColor, so they follow the theme without a second file.
+       Unknown names render nothing rather than failing the build. */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}{{ .Content | safeHTML }}{{- end -}}

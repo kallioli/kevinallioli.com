@@ -5,6 +5,12 @@ type: projects
 weight: 30
 description: "Deux serveurs Model Context Protocol qui donnent aux assistants IA un accès encadré aux API OpenStack et Infomaniak, avec un portail d'administration."
 status: "Actif depuis 2026 - projets non officiels"
+icons: [openstack, claude]
+points:
+  - "Environ 1 800 opérations par serveur, exposées en six outils"
+  - "Jetons limités, lecture seule, liste d'IP, expiration"
+  - "Confirmation explicite des actions destructives"
+  - "Une image conteneur amd64 et arm64, état en SQLite"
 facts:
   - key: "openstack"
     value: "github.com/kallioli/openstack-mcp-server"

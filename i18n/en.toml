@@ -81,6 +81,8 @@ cvMeta = "PDF, 2 pages, in French"
 siteMap = "Site map"
 tableLabel = "Table"
 sitePages = "Main pages"
+writtenIn_en = "in English"
+writtenIn_fr = "in French"
 [contribSummary]
 other = "{{ .Merged }} changes merged upstream, {{ .Open }} in review, {{ .Reviewed }} reviews given on Horizon, openstacksdk and Keystone. The register lists every change with its Gerrit number and state, abandoned ones included."
 

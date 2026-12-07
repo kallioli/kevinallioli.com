@@ -80,6 +80,8 @@ cvMeta = "PDF, 2 pages"
 siteMap = "Plan du site"
 tableLabel = "Tableau"
 sitePages = "Pages principales"
+writtenIn_en = "en anglais"
+writtenIn_fr = "en français"
 [contribSummary]
 other = "{{ .Merged }} changements mergés en amont, {{ .Open }} en revue, {{ .Reviewed }} revues données sur Horizon, openstacksdk et Keystone. Le registre liste chaque changement avec son numéro Gerrit et son état, abandons compris."
 

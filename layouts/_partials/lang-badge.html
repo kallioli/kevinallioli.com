@@ -1,0 +1,6 @@
+{{- /* Marks an article written in another language than the page that
+       lists it. Expects a dict: page (the article) and site (the listing's
+       site). Renders nothing for an article in the page's own language. */ -}}
+{{- if ne .page.Language.Lang .site.Language.Lang -}}
+<span class="lang-badge" lang="{{ .site.Language.Lang }}">{{ .page.Language.Lang | upper }}<span class="visually-hidden"> · {{ i18n (printf "writtenIn_%s" .page.Language.Lang) }}</span></span>
+{{- end -}}

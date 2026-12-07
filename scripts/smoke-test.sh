@@ -60,7 +60,14 @@ feed=$(curl -sS "$base/index.xml")
 [[ "${feed:0:5}" == "<?xml" ]] || fail "the feed at $base/index.xml is not XML"
 
 # A dotted directory is the first thing a packaging step leaves out.
-sec=$(curl -sS "$base/.well-known/security.txt")
+# Retried: right after a deploy the edge can still hold the 404 it cached
+# for this path before the file existed.
+sec=""
+for attempt in 1 2 3 4 5 6; do
+  sec=$(curl -sS -H 'Cache-Control: no-cache' "$base/.well-known/security.txt" || true)
+  [[ "$sec" == *"Contact: mailto:"* ]] && break
+  sleep 10
+done
 [[ "$sec" == *"Contact: mailto:"* ]] || fail "$base/.well-known/security.txt is missing or has no Contact line"
 
 echo "smoke-test: ok, $base serves the built headers and www redirects to it"

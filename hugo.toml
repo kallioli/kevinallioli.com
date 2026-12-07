@@ -40,7 +40,7 @@ theme = []
   # Contact form: plain POST to the Worker in workers/contact, gated by
   # Turnstile. The sitekey is public; the secret lives only in the Worker.
   contactEndpoint  = "https://contact.kevinallioli.com/"
-  turnstileSitekey = "REMPLACER_PAR_LA_SITEKEY"
+  turnstileSitekey = "0x4AAAAAAGkOiJLjOC7OEHjw"
 
 [markup]
   [markup.goldmark.renderer]

@@ -14,18 +14,21 @@ custom_domain = true
 
 [vars]
 SITE_ORIGIN = "https://kevinallioli.com"
-FROM_ADDRESS = "contact@kevinallioli.com"
+FROM_ADDRESS = "contact@notify.kevinallioli.com"
 TO_ADDRESS = "kevin@etik.com"
 # Frontend hostnames Turnstile may report. Never localhost in production.
 TURNSTILE_HOSTNAMES = "kevinallioli.com"
 
 # Secret, set with `wrangler secret put TURNSTILE_SECRET` (never in this file).
 
-# Cloudflare Email Service. The binding can only ever reach one address, so a
-# compromised Worker cannot be used to send mail elsewhere.
+# Cloudflare Email Service, sending from the notify.kevinallioli.com subdomain
+# so the apex keeps its "no mail" records (null MX, SPF -all). The binding
+# has one sender and one destination: a compromised Worker cannot be used to
+# send mail anywhere else.
 [[send_email]]
 name = "EMAIL"
 destination_address = "kevin@etik.com"
+allowed_sender_addresses = ["contact@notify.kevinallioli.com"]
 
 # 5 submissions per minute per IP and Cloudflare location.
 [[ratelimits]]

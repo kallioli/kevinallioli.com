@@ -22,10 +22,19 @@ Turnstile widget, allowed by that page's own CSP in `layouts/home.headers`.
 
 ## One-time setup
 
-1. **Email Service.** Onboard the sending domain:
-   `wrangler email sending enable kevinallioli.com`
-   (adds the SPF/DKIM records on the zone). The binding is restricted to the
-   single destination `kevin@etik.com`.
+Done on 2026-12-07 through the Cloudflare API (account StackOps): sending
+subdomain enabled, Turnstile widget "kevinallioli.com contact" created
+(sitekey in `hugo.toml`), Worker deployed with its secret, custom domain
+`contact.kevinallioli.com` attached, `workers.dev` and preview URLs off.
+The steps below are what to redo by hand if it ever has to be rebuilt.
+
+1. **Email Service.** Mail is sent from the subdomain
+   `notify.kevinallioli.com` (sender `contact@notify.kevinallioli.com`), so
+   the apex keeps its "no mail" records (null MX, `v=spf1 -all`, strict
+   DMARC). Onboard it with
+   `wrangler email sending enable notify.kevinallioli.com`; Cloudflare adds
+   the `cf-bounce` MX/SPF, DKIM and `_dmarc` records under that subdomain.
+   The binding allows one sender and the single destination `kevin@etik.com`.
 2. **Turnstile widget.** Dashboard › Turnstile › Add widget, mode *Managed*,
    hostname `kevinallioli.com` (add `localhost` only for a local test
    widget). Put the **sitekey** in `hugo.toml` › `params.turnstileSitekey`.

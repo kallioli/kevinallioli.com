@@ -7,7 +7,9 @@
 // 2. Menu. On a narrow screen the main navigation slides in from the right.
 //    Without this script the same links simply wrap under the brand, so the
 //    page never depends on it.
-// 3. Counters. The figures on the home page count up from zero the first
+// 3. Slider. The recommendations scroll sideways on their own; the script
+//    adds arrows and folds the long quotes behind a "read more".
+// 4. Counters. The figures on the home page count up from zero the first
 //    time they scroll into view. The HTML holds the final value, so without
 //    the script, or with reduced motion, the figure is simply there.
 (function () {
@@ -37,6 +39,7 @@
     }
 
     countUp();
+    sliders();
 
     var open = document.getElementById("nav-open");
     var nav = document.getElementById("site-nav");
@@ -117,5 +120,54 @@
       els[i].setAttribute("aria-label", els[i].textContent.trim());
       io.observe(els[i]);
     }
+  }
+
+  function sliders() {
+    var all = document.querySelectorAll("[data-slider]");
+    for (var i = 0; i < all.length; i++) setupSlider(all[i]);
+  }
+  function setupSlider(root) {
+    var track = root.querySelector(".slider__track");
+    var nav = root.querySelector(".slider__nav");
+    if (!track) return;
+
+    // Fold quotes taller than eight lines, with a toggle to unfold them.
+    var cards = track.children;
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var quote = card.querySelector(".reco__quote");
+        var more = card.querySelector(".reco__more");
+        if (!quote || !more) return;
+        var line = parseFloat(getComputedStyle(quote).lineHeight) || 24;
+        if (quote.scrollHeight <= line * 8.5) return;
+        card.classList.add("reco--long");
+        more.hidden = false;
+        var label = more.textContent;
+        more.addEventListener("click", function () {
+          var open = card.classList.toggle("is-open");
+          more.setAttribute("aria-expanded", open ? "true" : "false");
+          more.textContent = open ? (root.getAttribute("data-less") || label) : label;
+        });
+      })(cards[i]);
+    }
+
+    if (!nav) return;
+    var prev = nav.querySelector('[data-dir="-1"]');
+    var next = nav.querySelector('[data-dir="1"]');
+    function step() {
+      var c = track.children[0];
+      return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : track.clientWidth;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      nav.hidden = max <= 0;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 })();

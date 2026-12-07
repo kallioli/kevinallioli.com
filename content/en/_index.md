@@ -71,18 +71,73 @@ recosLink:
   label: "All 7 recommendations on LinkedIn"
   url: "https://www.linkedin.com/in/kevin-allioli/details/recommendations/"
 recos:
-  - initials: "SG"
+  - photo: "simeon-gourlin"
+    initials: "SG"
     name: "Siméon Gourlin"
-    role: "Infomaniak · direct manager"
-    quote: "Kevin a fait partie de mon équipe pendant plusieurs années, et plus qu'un atout il s'est révélé être un pilier sur lequel je pouvais compter et m'appuyer."
-  - initials: "CM"
+    role: "System administrator, Infomaniak · direct manager"
+    lang: "fr"
+    quote: |-
+      Kevin a fait partie de mon équipe pendant plusieurs années, et plus qu'un atout il s'est révélé être un pilier sur lequel je pouvais compter et m'appuyer. Toujours investit, engagé auprès des clients et force de proposition au sein de l'équipe pour faire avancer les choses efficacement.
+
+      Au fil des années Kevin a accompagné par son expertise technique bon nombre de nos gros partenaires et clients dans l'architecture de leur infrastructure Cloud, support au déploiement mais aussi formation de ces derniers et documentation de notre plateforme. Il a également directement contribué à l'amélioration de nos produits par le développement de nouvelles fonctionnalités dans et autour de l'écosystème Openstack, en respectant l'état de l'art.
+
+      Enfin, Kevin a montré d'excellente compétences en management, ses qualités de formateur et son organisation rigoureuse ont permis de construire en peu de temps une nouvelle équipe autour de nouvelles technologies au sein de l'entreprise.
+
+      Bref, je le recommande vivement !
+  - photo: "camille-moisy"
+    initials: "CM"
     name: "Camille Moisy"
-    role: "Pre-sales and Account Manager"
-    quote: "Que ce soit face à un client technique, un décideur non-initié ou une équipe métier, il sait adapter son discours avec justesse : vulgariser sans dénaturer, et convaincre sans jargonner."
-  - initials: "AM"
+    role: "Pre-sales and Account Manager · another team"
+    lang: "fr"
+    quote: |-
+      J'ai eu le plaisir de collaborer étroitement avec Kevin pendant plusieurs années, et ce qui m'a toujours impressionné, c'est sa capacité à être aussi à l'aise sur le plan technique qu'en rendez-vous client.
+
+      En tant qu'Architecte Cloud, Kevin a cette rare qualité de comprendre l'infrastructure dans sa globalité, des fondations jusqu'à son évolutivité, ce qui lui permet de cadrer une problématique rapidement et de proposer une solution claire et cohérente dès les premières discussions. Que ce soit face à un client technique, un décideur non-initié ou une équipe métier, il sait adapter son discours avec justesse : vulgariser sans dénaturer, et convaincre sans jargonner.
+
+      Travailler avec Kevin, c'est avoir la certitude que les sujets complexes seront traités avec rigueur, anticipation et une vraie vision long terme.
+  - photo: "valentin-chassignol"
+    initials: "VC"
+    name: "Valentin Chassignol"
+    role: "SRE and Nix/OS maintainer · same team"
+    lang: "fr"
+    quote: |-
+      J'ai eu l'honneur de commencer mon parcours de SRE dans une équipe dont Kevin faisait déjà partie depuis plusieurs années
+
+      Passionné, attentif, compétant, rigoureux... ses très nombreuses qualités ont été déterminantes dans ma formation puis mon intégration. Kevin est un collègue précieux, sur qui son équipe peut toujours compter.
+
+      J'ai été grandement impressionné par son sens de l'entreprise : combiné à son pragmatisme et à son efficacité, il fait de Kevin un véritable atout pour le collectif, toujours avide de concevoir des projets impactants et toujours capable de les réaliser dans des délais épatants.
+
+      Sa sympathie et son savoir-faire ont créer des vocations et profondément façonner la manière dont notre équipe fonctionne aujourd'hui. Bénéficier de son expertise, dans ces domaines comme dans d'autres, est une véritable chance.
+  - photo: "bertrand-toussaint"
+    initials: "BT"
+    name: "Bertrand Toussaint"
+    role: "Sales Manager · senior to Kevin"
+    lang: "fr"
+    quote: |-
+      En plus de ses compétences techniques élevées et reconnues, Kevin a toujours su être à l'écoute de ses clients et disposé à travailler en équipe. Un collègue exemplaire avec qui c'est un plaisir de travailler, en toute confiance.
+  - photo: "alma-maillet-contoz"
+    initials: "AM"
     name: "Alma Maillet-Contoz"
-    role: "Cloud SRE · Infomaniak"
-    quote: "Une réelle expertise jusque dans les moindres détails, ce qui est assez impressionnant. Au-delà du technique, il s'agit d'une personne bienveillante et attentionnée."
+    role: "Cloud SRE, Infomaniak · same team"
+    lang: "fr"
+    quote: |-
+      Un véritable plaisir de travailler auprès de Kévin. Toujours très disponible pour répondre à une question ou donner un coup de main. Une réelle expertise jusque dans les moindres détails, ce qui est assez impressionnant.
+
+      Au-delà du technique, il s'agit d'une personne bienveillante et attentionnée. Ces quelques années passées à ses côtés m'ont marquée.
+  - photo: "baptiste-chevassut"
+    initials: "BC"
+    name: "Baptiste Chevassut"
+    role: "Founder, Le Dahu"
+    lang: "en"
+    quote: |-
+      Kevin Allioli, as a Cloud & System Architect at Infomaniak Network SA, excelled in implementing features on OpenStack Cloud. His expertise and proficiency in this area were truly exceptional, for the Windows, he was an trully expert. Kevin's contributions significantly enhanced the cloud infrastructure, showcasing his talent and dedication. I highly commend Kevin for his outstanding work and valuable contributions.
+  - photo: "axel-jacquet"
+    initials: "AJ"
+    name: "Axel Jacquet"
+    role: "System administrator, Cloud Expert, Infomaniak · same team"
+    lang: "fr"
+    quote: |-
+      Un plaisir d’avoir travaillé avec Kevin, ce fut une riche expérience
 seekingTitle: "Let's talk."
 seeking: "Cloud architecture, OpenStack, automation, system images or AI tooling for operations: if that rings a bell, write to me."
 ---

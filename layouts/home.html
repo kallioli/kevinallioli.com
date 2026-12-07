@@ -178,16 +178,30 @@
       <h2 id="h-recos">{{ $.Params.recosTitle }}</h2>
       {{- with $.Params.recosLink }}<p><a href="{{ .url }}">{{ .label }} →</a></p>{{ end }}
     </div>
-    <div class="cards">
-      {{- range . }}
-      <figure class="card reco">
-        <blockquote lang="fr"><p>« {{ .quote }} »</p></blockquote>
-        <figcaption>
-          <span class="reco__badge" aria-hidden="true">{{ .initials }}</span>
-          <span><b>{{ .name }}</b><small>{{ .role }}</small></span>
-        </figcaption>
-      </figure>
-      {{- end }}
+    {{- /* A row that scrolls sideways and snaps to each card. It works as is
+           with a finger or a trackpad; theme.js adds the arrows and the
+           "read more" toggle for the long ones. */}}
+    <div class="slider" data-slider data-less="{{ i18n "readLess" }}">
+      <div class="slider__track" tabindex="0" role="group" aria-label="{{ $.Params.recosTitle }}">
+        {{- range . }}
+        <figure class="card reco">
+          <blockquote lang="{{ .lang | default "fr" }}" class="reco__quote">{{ range split .quote "\n\n" }}<p>{{ . }}</p>{{ end }}</blockquote>
+          <button class="reco__more" type="button" hidden aria-expanded="false">{{ i18n "readMore" }}</button>
+          <figcaption>
+            {{- with resources.Get (printf "img/recos/%s.webp" .photo) }}
+            <img class="reco__photo" src="{{ .RelPermalink }}" width="48" height="48" alt="" loading="lazy" decoding="async">
+            {{- else }}
+            <span class="reco__badge" aria-hidden="true">{{ .initials }}</span>
+            {{- end }}
+            <span><b>{{ .name }}</b><small>{{ .role }}</small></span>
+          </figcaption>
+        </figure>
+        {{- end }}
+      </div>
+      <div class="slider__nav" hidden>
+        <button class="icon-btn" type="button" data-dir="-1" aria-label="{{ i18n "prev" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="icon-btn" type="button" data-dir="1" aria-label="{{ i18n "next" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </section>
   {{- end }}

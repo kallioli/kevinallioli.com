@@ -59,6 +59,10 @@ since = "depuis"
 footerHosted = "Hugo · hébergé chez Cloudflare · CC BY 4.0"
 registerSummary = "Synthèse"
 
+readMore = "Lire la suite"
+readLess = "Réduire"
+prev = "Précédent"
+next = "Suivant"
 [contribSummary]
 other = "{{ .Merged }} changements mergés en amont, {{ .Open }} en revue, {{ .Reviewed }} revues données sur Horizon, openstacksdk et Keystone. Le registre liste chaque changement avec son numéro Gerrit et son état, abandons compris."
 

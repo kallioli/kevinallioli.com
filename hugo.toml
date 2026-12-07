@@ -37,6 +37,10 @@ theme = []
   oicSite      = "https://openimages.cloud"
   email        = "kevin@etik.com"
   repo         = "https://github.com/kallioli/kevinallioli.com"
+  # Contact form: plain POST to the Worker in workers/contact, gated by
+  # Turnstile. The sitekey is public; the secret lives only in the Worker.
+  contactEndpoint  = "https://contact.kevinallioli.com/"
+  turnstileSitekey = "0x4AAAAAAGkOiJLjOC7OEHjw"
 
 [markup]
   [markup.goldmark.renderer]
@@ -147,6 +151,10 @@ theme = []
       name = "À propos"
       pageRef = "/a-propos"
       weight = 40
+    [[languages.fr.menus.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 50
     [[languages.fr.menus.footer]]
       name = "Colophon"
       pageRef = "/colophon"
@@ -186,6 +194,10 @@ theme = []
       name = "About"
       pageRef = "/about"
       weight = 40
+    [[languages.en.menus.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 50
     [[languages.en.menus.footer]]
       name = "Colophon"
       pageRef = "/colophon"

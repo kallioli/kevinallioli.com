@@ -64,6 +64,8 @@ readMore = "Read more"
 readLess = "Show less"
 prev = "Previous"
 next = "Next"
+ctaCV = "Download my CV (French)"
+cvMeta = "PDF, 2 pages, in French"
 [contribSummary]
 other = "{{ .Merged }} changes merged upstream, {{ .Open }} in review, {{ .Reviewed }} reviews given on Horizon, openstacksdk and Keystone. The register lists every change with its Gerrit number and state, abandoned ones included."
 

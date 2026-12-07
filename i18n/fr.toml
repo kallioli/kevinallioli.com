@@ -63,6 +63,8 @@ readMore = "Lire la suite"
 readLess = "Réduire"
 prev = "Précédent"
 next = "Suivant"
+ctaCV = "Télécharger le CV"
+cvMeta = "PDF, 2 pages"
 [contribSummary]
 other = "{{ .Merged }} changements mergés en amont, {{ .Open }} en revue, {{ .Reviewed }} revues données sur Horizon, openstacksdk et Keystone. Le registre liste chaque changement avec son numéro Gerrit et son état, abandons compris."
 

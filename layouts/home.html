@@ -19,7 +19,7 @@
       {{- with .Params.lead }}<p class="hero__lead">{{ . }}</p>{{ end }}
       <div class="cta">
         <a class="btn btn--primary" href="{{ (.Site.GetPage "/contact").RelPermalink }}">{{ i18n "ctaContact" }}</a>
-        {{- with $career }}<a class="btn" href="{{ .RelPermalink }}">{{ i18n "ctaCareer" }}</a>{{ end }}
+        {{- with .Site.Params.cvPDF }}<a class="btn" href="{{ . }}" download hreflang="fr" type="application/pdf"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>{{ i18n "ctaCV" }}</a>{{ end }}
       </div>
     </div>
 

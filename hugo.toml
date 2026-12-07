@@ -42,6 +42,9 @@ theme = []
   # Contact form: plain POST to the Worker in workers/contact, gated by
   # Turnstile. The sitekey is public; the secret lives only in the Worker.
   contactEndpoint  = "https://contact.kevinallioli.com/"
+  # Public CV: no phone, address, age or referees. Rebuilt from the private
+  # source and copied here by hand when the CV changes.
+  cvPDF = "/cv/kevin-allioli-cv.pdf"
   turnstileSitekey = "0x4AAAAAAGkOiJLjOC7OEHjw"
 
 [markup]

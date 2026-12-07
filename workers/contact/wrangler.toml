@@ -1,0 +1,40 @@
+# Contact form Worker. Separate from the site on purpose: the site is pure
+# static assets so that `_headers` (and its CSP) always applies. This Worker
+# lives on its own host and only answers the form POST.
+
+name = "kevinallioli-contact"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "contact.kevinallioli.com"
+custom_domain = true
+
+[vars]
+SITE_ORIGIN = "https://kevinallioli.com"
+FROM_ADDRESS = "contact@kevinallioli.com"
+TO_ADDRESS = "kevin@etik.com"
+# Frontend hostnames Turnstile may report. Never localhost in production.
+TURNSTILE_HOSTNAMES = "kevinallioli.com"
+
+# Secret, set with `wrangler secret put TURNSTILE_SECRET` (never in this file).
+
+# Cloudflare Email Service. The binding can only ever reach one address, so a
+# compromised Worker cannot be used to send mail elsewhere.
+[[send_email]]
+name = "EMAIL"
+destination_address = "kevin@etik.com"
+
+# 5 submissions per minute per IP and Cloudflare location.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1101"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[observability]
+enabled = true

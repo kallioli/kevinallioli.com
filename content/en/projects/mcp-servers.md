@@ -5,6 +5,12 @@ translationKey: "mcp-servers"
 weight: 30
 description: "Two Model Context Protocol servers that give AI assistants controlled access to the OpenStack and Infomaniak APIs, with an admin portal."
 status: "Active since 2026 - unofficial projects"
+icons: [openstack, claude]
+points:
+  - "About 1,800 operations per server, exposed as six tools"
+  - "Scoped tokens, read-only mode, IP allowlist, expiry"
+  - "Explicit confirmation of destructive actions"
+  - "One amd64 and arm64 container image, state in SQLite"
 facts:
   - key: "openstack"
     value: "github.com/kallioli/openstack-mcp-server"

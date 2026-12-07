@@ -132,29 +132,37 @@ theme = []
       # states its own availability to the reader who wants that language.
       translationAvailable = "Cette page existe aussi en français."
       translationMissing = "Cette page n'existe pas encore en français. Ce lien mène à l'accueil."
+    # A language-level markup block does not inherit the site one, so the
+    # highlighter is told again to emit classes: inline styles break the CSP.
+    [languages.fr.markup.highlight]
+      noClasses = false
     [languages.fr.markup.goldmark.extensions.typographer]
       leftDoubleQuote  = "&laquo;&nbsp;"
       rightDoubleQuote = "&nbsp;&raquo;"
     [[languages.fr.menus.main]]
-      name = "Articles"
-      pageRef = "/articles"
-      weight = 10
-    [[languages.fr.menus.main]]
       name = "Projets"
       pageRef = "/projets"
+      weight = 10
+    [[languages.fr.menus.main]]
+      name = "Parcours"
+      pageRef = "/parcours"
       weight = 20
+    [[languages.fr.menus.main]]
+      name = "Articles"
+      pageRef = "/articles"
+      weight = 30
     [[languages.fr.menus.main]]
       name = "Contributions"
       pageRef = "/contributions"
-      weight = 30
-    [[languages.fr.menus.main]]
-      name = "À propos"
-      pageRef = "/a-propos"
       weight = 40
     [[languages.fr.menus.main]]
       name = "Contact"
       pageRef = "/contact"
       weight = 50
+    [[languages.fr.menus.footer]]
+      name = "À propos"
+      pageRef = "/a-propos"
+      weight = 5
     [[languages.fr.menus.footer]]
       name = "Colophon"
       pageRef = "/colophon"
@@ -175,29 +183,37 @@ theme = []
       tagline = "Cloud & DevOps architect. OpenStack at scale, infrastructure as code, system images."
       translationAvailable = "This page is also available in English."
       translationMissing = "This page is not available in English yet. This link goes to the home page."
+    # A language-level markup block does not inherit the site one, so the
+    # highlighter is told again to emit classes: inline styles break the CSP.
+    [languages.en.markup.highlight]
+      noClasses = false
     [languages.en.markup.goldmark.extensions.typographer]
       leftDoubleQuote  = "&ldquo;"
       rightDoubleQuote = "&rdquo;"
     [[languages.en.menus.main]]
-      name = "Articles"
-      pageRef = "/articles"
-      weight = 10
-    [[languages.en.menus.main]]
       name = "Projects"
       pageRef = "/projects"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Career"
+      pageRef = "/career"
       weight = 20
+    [[languages.en.menus.main]]
+      name = "Articles"
+      pageRef = "/articles"
+      weight = 30
     [[languages.en.menus.main]]
       name = "Contributions"
       pageRef = "/contributions"
-      weight = 30
-    [[languages.en.menus.main]]
-      name = "About"
-      pageRef = "/about"
       weight = 40
     [[languages.en.menus.main]]
       name = "Contact"
       pageRef = "/contact"
       weight = 50
+    [[languages.en.menus.footer]]
+      name = "About"
+      pageRef = "/about"
+      weight = 5
     [[languages.en.menus.footer]]
       name = "Colophon"
       pageRef = "/colophon"

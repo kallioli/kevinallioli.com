@@ -1,0 +1,47 @@
+{{- /* Open source activity over the last 52 weeks, one square per day.
+
+       Two sources, both written to data/ by the nightly CI run and both
+       optional:
+         - data/activity.json  {"days": {"2026-12-01": 3, ...}}
+           GitHub contributions, from scripts/fetch-activity.sh;
+         - data/contributions.yaml  Gerrit changes, by creation date.
+       Built at build time, so it is never older than the last deploy, and it
+       needs no script in the browser. Levels are quartiles of the busiest
+       day, so one huge day does not flatten the rest. */ -}}
+{{- $counts := dict -}}
+{{- with hugo.Data.activity -}}{{ with .days }}{{ range $day, $n := . }}
+  {{- $counts = merge $counts (dict $day (int $n)) -}}
+{{- end }}{{ end }}{{- end -}}
+{{- range hugo.Data.contributions.authored -}}
+  {{- $day := .created | string -}}
+  {{- $counts = merge $counts (dict $day (add (index $counts $day | default 0) 1)) -}}
+{{- end -}}
+
+{{- $end := now -}}
+{{- /* Start on the Sunday 52 weeks back, so columns are whole weeks. */ -}}
+{{- $start := $end.AddDate 0 0 (sub 0 (add 357 (int ($end.Weekday)))) -}}
+{{- $max := 0 -}}
+{{- range $i := seq 0 363 -}}
+  {{- $n := index $counts (($start.AddDate 0 0 $i).Format "2006-01-02") | default 0 -}}
+  {{- if gt $n $max }}{{ $max = $n }}{{ end -}}
+{{- end -}}
+{{- $total := 0 -}}
+<figure class="heatmap">
+  <figcaption class="heatmap__head">
+    <span>{{ i18n "activityTitle" }}</span>
+    <span class="heatmap__src">{{ i18n "activitySources" }}</span>
+  </figcaption>
+  <div class="heatmap__grid" role="img" aria-label="{{ i18n "activityAlt" }}">
+    {{- range $i := seq 0 363 }}
+    {{- $d := $start.AddDate 0 0 $i }}
+    {{- $n := index $counts ($d.Format "2006-01-02") | default 0 }}
+    {{- $total = add $total $n }}
+    {{- $lvl := 0 }}
+    {{- if and (gt $n 0) (gt $max 0) }}
+      {{- $q := div (mul $n 4.0) $max }}
+      {{- $lvl = cond (ge $q 3.0) 4 (cond (ge $q 2.0) 3 (cond (ge $q 1.0) 2 1)) }}
+    {{- end }}
+    <span class="h{{ $lvl }}"></span>
+    {{- end }}
+  </div>
+</figure>

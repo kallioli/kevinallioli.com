@@ -1,0 +1,15 @@
+{{- /* A company mark for the career timeline, by key (cheops, infomaniak,
+       stackops, aneo, arismore). Raster marks are resized at build time;
+       an SVG mark is inlined. No key, or no file: the initials instead. */ -}}
+{{- $key := .key -}}
+{{- $initials := .initials | default "" -}}
+{{- with resources.Get (printf "img/logos/%s.svg" $key) -}}
+<span class="co-logo co-logo--{{ $key }}">{{ .Content | safeHTML }}</span>
+{{- else -}}
+  {{- with resources.Get (printf "img/logos/%s.png" $key) -}}
+    {{- $img := .Process "fit 112x112 webp q85" -}}
+<span class="co-logo co-logo--{{ $key }}"><img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="" loading="lazy" decoding="async"></span>
+  {{- else -}}
+<span class="co-logo co-logo--initials" aria-hidden="true">{{ $initials }}</span>
+  {{- end -}}
+{{- end -}}

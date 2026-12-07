@@ -5,6 +5,7 @@ translationKey: "oic"
 weight: 10
 description: "Cloud images for OpenStack and Proxmox: reproducible builds, keyless cosign signatures, provenance embedded in every image."
 status: "Active since 2022 - more than 35 images, 23 operating system families"
+icons: [openstack, proxmox, rockylinux, debian, nixos, talos, freebsd, opnsense]
 facts:
   - key: "site"
     value: "openimages.cloud"

@@ -3,7 +3,8 @@
        Two sources, both written to data/ by the nightly CI run and both
        optional:
          - data/activity.json  {"days": {"2026-12-01": 3, ...}}
-           GitHub contributions, from scripts/fetch-activity.sh;
+           the GitHub calendar of the whole account (every repository,
+           orgs included), from scripts/fetch-activity.sh;
          - data/contributions.yaml  Gerrit changes, by creation date.
        Built at build time, so it is never older than the last deploy, and it
        needs no script in the browser. Levels are quartiles of the busiest

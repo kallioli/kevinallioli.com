@@ -18,8 +18,9 @@
 # load the Cloudflare Turnstile widget and post the form to the contact
 # Worker. Their policy replaces the site-wide one (`!` drops the header the
 # `/*` rule added; without it the two policies would be joined and the
-# stricter one would block the widget).
-{{- $contact := printf "Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action %s; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' '%s' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests" (strings.TrimSuffix "/" site.Params.contactEndpoint) $js.Data.Integrity }}
+# stricter one would block the widget). form-action needs 'self' too:
+# Chrome applies it to the Worker's 303 redirect back to /contact/merci/.
+{{- $contact := printf "Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self' %s; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' '%s' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests" (strings.TrimSuffix "/" site.Params.contactEndpoint) $js.Data.Integrity }}
 /contact/
   ! Content-Security-Policy
   {{ $contact }}

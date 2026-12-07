@@ -39,18 +39,22 @@ jobs:
       # Fetched before the build so that the build is what validates it: a
       # status Gerrit reports and the register layout does not handle fails
       # here, exactly as it would for a hand-written edit.
-      - name: Refresh the contributions register
+      - name: Refresh the contributions register and the activity calendar
         id: refresh
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          # Read-only use: the GraphQL calendar query accepts any token.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           ./scripts/fetch-contributions.sh
-          if git diff --quiet -- data/contributions.yaml; then
+          ./scripts/fetch-activity.sh
+          if git diff --quiet -- data/contributions.yaml && git ls-files --error-unmatch data/activity.json >/dev/null 2>&1 && git diff --quiet -- data/activity.json; then
             echo "changed=false" >> "${GITHUB_OUTPUT}"
-            echo "register unchanged"
+            echo "data unchanged"
           else
             echo "changed=true" >> "${GITHUB_OUTPUT}"
-            git --no-pager diff --stat -- data/contributions.yaml
+            git --no-pager diff --stat -- data/
           fi
 
       - name: Install pinned Hugo extended
@@ -80,13 +84,13 @@ jobs:
       # Only now, with the site built and verified against the refreshed data,
       # is it worth recording. Nothing unverified reaches main.
       - name: Commit the refreshed register
-        if: github.event_name == 'schedule' && steps.refresh.outputs.changed == 'true'
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && steps.refresh.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.yaml
-          git commit -m "chore(contributions): refresh the register from Gerrit"
+          git add data/contributions.yaml data/activity.json
+          git commit -m "chore(data): refresh the Gerrit register and the GitHub calendar"
           # Fail rather than force. A rejected push means someone pushed in
           # the meantime, and tomorrow's run picks the register up again.
           git push origin HEAD:main

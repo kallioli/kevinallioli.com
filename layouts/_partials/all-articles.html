@@ -1,0 +1,11 @@
+{{- /* Every published article, whichever language it is written in, newest
+       first. The French and English sets are different pieces, not
+       translations, so each listing shows both and marks the ones in the
+       other language. Returns a slice of pages. */ -}}
+{{- $all := slice -}}
+{{- range hugo.Sites -}}
+  {{- range where (where .RegularPages "Section" "articles") "Params.hidden" "!=" true -}}
+    {{- $all = $all | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $all "Date" "desc") -}}

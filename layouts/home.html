@@ -138,31 +138,18 @@
   </section>
   {{- end }}
 
-  {{- /* Articles in this language first; otherwise the other language's,
-         because a piece for the upstream community is in English
-         whichever home page the reader landed on. */}}
-  {{- $articles := where (where .Site.RegularPages "Section" "articles") "Params.hidden" "!=" true }}
-  {{- $fallback := false }}
-  {{- if not $articles }}
-    {{- range hugo.Sites }}
-      {{- if and (not $articles) (ne .Language.Lang $.Site.Language.Lang) }}
-        {{- $articles = where (where .RegularPages "Section" "articles") "Params.hidden" "!=" true }}
-        {{- $fallback = true }}
-      {{- end }}
-    {{- end }}
-  {{- end }}
+  {{- $articles := partial "all-articles.html" . }}
   <section class="home-section" id="articles" aria-labelledby="h-articles">
     <div class="section-head">
       <h2 id="h-articles">{{ i18n "latestArticles" }}</h2>
       <p><a href="{{ (.Site.GetPage "/articles").RelPermalink }}">{{ i18n "allArticles" }} →</a></p>
     </div>
     {{- if $articles }}
-    {{- if $fallback }}<p class="empty-state">{{ i18n "articlesOtherLanguage" }}</p>{{ end }}
     <div class="cards">
       {{- range first 3 $articles }}
-      <a class="card card--link" href="{{ .RelPermalink }}"{{ if ne .Language.Lang $.Site.Language.Lang }} hreflang="{{ .Language.Lang }}"{{ end }}>
+      <a class="card card--link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">
         <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .Params.track }} · {{ . }}{{ end }}</span>
-        <span class="card__title">{{ .Title }}</span>
+        <span class="card__title">{{ partial "lang-badge.html" (dict "page" . "site" $.Site) }} {{ .Title }}</span>
         {{- with .Description }}<span class="card__text">{{ . }}</span>{{ end }}
       </a>
       {{- end }}

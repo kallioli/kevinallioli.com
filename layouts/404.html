@@ -14,7 +14,7 @@
       <h1 id="h-404">{{ i18n "pageNotFound" }}</h1>
       <p class="lede">{{ i18n "pageNotFoundBody" }}</p>
       <div class="cta"><a class="btn btn--primary" href="{{ .Site.Home.RelPermalink }}">{{ i18n "home404" }}</a></div>
-      <nav aria-label="{{ i18n "mainNav" }}">
+      <nav aria-label="{{ i18n "sitePages" }}">
         <ul class="link-row notfound__links">
           {{- range .Site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
         </ul>

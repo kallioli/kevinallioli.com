@@ -139,6 +139,10 @@ $narrow: 47.5rem; // 760px: below this the nav becomes a drawer
 .hero__lead { margin: 0; font-size: #{"clamp(1.125rem, 1rem + 0.5vw, 1.3125rem)"}; line-height: 1.55; color: var(--c-muted); max-width: 35rem; text-wrap: pretty; }
 .hero .cta { margin-top: 0.4rem; }
 .btn { border-radius: 8px; padding: 0.8rem 1.375rem; }
+// A button is as clickable as a link and should say so: browsers default
+// <button> to the arrow.
+button, [type="submit"], label:has(> input[type="radio"]) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
 
 // The terminal. Static, but it reads like one.
 .term {

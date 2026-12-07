@@ -33,7 +33,7 @@ jobs:
     initials: "SO"
     role: "Ingénieur système indépendant"
     when: "12/2017 · aujourd'hui"
-    org: "StackOps · Saint-Julien-en-Genevois, France · en parallèle"
+    org: "StackOps · région genevoise · en parallèle"
     points:
       - "Plateforme de supervision « Sentinel » (Zabbix auto-hébergé)"
       - "Serveurs MCP reliant des agents IA aux infrastructures"

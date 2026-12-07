@@ -1,0 +1,21 @@
+{{- /* Markdown tables, wrapped so a wide one scrolls on its own and can be
+       reached and scrolled from the keyboard. Alignment goes through a
+       class: an inline style would be refused by the CSP. */ -}}
+{{- $cols := slice }}{{ range first 1 .THead }}{{ range . }}{{ $cols = $cols | append (.Text | plainify) }}{{ end }}{{ end -}}
+<div class="table-scroll" tabindex="0" role="region" aria-label="{{ i18n "tableLabel" }} : {{ delimit $cols ", " }} ({{ .Ordinal | add 1 }})">
+<table
+  {{- range $k, $v := .Attributes }}
+    {{- if $v }} {{ printf "%s=%q" $k ($v | string) | safeHTMLAttr }}{{ end }}
+  {{- end }}>
+  <thead>
+    {{- range .THead }}
+    <tr>{{ range . }}<th{{ with .Alignment }} class="ta-{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>{{ range . }}<td{{ with .Alignment }} class="ta-{{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

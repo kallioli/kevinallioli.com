@@ -18,12 +18,14 @@
       {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
       <span class="featured__go">{{ i18n "readArticle" }} →</span>
     </div>
-    <dl class="term term--facts">
-      <div class="term__bar"><span></span><span></span><span></span><b>{{ path.Base .RelPermalink }}.md</b></div>
+    <div class="term term--facts">
+      <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span><b>{{ path.Base .RelPermalink }}.md</b></div>
+      <dl>
       <div><dt>date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd></div>
       <div><dt>read</dt><dd>{{ .ReadingTime }} min</dd></div>
       {{- with .Params.tags }}<div><dt>tags</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-    </dl>
+      </dl>
+    </div>
   </a>
   {{- end }}
 

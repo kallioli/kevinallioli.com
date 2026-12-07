@@ -104,6 +104,9 @@ jobs:
         with:
           name: site
           path: public/
+          # upload-artifact drops dotfiles by default, which would silently
+          # leave /.well-known/security.txt out of every deploy.
+          include-hidden-files: true
           retention-days: 7
 
   secrets-scan:

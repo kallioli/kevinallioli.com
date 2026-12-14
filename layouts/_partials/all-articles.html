@@ -1,11 +1,19 @@
 {{- /* Every published article, whichever language it is written in, newest
-       first. The French and English sets are different pieces, not
-       translations, so each listing shows both and marks the ones in the
-       other language. Returns a slice of pages. */ -}}
+       first. Most French and English articles are different pieces, so each
+       listing shows both and marks the ones in the other language. When an
+       article exists in both languages, only the version in the listing's
+       language is kept. Takes the current page, returns a slice of pages. */ -}}
+{{- $lang := .Language.Lang -}}
 {{- $all := slice -}}
 {{- range hugo.Sites -}}
   {{- range where (where .RegularPages "Section" "articles") "Params.hidden" "!=" true -}}
-    {{- $all = $all | append . -}}
+    {{- $keep := true -}}
+    {{- if ne .Language.Lang $lang -}}
+      {{- range .Translations -}}
+        {{- if eq .Language.Lang $lang }}{{ $keep = false }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $keep }}{{ $all = $all | append . }}{{ end -}}
   {{- end -}}
 {{- end -}}
 {{- return (sort $all "Date" "desc") -}}

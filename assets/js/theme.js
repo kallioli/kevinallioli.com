@@ -214,18 +214,22 @@
     }
 
     Array.prototype.forEach.call(blocks, function (pre) {
-      var host = pre.parentElement && pre.parentElement.classList.contains("highlight") ? pre.parentElement : pre;
-      var wrap = document.createElement("div");
-      wrap.className = "codeblock";
-      host.parentNode.insertBefore(wrap, host);
-      wrap.appendChild(host);
+      var wrap = pre.closest(".codeblock");
+      if (!wrap) {
+        var host = pre.parentElement && pre.parentElement.classList.contains("highlight") ? pre.parentElement : pre;
+        wrap = document.createElement("div");
+        wrap.className = "codeblock";
+        host.parentNode.insertBefore(wrap, host);
+        wrap.appendChild(host);
+      }
+      var bar = wrap.querySelector(".codeblock__bar") || wrap;
 
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "copy-btn";
       btn.textContent = L.copy;
       btn.setAttribute("aria-label", L.aria);
-      wrap.appendChild(btn);
+      bar.appendChild(btn);
 
       var timer;
       btn.addEventListener("click", function () {

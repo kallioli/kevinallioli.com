@@ -70,7 +70,7 @@ I did what Linux distribution packages do: the repository does not contain
 Zabbix. It holds the upstream version it targets, the files I add, and my
 changes as patches, one per topic:
 
-```
+```text
 0001-build-msvc-makefiles.patch
 0002-platform-headers.patch
 0003-threads-instead-of-fork.patch

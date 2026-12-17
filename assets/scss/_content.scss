@@ -161,3 +161,31 @@ figcaption {
 // and shrink to the column.
 .figure-diagram { margin-block: calc(var(--step) * 1.25); }
 .figure-diagram img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+
+// Copy button on code blocks, added by the script. Always visible on touch
+// screens; on a pointer it appears when the block is hovered or focused.
+.codeblock { position: relative; }
+.prose > .codeblock { max-width: none; }
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--f-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: #c9d6e3;
+  background: #13233a;
+  border: 1px solid #2a4060;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+.copy-btn:hover { color: #6fd0f2; border-color: #6fd0f2; }
+.copy-btn.is-copied { color: #4cd98a; border-color: #4cd98a; }
+@media (hover: hover) {
+  .copy-btn { opacity: 0; }
+  .codeblock:hover .copy-btn,
+  .codeblock:focus-within .copy-btn,
+  .copy-btn.is-copied { opacity: 1; }
+}

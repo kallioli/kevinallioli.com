@@ -1,4 +1,4 @@
-// The only script on the site. It does two small things and nothing else:
+// The only script on the site. It does a few small things and nothing else:
 //
 // 1. Theme. It reads a stored preference, applies it before first paint,
 //    and reveals the toggle. The site is dark by default, in CSS; light is
@@ -12,6 +12,9 @@
 // 4. Counters. The figures on the home page count up from zero the first
 //    time they scroll into view. The HTML holds the final value, so without
 //    the script, or with reduced motion, the figure is simply there.
+// 5. Copy. Every code block in an article gets a "Copy" button. A click puts
+//    the code on the clipboard and the button says so for two seconds; a
+//    screen reader hears the same through a polite live region.
 (function () {
   var root = document.documentElement;
   var KEY = "theme";
@@ -170,4 +173,76 @@
     window.addEventListener("resize", update);
     update();
   }
+
+  // ------------------------------------------------------------------ copy
+  document.addEventListener("DOMContentLoaded", function () {
+    var blocks = document.querySelectorAll(".prose pre");
+    if (!blocks.length) return;
+    var fr = (root.getAttribute("lang") || "").indexOf("fr") === 0;
+    var L = fr
+      ? { copy: "Copier", done: "Copié", fail: "Échec", said: "Code copié dans le presse-papiers", aria: "Copier le code" }
+      : { copy: "Copy", done: "Copied", fail: "Failed", said: "Code copied to the clipboard", aria: "Copy the code" };
+
+    var live = document.createElement("p");
+    live.className = "visually-hidden";
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+
+    function textOf(pre) {
+      var code = pre.querySelector("code") || pre;
+      var clone = code.cloneNode(true);
+      Array.prototype.forEach.call(clone.querySelectorAll(".ln, .lnt"), function (n) { n.remove(); });
+      return clone.textContent.replace(/\n$/, "");
+    }
+
+    function write(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.className = "visually-hidden";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        area.remove();
+        ok ? resolve() : reject();
+      });
+    }
+
+    Array.prototype.forEach.call(blocks, function (pre) {
+      var host = pre.parentElement && pre.parentElement.classList.contains("highlight") ? pre.parentElement : pre;
+      var wrap = document.createElement("div");
+      wrap.className = "codeblock";
+      host.parentNode.insertBefore(wrap, host);
+      wrap.appendChild(host);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = L.copy;
+      btn.setAttribute("aria-label", L.aria);
+      wrap.appendChild(btn);
+
+      var timer;
+      btn.addEventListener("click", function () {
+        write(textOf(pre)).then(function () {
+          btn.textContent = "\u2713 " + L.done;
+          btn.classList.add("is-copied");
+          live.textContent = L.said;
+        }, function () {
+          btn.textContent = L.fail;
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = L.copy;
+          btn.classList.remove("is-copied");
+          live.textContent = "";
+        }, 2000);
+      });
+    });
+  });
 })();

@@ -1,7 +1,7 @@
 ---
 title: "Porter le proxy Zabbix sous Windows : des processus aux threads"
-date: 2026-12-14
-draft: true
+date: 2026-12-17
+draft: false
 description: "Zabbix ne publie son proxy que pour Linux. Le faire tourner comme un service Windows natif tient presque entièrement à une décision : un thread par worker au lieu d'un processus."
 pillar: "Supervision"
 tags: ["zabbix", "windows", "supervision", "portage", "msi"]
@@ -17,6 +17,8 @@ officiel du proxy pour Windows et l'installe comme un service Windows
 ordinaire, livré en MSI. Cet article explique ce qu'il a fallu changer, et
 pourquoi presque tout découle d'une seule décision.
 
+![Les équipements du site remontent leurs données au proxy Zabbix installé sur le serveur Windows du site, qui les garde dans un tampon SQLite et les envoie par lots au serveur Zabbix, chez le prestataire ou dans le cloud.](img/articles/proxy-zabbix-windows/position-proxy.svg "Le proxy collecte sur place et transmet au serveur Zabbix.")
+
 > Build communautaire non officiel, sans lien avec Zabbix SIA. « Zabbix »
 > est une marque de Zabbix SIA.
 
@@ -31,6 +33,8 @@ sockets Unix.
 Windows n'a pas de `fork()`. On peut l'émuler, mais mal et lentement. Le
 choix du portage est autre : **chaque worker devient un thread d'un seul
 processus**. Cette décision entraîne presque tout le reste.
+
+![Sur Linux, le processus principal zabbix_proxy crée par fork un processus par type de worker, qui partagent une mémoire partagée, communiquent par sockets Unix et pinguent avec fping. Dans le portage Windows, un seul service contient un thread par worker, partage le tas, communique en TCP local, utilise l'API ICMP de Windows et un tampon SQLite en mode WAL.](img/articles/proxy-zabbix-windows/processus-threads.svg "Même code de Zabbix, deux modèles d'exécution.")
 
 ## Ce que ce choix change
 

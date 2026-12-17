@@ -162,8 +162,8 @@ figcaption {
 .figure-diagram { margin-block: calc(var(--step) * 1.25); }
 .figure-diagram img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
-// Copy button on code blocks, added by the script. Always visible on touch
-// screens; on a pointer it appears when the block is hovered or focused.
+// Copy button on code blocks, added by the script. Always visible, so
+// nobody has to discover it by hovering.
 .codeblock { position: relative; }
 .prose > .codeblock { max-width: none; }
 .copy-btn {
@@ -183,9 +183,3 @@ figcaption {
 }
 .copy-btn:hover { color: #6fd0f2; border-color: #6fd0f2; }
 .copy-btn.is-copied { color: #4cd98a; border-color: #4cd98a; }
-@media (hover: hover) {
-  .copy-btn { opacity: 0; }
-  .codeblock:hover .copy-btn,
-  .codeblock:focus-within .copy-btn,
-  .copy-btn.is-copied { opacity: 1; }
-}

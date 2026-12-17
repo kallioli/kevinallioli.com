@@ -591,8 +591,11 @@ a.stat:hover b { color: var(--c-accent); }
 .byline .tag, .article-list .tag { margin: 0; }
 
 .article-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 50rem; }
+// Articles read on a slightly wider column than the site measure: long
+// technical lines and diagrams need the room.
+.article-body .prose { max-width: 48rem; }
 @media (min-width: 64rem) {
-  .article-body--toc { grid-template-columns: 14rem minmax(0, var(--measure)); gap: 3rem; max-width: none; }
+  .article-body--toc { grid-template-columns: 14rem minmax(0, 48rem); gap: 3rem; max-width: none; }
   .article-body--toc .toc { position: sticky; top: 5.5rem; align-self: start; }
 }
 .article .toc { border: var(--rule); border-radius: var(--radius); background: var(--c-surface); padding: 1rem 1.1rem; font-size: 0.8125rem; }

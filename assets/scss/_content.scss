@@ -37,16 +37,9 @@
     word-break: break-word;
   }
 
-  // Code, tables and figures may break the measure once there is room on
-  // either side. Below that width they scroll in place.
+  // Code, tables and figures share the text's left edge and width: one
+  // column, nothing poking out. They scroll in place when too wide.
   pre, .table-scroll, figure { max-width: none; }
-
-  @media (min-width: 72rem) {
-    > .highlight,
-    > .table-scroll,
-    > pre,
-    > figure { margin-inline: -2.5rem; }
-  }
 
   a { overflow-wrap: break-word; }
 }

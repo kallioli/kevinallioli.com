@@ -23,7 +23,7 @@ official source code, could run as a normal Windows service, installed from
 an MSI. [The result is on GitHub](/en/projects/zabbix-proxy-windows/). Here
 is how it works, and where it still falls short.
 
-![On-site devices report to the Zabbix proxy installed on the site's Windows server, which keeps the data in a SQLite buffer and sends it in batches to the Zabbix server, at the provider or in the cloud.](img/articles/proxy-zabbix-windows/en-position-proxy.svg "The proxy collects on site and forwards to the Zabbix server.")
+![On-site devices report to the Zabbix proxy installed on the site's Windows server, which keeps the data in a SQLite buffer and sends it in batches to the Zabbix server, at the provider or in the cloud.](img/articles/proxy-zabbix-windows/en-position-proxy.svg "The proxy collects on site and forwards to the Zabbix server. Icons: selfh.st/icons, CC BY 4.0.")
 
 > Unofficial community build, not affiliated with Zabbix SIA.
 
@@ -39,7 +39,7 @@ did not want to build on that. I went the other way: **every worker becomes a
 thread, inside a single process**. Once that choice is made, most of the rest
 follows on its own.
 
-![On Linux, the main zabbix_proxy process forks one process per kind of worker; they share memory, talk over Unix sockets and ping through fping. In the Windows port, a single service holds one thread per worker, shares the heap, talks over local TCP, uses the Windows ICMP API and a SQLite buffer in WAL mode.](img/articles/proxy-zabbix-windows/en-processus-threads.svg "Same Zabbix code, two execution models.")
+![On Linux, the main zabbix_proxy process forks one process per kind of worker; they share memory, talk over Unix sockets and ping through fping. In the Windows port, a single service holds one thread per worker, shares the heap, talks over local TCP, uses the Windows ICMP API and a SQLite buffer in WAL mode.](img/articles/proxy-zabbix-windows/en-processus-threads.svg "Same Zabbix code, two execution models. Icons: selfh.st/icons, CC BY 4.0.")
 
 In practice:
 

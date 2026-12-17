@@ -23,7 +23,7 @@ compilé depuis le code officiel, comme un service Windows normal, installé
 avec un MSI. [Le résultat est sur GitHub](/projets/zabbix-proxy-windows/).
 Voilà comment ça marche, et ce qui coince encore.
 
-![Les équipements du site remontent leurs données au proxy Zabbix installé sur le serveur Windows du site, qui les garde dans un tampon SQLite et les envoie par lots au serveur Zabbix, chez le prestataire ou dans le cloud.](img/articles/proxy-zabbix-windows/position-proxy.svg "Le proxy collecte sur place et transmet au serveur Zabbix.")
+![Les équipements du site remontent leurs données au proxy Zabbix installé sur le serveur Windows du site, qui les garde dans un tampon SQLite et les envoie par lots au serveur Zabbix, chez le prestataire ou dans le cloud.](img/articles/proxy-zabbix-windows/position-proxy.svg "Le proxy collecte sur place et transmet au serveur Zabbix. Icônes : selfh.st/icons, CC BY 4.0.")
 
 > Build communautaire non officiel, sans lien avec Zabbix SIA.
 
@@ -40,7 +40,7 @@ je ne voulais pas bâtir là-dessus. J'ai pris l'autre chemin : **chaque
 worker devient un thread, dans un seul processus**. Une fois ce choix fait,
 le reste suit presque tout seul.
 
-![Sur Linux, le processus principal zabbix_proxy crée par fork un processus par type de worker, qui partagent une mémoire partagée, communiquent par sockets Unix et pinguent avec fping. Dans le portage Windows, un seul service contient un thread par worker, partage le tas, communique en TCP local, utilise l'API ICMP de Windows et un tampon SQLite en mode WAL.](img/articles/proxy-zabbix-windows/processus-threads.svg "Même code de Zabbix, deux modèles d'exécution.")
+![Sur Linux, le processus principal zabbix_proxy crée par fork un processus par type de worker, qui partagent une mémoire partagée, communiquent par sockets Unix et pinguent avec fping. Dans le portage Windows, un seul service contient un thread par worker, partage le tas, communique en TCP local, utilise l'API ICMP de Windows et un tampon SQLite en mode WAL.](img/articles/proxy-zabbix-windows/processus-threads.svg "Même code de Zabbix, deux modèles d'exécution. Icônes : selfh.st/icons, CC BY 4.0.")
 
 Concrètement :
 

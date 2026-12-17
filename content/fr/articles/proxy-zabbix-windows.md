@@ -2,7 +2,7 @@
 title: "Porter le proxy Zabbix sous Windows : des processus aux threads"
 date: 2026-12-17
 draft: false
-description: "Zabbix ne publie son proxy que pour Linux. Je l'ai porté sous Windows, en service natif livré en MSI. Ce qu'il a fallu changer, et ce qui ne marche pas encore."
+description: "Un proxy Zabbix sur un serveur Windows, sans VM Linux à côté. Comment je l'ai porté, des processus aux threads."
 pillar: "Supervision"
 tags: ["zabbix", "windows", "supervision", "portage", "msi"]
 ---

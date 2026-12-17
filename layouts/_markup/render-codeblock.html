@@ -1,0 +1,23 @@
+{{- /* Fenced code blocks: a bar with the language, highlighting through
+       Chroma with classes (inline styles would break the CSP), and line
+       numbers once a block is long enough for them to help. The copy
+       button is added to the bar by the site script. */ -}}
+{{- $type := .Type | default "text" -}}
+{{- $names := dict
+    "bash" "Bash" "sh" "Shell" "shell" "Shell" "console" "Console" "zsh" "Zsh"
+    "powershell" "PowerShell" "ps1" "PowerShell" "pwsh" "PowerShell"
+    "python" "Python" "py" "Python" "go" "Go" "rust" "Rust" "nix" "Nix"
+    "yaml" "YAML" "yml" "YAML" "json" "JSON" "jsonc" "JSON" "toml" "TOML" "ini" "INI"
+    "hcl" "HCL" "terraform" "Terraform" "sql" "SQL" "dockerfile" "Dockerfile"
+    "javascript" "JavaScript" "js" "JavaScript" "typescript" "TypeScript" "ts" "TypeScript"
+    "html" "HTML" "css" "CSS" "diff" "Diff" "nginx" "Nginx" "c" "C" "make" "Makefile"
+-}}
+{{- $label := index $names (lower $type) -}}
+{{- $lines := len (split (strings.TrimRight "\n" .Inner) "\n") -}}
+{{- $opts := merge (dict "noClasses" false "lineNos" (cond (ge $lines 4) "inline" false) "wrapperClass" "highlight") .Options -}}
+<div class="codeblock{{ if $label }} codeblock--lang{{ end }}">
+  <div class="codeblock__bar">
+    {{- with $label }}<span class="codeblock__lang">{{ . }}</span>{{ end -}}
+  </div>
+  {{- transform.Highlight .Inner $type $opts -}}
+</div>

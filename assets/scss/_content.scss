@@ -162,15 +162,37 @@ figcaption {
 .figure-diagram { margin-block: calc(var(--step) * 1.25); }
 .figure-diagram img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
-// Copy button on code blocks, added by the script. Always visible, so
-// nobody has to discover it by hovering.
-.codeblock { position: relative; }
+// Code blocks: a bar on top with the language and the copy button, the
+// code below. The ground is always dark, in both themes, so the colours
+// here are fixed rather than taken from the theme tokens.
+.codeblock {
+  position: relative;
+  background: var(--c-code);
+  border: 1px solid #1f3047;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
 .prose > .codeblock { max-width: none; }
+.codeblock pre, .codeblock pre.chroma { border: 0; border-radius: 0; margin: 0; background: transparent; }
+.codeblock__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.5rem 0.3rem 1.125rem;
+  border-bottom: 1px solid #1f3047;
+  background: #0f1d2f;
+}
+.codeblock__lang {
+  font-family: var(--f-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: #9fb0c3;
+}
 .copy-btn {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.25rem 0.6rem;
+  margin-inline-start: auto;
+  padding: 0.2rem 0.6rem;
   font-family: var(--f-mono);
   font-size: var(--fs-meta);
   line-height: 1.4;
@@ -179,7 +201,23 @@ figcaption {
   border: 1px solid #2a4060;
   border-radius: var(--radius-s);
   cursor: pointer;
-  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+  transition: color 0.15s, border-color 0.15s;
 }
 .copy-btn:hover { color: #6fd0f2; border-color: #6fd0f2; }
 .copy-btn.is-copied { color: #4cd98a; border-color: #4cd98a; }
+
+// Syntax colours for article code, readable on the dark ground in both
+// themes: keywords in the accent, strings green, numbers amber, functions
+// violet, variables peach, comments muted.
+.codeblock .chroma {
+  color: #dbe5ef;
+  .c, .ch, .cm, .c1, .cs, .cp, .cpf { color: #7f93a8; font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: #6fd0f2; font-weight: 600; }
+  .o, .p { color: #9fb0c3; }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: #7ee2a8; }
+  .m, .mb, .mf, .mh, .mi, .il, .mo { color: #f0b35a; }
+  .nf, .fm, .nb, .bp { color: #c3a6ff; }
+  .nv, .vc, .vg, .vi, .vm { color: #ffb38a; }
+  .na, .nt, .nc, .nd, .nn, .nx, .py { color: #8fd3ff; }
+  .ln, .lnt { color: #3d5370; margin-inline-end: 1rem; user-select: none; }
+}

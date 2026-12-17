@@ -73,7 +73,7 @@ J'ai fait comme les paquets de distribution Linux : le dépôt ne contient
 pas Zabbix. Il contient la version amont visée, les fichiers que j'ajoute,
 et mes modifications sous forme de patches, un par sujet :
 
-```
+```text
 0001-build-msvc-makefiles.patch
 0002-platform-headers.patch
 0003-threads-instead-of-fork.patch

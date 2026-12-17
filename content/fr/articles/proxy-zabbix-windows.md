@@ -2,82 +2,74 @@
 title: "Porter le proxy Zabbix sous Windows : des processus aux threads"
 date: 2026-12-17
 draft: false
-description: "Zabbix ne publie son proxy que pour Linux. Le faire tourner comme un service Windows natif tient presque entièrement à une décision : un thread par worker au lieu d'un processus."
+description: "Zabbix ne publie son proxy que pour Linux. Je l'ai porté sous Windows, en service natif livré en MSI. Ce qu'il a fallu changer, et ce qui ne marche pas encore."
 pillar: "Supervision"
 tags: ["zabbix", "windows", "supervision", "portage", "msi"]
 ---
 
-Zabbix publie son proxy pour Linux uniquement. Quand un site à superviser
-n'a qu'un serveur Windows, il reste trois options : une machine virtuelle
-Linux de plus à maintenir, WSL, ou pas de proxy du tout. Aucune n'est
-satisfaisante pour un prestataire qui gère plusieurs sites clients.
+Zabbix ne publie son proxy que pour Linux. Sur le papier, ce n'est pas un
+problème : on pose une petite VM Linux sur le site et on n'en parle plus.
 
-[Le portage](/projets/zabbix-proxy-windows/) compile le code source
-officiel du proxy pour Windows et l'installe comme un service Windows
-ordinaire, livré en MSI. Cet article explique ce qu'il a fallu changer, et
-pourquoi presque tout découle d'une seule décision.
+Dans la vraie vie, chez pas mal de clients, il n'y a qu'un serveur Windows.
+Pas de compétence Linux en interne, parfois une politique qui l'interdit
+carrément. Et quand on en installe une quand même, on se retrouve avec
+la fameuse VM Linux isolée que personne n'ose toucher.
+
+Alors j'ai voulu savoir si on pouvait faire tourner le vrai proxy Zabbix,
+compilé depuis le code officiel, comme un service Windows normal, installé
+avec un MSI. [Le résultat est sur GitHub](/projets/zabbix-proxy-windows/).
+Voilà comment ça marche, et ce qui coince encore.
 
 ![Les équipements du site remontent leurs données au proxy Zabbix installé sur le serveur Windows du site, qui les garde dans un tampon SQLite et les envoie par lots au serveur Zabbix, chez le prestataire ou dans le cloud.](img/articles/proxy-zabbix-windows/position-proxy.svg "Le proxy collecte sur place et transmet au serveur Zabbix.")
 
 > Build communautaire non officiel, sans lien avec Zabbix SIA. « Zabbix »
 > est une marque de Zabbix SIA.
 
-## Un proxy Zabbix, c'est une famille de processus
+## Le vrai problème : `fork()`
 
-Sur Linux, le proxy démarre un processus principal qui crée par `fork()` un
-processus par type de travail : pollers, trappers, pingers, syncers,
-gestionnaire de préprocesseurs, etc. Ces processus partagent des caches en
-mémoire partagée, se synchronisent avec des verrous et se parlent par des
-sockets Unix.
+Sous Linux, le proxy n'est pas un programme, c'est une famille. Un processus
+principal démarre, puis crée par `fork()` un processus pour chaque type de
+travail : les pollers, les trappers, les pingers, les syncers, les
+préprocesseurs. Tout ce petit monde partage des caches en mémoire partagée
+et se parle par des sockets Unix.
 
-Windows n'a pas de `fork()`. On peut l'émuler, mais mal et lentement. Le
-choix du portage est autre : **chaque worker devient un thread d'un seul
-processus**. Cette décision entraîne presque tout le reste.
+Windows n'a pas de `fork()`. On peut l'émuler, mais c'est lent et fragile, et
+je ne voulais pas bâtir là-dessus. J'ai pris l'autre chemin : **chaque
+worker devient un thread, dans un seul processus**. Une fois ce choix fait,
+le reste suit presque tout seul.
 
 ![Sur Linux, le processus principal zabbix_proxy crée par fork un processus par type de worker, qui partagent une mémoire partagée, communiquent par sockets Unix et pinguent avec fping. Dans le portage Windows, un seul service contient un thread par worker, partage le tas, communique en TCP local, utilise l'API ICMP de Windows et un tampon SQLite en mode WAL.](img/articles/proxy-zabbix-windows/processus-threads.svg "Même code de Zabbix, deux modèles d'exécution.")
 
-## Ce que ce choix change
+Concrètement :
 
-### La mémoire partagée devient de la mémoire ordinaire
+- **La mémoire partagée disparaît.** Des threads d'un même processus voient
+  déjà la même mémoire. Les segments partagés deviennent des allocations
+  normales, et les verrous Unix sont remplacés par ceux de Windows.
+- **Les sockets Unix passent en TCP local.** Le protocole interne de Zabbix
+  ne bouge pas, seul le transport change.
+- **Plus besoin de `fping`.** Sous Linux, Zabbix lui délègue les pings, avec
+  des droits élevés. Ici, le proxy parle directement à l'API ICMP de
+  Windows. Pas de binaire en plus, pas d'élévation.
+- **SQLite passe en mode WAL.** C'est le tampon où le proxy garde les données
+  avant de les envoyer. Avec des threads, plusieurs syncers écrivent en même
+  temps dans la même base, et le mode par défaut les faisait s'attendre.
 
-Entre threads d'un même processus, il n'y a rien à partager : le tas est
-commun. Les segments de mémoire partagée deviennent des allocations
-ordinaires, et les verrous Unix sont remplacés par les primitives de
-synchronisation de Windows.
+Sur ce dernier point, j'ai mesuré avant d'affirmer quoi que ce soit. Sur
+mon poste de développement (disque NVMe, deux passes, six flux trapper en
+parallèle), le mode WAL vide la file d'attente 2,7 fois plus vite et encaisse
+trois fois plus de données entrantes que le mode par défaut. Le réglage
+`synchronous=OFF` fait partie du compromis, et il est expliqué dans les
+notes de version.
 
-### L'IPC interne passe en TCP local
+## Pourquoi je n'ai pas forké Zabbix
 
-Les composants du proxy échangent des messages par des sockets Unix. Le
-portage les remplace par des connexions TCP sur la boucle locale. Le
-protocole interne ne change pas, seul le transport.
+La tentation, c'était de copier le code de Zabbix dans mon dépôt et de le
+modifier. C'est rapide au début, et ingérable à la première nouvelle
+version.
 
-### Le ping ICMP parle directement à Windows
-
-Sur Linux, Zabbix délègue les pings à `fping`, qui demande des droits
-élevés. Le portage utilise l'API ICMP native de Windows : pas de binaire
-externe, pas d'élévation.
-
-### Le tampon SQLite en mode WAL
-
-Le proxy garde les données collectées dans une base SQLite en attendant de
-les envoyer au serveur. Avec des threads au lieu de processus, plusieurs
-syncers écrivent dans la même base au même moment. Le mode WAL (journal en
-écriture anticipée) évite qu'ils se bloquent mutuellement.
-
-## Ne pas forker Zabbix
-
-Le dépôt ne contient pas le code de Zabbix. Comme un paquet de
-distribution Linux, il contient la version amont épinglée et les
-modifications appliquées par-dessus :
-
-```
-UPSTREAM_VERSION   version de Zabbix ciblée
-overlay/           fichiers ajoutés (code Windows, makefiles nmake, MSI, tests)
-patches/           modifications des fichiers amont, une par sujet
-scripts/           préparation, rebase, régénération des patches
-```
-
-Les patches sont découpés par sujet, ce qui rend le portage lisible :
+J'ai fait comme les paquets de distribution Linux : le dépôt ne contient
+pas Zabbix. Il contient la version amont visée, les fichiers que j'ajoute,
+et mes modifications sous forme de patches, un par sujet :
 
 ```
 0001-build-msvc-makefiles.patch
@@ -91,14 +83,13 @@ Les patches sont découpés par sujet, ce qui rend le portage lisible :
 0009-portability-fixes.patch
 ```
 
-Lire `patches/` suffit pour savoir exactement ce que le portage change dans
-Zabbix. C'est aussi ce qui rend les mises à jour tenables : passer à une
-nouvelle version de Zabbix revient à réappliquer chaque patch en fusion à
-trois voies et à résoudre les conflits listés. Un workflow hebdomadaire
-fait cet essai à l'avance contre la dernière version publiée, pour qu'un
-changement amont incompatible se voie avant le jour de la sortie.
+Si vous voulez savoir exactement ce que je change dans Zabbix, vous lisez
+ce dossier, et c'est tout. Pour une nouvelle version, je réapplique les patches
+et je règle les conflits un par un. Et pour ne pas le découvrir le jour de
+la sortie, un workflow tourne chaque semaine contre la dernière version
+publiée : si un changement chez Zabbix casse un patch, je le vois avant.
 
-## Ce qui fonctionne
+## Ce qui marche, et ce qui ne marche pas
 
 | Fonction | État |
 |---|---|
@@ -110,38 +101,38 @@ changement amont incompatible se voie avant le jour de la sortie.
 | SSH, ODBC, LDAP | Oui |
 | Prétraitement, y compris JavaScript | Oui |
 | Supervision VMware | Compilée, pas encore testée sur un vCenter réel |
-| IPMI | Non, signalé comme non pris en charge |
+| IPMI | Non |
 
-La CI tourne sur Windows Server 2022 et 2025 : installation, démarrage et
-arrêt du service, mise à jour, collecte de bout en bout contre un serveur
-de substitution, et le proxy complet sous AddressSanitizer. Deux séries
-sont maintenues, Zabbix 8.0 LTS et 7.4, chacune sur sa branche : la version
-du proxy doit correspondre à la version majeure du serveur.
+Je préfère le dire franchement : VMware n'a jamais vu un vrai vCenter, et
+l'IPMI n'est pas là. Si c'est ce dont vous avez besoin, ce n'est pas encore le
+bon outil.
 
-## Installer
+Côté tests, la CI tourne sur Windows Server 2022 et 2025 : installation,
+démarrage, arrêt, mise à jour, collecte de bout en bout, et le proxy entier
+sous AddressSanitizer pour attraper les erreurs mémoire. Je maintiens deux
+séries, Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
+de votre serveur.
+
+## L'installer
 
 ```powershell
 msiexec /i zabbix_proxy-8.0.0-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
 Start-Service "Zabbix Proxy"
 ```
 
-Il reste à déclarer `proxy-site-a` comme proxy actif sur le serveur et à
-lui affecter des hôtes. La configuration est dans `%ProgramFiles%\Zabbix
-Proxy`, le journal et le tampon dans `%ProgramData%\Zabbix Proxy`. Les mises
-à jour conservent le `zabbix_proxy.conf` modifié. Le binaire n'est pas
-encore signé : il se vérifie avec le fichier `SHA256SUMS` de la version.
+Il reste à déclarer `proxy-site-a` comme proxy actif côté serveur et à lui
+confier des hôtes. La configuration est dans `%ProgramFiles%\Zabbix Proxy`,
+les journaux et le tampon dans `%ProgramData%\Zabbix Proxy`. Une mise à
+jour garde votre `zabbix_proxy.conf`.
 
-## À retenir
+Le binaire n'est pas encore signé. En attendant, vérifiez-le avec le fichier
+`SHA256SUMS` de la version.
 
-- L'absence de `fork()` impose un modèle à threads. Mémoire partagée,
-  verrous, IPC et ping en découlent directement.
-- Garder le code amont intact et isoler chaque changement dans un patch
-  thématique rend le portage lisible et les montées de version mécaniques.
-- Les manques sont écrits noir sur blanc (IPMI, VMware non testé, binaire
-  non signé). Un portage communautaire n'inspire confiance que s'il dit ce
-  qu'il ne fait pas.
+## Et maintenant
 
 Le code, les patches et les MSI sont sur
 [github.com/kallioli/zabbix-proxy-windows](https://github.com/kallioli/zabbix-proxy-windows).
-Les retours de déploiements réels sont les bienvenus, en particulier sur de
-grandes flottes SNMP ou VMware.
+
+Ce qui m'aiderait le plus, ce sont des retours de vrais déploiements,
+surtout sur de gros parcs SNMP ou avec VMware. Si vous l'installez quelque
+part, dites-moi ce qui casse.

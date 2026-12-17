@@ -22,8 +22,7 @@ Voilà comment ça marche, et ce qui coince encore.
 
 ![Les équipements du site remontent leurs données au proxy Zabbix installé sur le serveur Windows du site, qui les garde dans un tampon SQLite et les envoie par lots au serveur Zabbix, chez le prestataire ou dans le cloud.](img/articles/proxy-zabbix-windows/position-proxy.svg "Le proxy collecte sur place et transmet au serveur Zabbix.")
 
-> Build communautaire non officiel, sans lien avec Zabbix SIA. « Zabbix »
-> est une marque de Zabbix SIA.
+> Build communautaire non officiel, sans lien avec Zabbix SIA.
 
 ## Le vrai problème : `fork()`
 

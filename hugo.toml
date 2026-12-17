@@ -52,6 +52,8 @@ theme = []
     # Raw HTML in Markdown stays off: content is data, layouts are code.
     unsafe = false
   [markup.goldmark.parser]
+    # A standalone image is a figure, not a paragraph.
+    wrapStandAloneImageWithinParagraph = false
     [markup.goldmark.parser.attribute]
       block = true
       title = true
@@ -152,6 +154,11 @@ theme = []
     # highlighter is told again to emit classes: inline styles break the CSP.
     [languages.fr.markup.highlight]
       noClasses = false
+    [languages.fr.markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
+      [languages.fr.markup.goldmark.parser.attribute]
+        block = true
+        title = true
     [languages.fr.markup.goldmark.extensions.typographer]
       leftDoubleQuote  = "&laquo;&nbsp;"
       rightDoubleQuote = "&nbsp;&raquo;"
@@ -204,6 +211,11 @@ theme = []
     # highlighter is told again to emit classes: inline styles break the CSP.
     [languages.en.markup.highlight]
       noClasses = false
+    [languages.en.markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
+      [languages.en.markup.goldmark.parser.attribute]
+        block = true
+        title = true
     [languages.en.markup.goldmark.extensions.typographer]
       leftDoubleQuote  = "&ldquo;"
       rightDoubleQuote = "&rdquo;"

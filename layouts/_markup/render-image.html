@@ -4,7 +4,19 @@
        failing the build. */ -}}
 {{- $src := .Destination -}}
 {{- $img := or (.PageInner.Resources.GetMatch $src) (resources.Get $src) -}}
-{{- if $img }}
+{{- if and $img (eq $img.MediaType.SubType "svg") }}
+  {{- /* Diagrams: served as is, sized from their viewBox, and linked to
+         the full-size file so they stay readable on a phone. */ -}}
+  {{- $vb := index (findRESubmatch `viewBox="0 0 ([0-9.]+) ([0-9.]+)"` $img.Content 1) 0 -}}
+<figure class="figure-diagram">
+  <a href="{{ $img.RelPermalink }}"><img src="{{ $img.RelPermalink }}"
+       width="{{ index $vb 1 }}" height="{{ index $vb 2 }}"
+       alt="{{ .Text }}" loading="lazy" decoding="async"></a>
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- else if $img }}
   {{- $wide := 1400 -}}
   {{- $narrow := 700 -}}
   {{- $base := cond (gt $img.Width $narrow) ($img.Resize (printf "%dx webp q82" $narrow)) $img -}}

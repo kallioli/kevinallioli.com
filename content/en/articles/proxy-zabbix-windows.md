@@ -10,10 +10,13 @@ tags: ["zabbix", "windows", "monitoring", "porting", "msi"]
 Zabbix only ships its proxy for Linux. On paper that is not a problem: you
 drop a small Linux VM on the site and forget about it.
 
-In real life, plenty of customers only have a Windows server. No Linux skills
-in-house, sometimes a policy that rules it out entirely. And when you install
-one anyway, you end up with the famous lone Linux VM that nobody dares to
-touch.
+Reality is often quite different. Some companies deploy nothing but
+Microsoft. Others have nobody in-house who knows Linux, or are simply
+reluctant to install another operating system.
+
+In those cases, a Zabbix proxy on Linux quickly becomes a problem. You end up
+deploying a machine that nobody will maintain, that gets forgotten, and
+sometimes abandoned.
 
 So I wanted to find out whether the real Zabbix proxy, built from the
 official source code, could run as a normal Windows service, installed from

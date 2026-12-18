@@ -409,7 +409,7 @@
       lang: function () { line(T.opening + data.other, "sh-muted"); go(data.other); },
       sudo: function () { line(T.sudo, "sh-err"); },
       rm: function () { line(T.rm, "sh-err"); },
-      exit: function () { line(T.bye, "sh-muted"); setTimeout(stop, 500); }
+      exit: function () { line(T.bye, "sh-muted"); setTimeout(close, 500); }
     };
     cmds.dir = cmds.ls; cmds.ll = cmds.ls; cmds.less = cmds.cat; cmds.more = cmds.cat;
     cmds.xdg = cmds.open; cmds.logout = cmds.exit; cmds.cls = cmds.clear;
@@ -479,13 +479,94 @@
         } else if (e.key === "c" && e.ctrlKey) {
           e.preventDefault(); run(input.value + "^C"); hist.pop(); hpos = hist.length; input.value = "";
         } else if (e.key === "Escape") {
-          input.blur();
+          e.preventDefault(); big() ? shrink() : close();
         }
       });
+      arm(true);
+      grow();
       input.focus({ preventScroll: true });
     }
+
+    // The three dots work like a window's: red closes the shell, yellow
+    // puts the window back in its place and keeps the session, green
+    // toggles the big view. Clicking the terminal opens it big; Escape or a
+    // click outside brings it back to its place. Position is animated with
+    // top/left/width/height, not a transform, so the text never stretches;
+    // styles set from script are allowed by the CSP.
+    var spacer, backdrop;
+    var dots = term.querySelectorAll(".term__bar span");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var labels = fr ? ["Fermer le terminal", "Réduire le terminal", "Agrandir ou réduire le terminal"]
+                    : ["Close the terminal", "Shrink the terminal", "Enlarge or shrink the terminal"];
+    function place(r) {
+      term.style.top = r.top + "px"; term.style.left = r.left + "px";
+      term.style.width = r.width + "px"; term.style.height = r.height + "px";
+    }
+    function target() {
+      var w = Math.min(960, window.innerWidth * 0.94), h = Math.min(620, window.innerHeight * 0.84);
+      return { top: (window.innerHeight - h) / 2, left: (window.innerWidth - w) / 2, width: w, height: h };
+    }
+    function big() { return !!spacer; }
+    function grow() {
+      if (big()) return;
+      var r = term.getBoundingClientRect();
+      spacer = document.createElement("div");
+      spacer.className = "term-spacer";
+      spacer.style.height = r.height + "px";
+      term.parentNode.insertBefore(spacer, term);
+      backdrop = document.createElement("div");
+      backdrop.className = "sh-backdrop";
+      backdrop.addEventListener("click", function () { shrink(); });
+      document.body.appendChild(backdrop);
+      root.classList.add("sh-open");
+      term.classList.add("term--max");
+      place(r);
+      void term.offsetWidth;
+      term.classList.add("term--anim");
+      place(target());
+      requestAnimationFrame(function () { backdrop.classList.add("is-on"); });
+      window.addEventListener("resize", onResize);
+      if (input) input.focus({ preventScroll: true });
+    }
+    function onResize() { if (big()) place(target()); }
+    function shrink(then) {
+      if (!big()) { if (then) then(); return; }
+      window.removeEventListener("resize", onResize);
+      place(spacer.getBoundingClientRect());
+      backdrop.classList.remove("is-on");
+      var sp = spacer, bd = backdrop;
+      spacer = null; backdrop = null;
+      var done = function () {
+        term.classList.remove("term--max", "term--anim");
+        term.style.top = term.style.left = term.style.width = term.style.height = "";
+        sp.remove(); bd.remove();
+        root.classList.remove("sh-open");
+        if (then) then();
+      };
+      if (still) done(); else setTimeout(done, 280);
+    }
+    function close() {
+      if (!active) return;
+      shrink(stop);
+    }
+    function arm(on) {
+      Array.prototype.forEach.call(dots, function (d, i) {
+        if (on) { d.setAttribute("role", "button"); d.setAttribute("tabindex", "0"); d.setAttribute("aria-label", labels[i]); }
+        else { d.removeAttribute("role"); d.removeAttribute("tabindex"); d.removeAttribute("aria-label"); }
+      });
+      term.classList.toggle("term--armed", on);
+    }
+    var actions = [close, function () { shrink(); }, function () { big() ? shrink() : grow(); }];
+    Array.prototype.forEach.call(dots, function (d, i) {
+      d.addEventListener("click", function (e) { if (!active) return; e.stopPropagation(); actions[i](); });
+      d.addEventListener("keydown", function (e) {
+        if (active && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); actions[i](); }
+      });
+    });
+
     function stop() {
       active = false; cwd = null;
+      arm(false);
       term.classList.remove("term--live");
       term.setAttribute("aria-hidden", "true");
       out.remove();

@@ -24,8 +24,27 @@
     </div>
 
     {{- /* A still terminal: the daily loop in five commands. Static text,
-           so nothing to load and nothing to break. */}}
-    <div class="term" aria-hidden="true">
+           so nothing to load and nothing to break. With the script, the
+           last prompt turns into a small read-only shell (type "help").
+           Everything it knows is in data-sh, built here from the site. */}}
+    {{- $dirs := slice -}}
+    {{- range .Site.Sections -}}
+      {{- $items := slice -}}
+      {{- range .RegularPages -}}
+        {{- if not .Params.hidden -}}
+        {{- $items = $items | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $dirs = $dirs | append (dict "name" .File.ContentBaseName "title" .Title "url" .RelPermalink "items" $items) -}}
+    {{- end -}}
+    {{- $files := slice -}}
+    {{- range where .Site.RegularPages "Section" "" -}}
+      {{- if not (in (slice "contact-merci" "contact-erreur" "contact-thanks" "contact-error") .File.ContentBaseName) -}}
+      {{- $files = $files | append (dict "name" (printf "%s.txt" .File.ContentBaseName) "title" .Title "url" .RelPermalink "text" ((.Description | default .Summary) | plainify | truncate 280 | htmlUnescape)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $sh := dict "lang" .Language.Lang "role" .Site.Params.description "cv" .Site.Params.cvPDF "github" .Site.Params.github "linkedin" .Site.Params.linkedin "gerrit" .Site.Params.gerrit "dirs" $dirs "files" $files "other" (cond (eq .Language.Lang "fr") "/en/" "/") -}}
+    <div class="term" aria-hidden="true" data-sh="{{ $sh | jsonify }}">
       <div class="term__bar"><span></span><span></span><span></span><b>kevin@geneva: ~/infra</b></div>
       <div class="term__body">
         <p><i>$ </i>tofu apply<em>  # IaC</em></p>

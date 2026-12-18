@@ -702,3 +702,30 @@ pre, .cmd, .term--facts, .term--code {
   letter-spacing: 0.04em;
   color: var(--c-accent);
 }
+
+// The home terminal as a mini shell (theme.js). Click it, type help.
+.term--shell { cursor: text; }
+.term--live .term__body { max-height: 26rem; overflow-y: auto; overscroll-behavior: contain; }
+.term--live .term__body p { white-space: pre-wrap; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.sh-out p { line-height: 1.7; }
+.sh-out a { color: var(--c-accent); text-decoration: none; }
+.sh-out a:hover { text-decoration: underline; }
+.sh-muted { color: var(--c-muted) !important; }
+.sh-err { color: #ff8a80 !important; }
+.sh-line { display: flex; align-items: baseline; gap: 0; cursor: text; }
+.sh-line i { white-space: pre; }
+.sh-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  caret-color: var(--c-accent);
+}
+.sh-input::placeholder { color: var(--c-muted); opacity: 0.6; }
+// iOS zooms into any field under 16px when it gets focus.
+@media (pointer: coarse) { .sh-input { font-size: 16px; } }

@@ -111,7 +111,7 @@ recos:
   - photo: "bertrand-toussaint"
     initials: "BT"
     name: "Bertrand Toussaint"
-    role: "Responsable des commerciaux · autre équipe"
+    role: "Sales Manager · autre équipe"
     lang: "fr"
     quote: |-
       En plus de ses compétences techniques élevées et reconnues, Kevin a toujours su être à l'écoute de ses clients et disposé à travailler en équipe. Un collègue exemplaire avec qui c'est un plaisir de travailler, en toute confiance.

@@ -111,7 +111,7 @@ recos:
   - photo: "bertrand-toussaint"
     initials: "BT"
     name: "Bertrand Toussaint"
-    role: "Sales Manager · senior to Kevin"
+    role: "Head of Sales · another team"
     lang: "fr"
     quote: |-
       En plus de ses compétences techniques élevées et reconnues, Kevin a toujours su être à l'écoute de ses clients et disposé à travailler en équipe. Un collègue exemplaire avec qui c'est un plaisir de travailler, en toute confiance.

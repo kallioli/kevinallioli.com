@@ -497,8 +497,11 @@ button:disabled { cursor: not-allowed; }
   scrollbar-width: thin;
   scrollbar-color: var(--c-rule) transparent;
   padding-bottom: 0.75rem;
-  align-items: start;
+  align-items: stretch;
 }
+// With the script, the arrows drive the slider: no scrollbar under the cards.
+.js .slider__track { scrollbar-width: none; padding-bottom: 0; }
+.js .slider__track::-webkit-scrollbar { display: none; }
 .slider__track:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: var(--radius); }
 .slider__track > * { scroll-snap-align: start; }
 @media (max-width: 60rem) { .slider__track { grid-auto-columns: calc((100% - 1rem) / 2); } }

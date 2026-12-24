@@ -32,7 +32,7 @@
       </dl>
       {{- end }}
       {{- with .Site.Params.cvPDF }}
-      <a class="btn" href="{{ . }}" download hreflang="fr" type="application/pdf"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>{{ i18n "ctaCV" }}</a>
+      <a class="btn" href="{{ . }}" download hreflang="{{ site.Language.Lang }}" type="application/pdf"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>{{ i18n "ctaCV" }}</a>
       {{- end }}
     </aside>
   </div>

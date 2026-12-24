@@ -583,3 +583,27 @@
     });
   });
 })();
+
+// Reading progress: a thin bar at the top of an article page that fills as
+// the reader goes through the article itself (not the footer).
+document.addEventListener("DOMContentLoaded", function () {
+  var article = document.querySelector(".article");
+  if (!article) return;
+  var bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = article.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = total > 0 ? -r.top / total : (r.top < 0 ? 1 : 0);
+    p = Math.max(0, Math.min(1, p));
+    bar.style.transform = "scaleX(" + p + ")";
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  update();
+});

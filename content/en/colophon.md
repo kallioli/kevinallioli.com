@@ -19,8 +19,8 @@ exact thing this site holds against everyone else.
 No third-party theme. Every template lives in this repository. No Node, no
 `npm`, no bundler: Hugo Pipes transpiles, minifies and fingerprints the
 stylesheet. Asset URLs carry their own digest, which makes them immutable
-and cacheable for a year without revalidation, the same way the Open Image
-Cloud registry serves image paths.
+and cacheable for a year without revalidation, the same way the Open Images
+registry serves image paths.
 
 ## What the browser downloads
 

@@ -1,6 +1,6 @@
 ---
 translationKey: "oic"
-title: "Open Image Cloud"
+title: "Open Images"
 type: projects
 weight: 10
 description: "Des images cloud pour OpenStack et Proxmox : builds reproductibles, signature cosign keyless, provenance embarquée dans chaque image."
@@ -37,7 +37,7 @@ links:
     url: "https://github.com/open-img-cloud"
 ---
 
-Open Image Cloud publie des images cloud prêtes à l'emploi pour OpenStack
+Open Images publie des images cloud prêtes à l'emploi pour OpenStack
 et Proxmox : plus de 35 images réparties en 23 familles. Dix-sept
 distributions Linux (d'AlmaLinux et Rocky Linux à NixOS, Talos et
 Flatcar), FreeBSD, OPNsense, une image de secours, et les images de
@@ -102,5 +102,5 @@ géographique. Mais un datacentre situé en Europe qui démarre des images
 dont personne ne sait reconstruire la généalogie ne vous donne aucune
 garantie supplémentaire : il déplace la confiance, il ne la supprime pas.
 
-L'objectif d'Open Image Cloud est de rendre cette confiance inutile. Vous
+L'objectif d'Open Images est de rendre cette confiance inutile. Vous
 pouvez vérifier ce que vous démarrez sans avoir à me croire.

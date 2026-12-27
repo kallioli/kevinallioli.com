@@ -22,7 +22,7 @@ Reversibility is settled before the migration, not after.
 
 **Build system images.** The layer almost nobody looks at and everything
 else inherits from. Reproducible builds, signatures, automated boot tests.
-That is what [Open Image Cloud](/en/projects/open-image-cloud/) is about.
+That is what [Open Images](/en/projects/open-image-cloud/) is about.
 
 **Run the rest of the estate.** Proxmox, VMware and Hyper-V for
 virtualisation; Zabbix, Grafana and Prometheus for monitoring; Microsoft
@@ -63,7 +63,7 @@ Monoprix.
 
 ## What I publish
 
-[Open Image Cloud](/en/projects/open-image-cloud/) publishes more than
+[Open Images](/en/projects/open-image-cloud/) publishes more than
 thirty cloud images for OpenStack and Proxmox: Linux distributions,
 FreeBSD, Talos, Flatcar, OPNsense and OpenStack service images. They are
 built reproducibly on GitHub Actions, signed with keyless cosign, and

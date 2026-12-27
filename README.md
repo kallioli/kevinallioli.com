@@ -2,7 +2,8 @@
 
 Personal site of Kevin Allioli: articles, projects, and the register of
 upstream OpenStack contributions. Static, hand-written Hugo templates, no
-third-party theme, no runtime dependency on anything outside this origin.
+third-party theme. The only thing loaded from outside this origin is the
+Cloudflare Web Analytics beacon, plus Turnstile on the contact pages.
 
 ## What
 
@@ -15,7 +16,9 @@ third-party theme, no runtime dependency on anything outside this origin.
   totalling 92 KB under `assets/fonts/`.
 - **One inline script**, the theme toggle. Its SHA-256 is generated into the
   `script-src` directive of `_headers`, so the policy cannot drift from the
-  script. `scripts/check-csp-hash.sh` proves it on every build.
+  script. `scripts/check-csp-hash.sh` proves it on every build. The Web
+  Analytics beacon is injected by Cloudflare at the edge, so it does not
+  appear in the built HTML.
 - **Bilingual.** French is the default and lives at the root; English lives
   under `/en/`. Content directories are `content/fr/` and `content/en/`.
 

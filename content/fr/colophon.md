@@ -1,7 +1,7 @@
 ---
 translationKey: "colophon"
 title: "Colophon"
-description: "Comment ce site est construit, versionné, déployé, et pourquoi il ne charge rien qui vienne d'ailleurs."
+description: "Comment ce site est construit, versionné, déployé, et ce qu'il charge exactement."
 ---
 
 Un site qui affirme que la souveraineté se vérifie doit être vérifiable
@@ -31,7 +31,8 @@ Image Cloud.
 
 Une page HTML, une feuille de style, deux fichiers de police préchargés,
 et un troisième seulement si la page contient un caractère hors du latin
-de base. Rien d'autre, et rien qui vienne d'un autre domaine.
+de base. S'y ajoute un seul script venu d'un autre domaine, celui de la
+mesure d'audience, décrit plus bas.
 
 Une seule famille, [IBM Plex](https://www.ibm.com/plex/), sous licence SIL
 Open Font License, servie depuis ce domaine en `woff2`. Plex Sans est une
@@ -39,24 +40,39 @@ police variable : un fichier porte toutes les graisses. Trois fichiers
 pèsent 92 Ko au total. Pas de Google Fonts : demander une police à un
 tiers, c'est lui annoncer chacune de vos visites.
 
-Pas d'analytics, pas de balise de suivi, pas de CDN externe, pas de
-bandeau de consentement, parce qu'il n'y a rien à consentir.
+Pas de publicité, pas de cookie de suivi, pas de CDN externe pour les
+polices ou les styles.
 
-Une seule exception, limitée à la page [Contact](/contact/) : elle
-charge le widget anti-robot Turnstile de Cloudflare, et le formulaire est
-envoyé à un Worker séparé, sur `contact.kevinallioli.com`, qui vérifie
-le jeton Turnstile puis me transmet le message par e-mail. Rien n'est
-stocké. Cette page a sa propre politique de sécurité, qui n'autorise que
-`challenges.cloudflare.com` en plus du domaine ; toutes les autres pages
-gardent la politique stricte décrite plus bas.
+La page [Contact](/contact/) charge un élément de plus : le widget
+anti-robot Turnstile de Cloudflare. Le formulaire est envoyé à un Worker
+séparé, sur `contact.kevinallioli.com`, qui vérifie le jeton Turnstile
+puis me transmet le message par e-mail. Rien n'est stocké. Cette page a sa propre politique de sécurité, qui n'autorise que
+`challenges.cloudflare.com` en plus de ce que les autres pages autorisent.
+
+## Mesure d'audience
+
+Jusqu'en décembre 2026, cette page disait « pas d'analytics ». J'ai changé
+d'avis : j'écris des articles et je veux savoir lesquels sont lus. Les
+statistiques du serveur ne me le disaient pas, elles comptent surtout des
+robots.
+
+J'utilise Cloudflare Web Analytics, chez l'hébergeur qui sert déjà ce
+site. Son script vient de `static.cloudflareinsights.com` et renvoie ses
+mesures à `kevinallioli.com`, sur `/cdn-cgi/rum`. Je vois les pages vues, le site
+de provenance, le pays, le type de navigateur et les temps de chargement.
+
+D'après [la documentation de Cloudflare](https://developers.cloudflare.com/speed/observatory/rum-beacon/),
+le script ne lit et n'écrit ni cookie ni `localStorage`, et l'adresse IP
+est écartée sans être conservée. Un bloqueur de scripts suffit pour ne pas
+être compté, et le site fonctionne pareil.
 
 ## JavaScript
 
 Une fonction, en ligne dans le `<head>`, qui lit une préférence de thème
 en `localStorage`, l'applique avant le premier rendu et révèle le bouton
 de bascule. Sans JavaScript, le bouton reste caché et le thème suit
-`prefers-color-scheme`. Aucune page d'article n'exécute quoi que ce soit
-d'autre.
+`prefers-color-scheme`. Le seul autre script des pages d'article est celui
+de la mesure d'audience.
 
 L'empreinte SHA-256 de ce script est reportée ci-dessus, et c'est la même
 valeur que la directive `script-src` de l'en-tête
@@ -66,8 +82,9 @@ pas changer sans que la politique change avec lui.
 ## En-têtes
 
 Le fichier `_headers` est généré par un gabarit, pas écrit à la main. La
-politique de sécurité de contenu se réduit à `default-src 'self'` plus
-l'empreinte du script ci-dessus. S'y ajoutent HSTS, `nosniff`,
+politique de sécurité de contenu se réduit à `default-src 'self'`,
+l'empreinte du script ci-dessus et le domaine du script de mesure.
+S'y ajoutent HSTS, `nosniff`,
 `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors
 'none'` et une `Permissions-Policy` qui refuse à peu près toutes les API
 du navigateur, puisque le site n'en utilise aucune.

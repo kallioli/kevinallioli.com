@@ -1,7 +1,7 @@
 ---
 title: "Colophon"
 translationKey: "colophon"
-description: "How this site is built, versioned, deployed, and why it loads nothing from anywhere else."
+description: "How this site is built, versioned, deployed, and exactly what it loads."
 ---
 
 A site that argues sovereignty must be verifiable had better be verifiable
@@ -25,8 +25,9 @@ registry serves image paths.
 ## What the browser downloads
 
 One HTML page, one stylesheet, two preloaded font files, and a third only
-if the page contains a character outside basic Latin. Nothing else, and
-nothing from another domain.
+if the page contains a character outside basic Latin. On top of that, a
+single script from another domain, the audience measurement described
+below.
 
 One family, [IBM Plex](https://www.ibm.com/plex/), under the SIL Open Font
 License, served from this domain as `woff2`. Plex Sans is a variable font:
@@ -34,22 +35,38 @@ one file carries every weight. Three files total 92 KB. No Google Fonts:
 asking a third party for a font tells that third party about every one of
 your visits.
 
-No analytics, no tracking pixel, no external CDN, no consent banner,
-because there is nothing to consent to.
+No ads, no tracking cookie, no external CDN for fonts or styles.
 
-One exception, confined to the [Contact](/en/contact/) page: it loads
-Cloudflare's Turnstile anti-bot widget, and the form posts to a separate
+The [Contact](/en/contact/) page loads one more thing: Cloudflare's
+Turnstile anti-bot widget, and the form posts to a separate
 Worker on `contact.kevinallioli.com` that checks the Turnstile token, then
 forwards the message to me by e-mail. Nothing is stored. That page has its
 own security policy, which allows only `challenges.cloudflare.com` on top
-of this domain; every other page keeps the strict policy described below.
+of what the other pages allow.
+
+## Audience measurement
+
+Until December 2026 this page said "no analytics". I changed my mind: I
+write articles and I want to know which ones get read. The server
+statistics could not tell me, because they mostly count bots.
+
+I use Cloudflare Web Analytics, from the host that already serves this
+site. Its script comes from `static.cloudflareinsights.com` and reports
+back to `kevinallioli.com`, on `/cdn-cgi/rum`. I see page views, the referring
+site, the country, the type of browser and the loading times.
+
+According to [Cloudflare's documentation](https://developers.cloudflare.com/speed/observatory/rum-beacon/),
+the script neither reads nor writes cookies or `localStorage`, and the IP
+address is discarded rather than stored. A script blocker is enough not to
+be counted, and the site works just the same.
 
 ## JavaScript
 
 One function, inline in the `<head>`, that reads a theme preference from
 `localStorage`, applies it before first paint, and reveals the toggle
 button. With JavaScript off the button stays hidden and the theme follows
-`prefers-color-scheme`. No article page runs anything else.
+`prefers-color-scheme`. The only other script on article pages is the
+audience measurement.
 
 The SHA-256 of that script is printed above, and it is the same value as
 the `script-src` directive in the `Content-Security-Policy` header. It is
@@ -59,9 +76,9 @@ changing with it.
 ## Headers
 
 `_headers` is generated from a template, not written by hand. The content
-security policy reduces to `default-src 'self'` plus the script digest
-above, alongside HSTS, `nosniff`, `Referrer-Policy:
-strict-origin-when-cross-origin`, `frame-ancestors 'none'` and a
+security policy reduces to `default-src 'self'`, the script digest above
+and the measurement script's domain, alongside HSTS, `nosniff`,
+`Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'` and a
 `Permissions-Policy` that declines nearly every browser API, since the site
 uses none of them.
 

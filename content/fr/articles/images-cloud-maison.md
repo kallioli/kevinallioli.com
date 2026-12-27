@@ -1,59 +1,102 @@
 ---
-title: "Pourquoi je construis mes propres images cloud plutôt que d'utiliser celles des distributions"
-date: 2026-12-14
-draft: true
-description: "Les images officielles des distributions sont bonnes. Le problème n'est pas leur contenu, c'est ce qu'il faut y ajouter à chaque version, et ce qu'on ne peut pas en prouver."
+title: "Pourquoi je construis mes propres images cloud"
+date: 2026-12-27
+draft: false
+description: "Les images officielles des distributions sont bonnes. Ce qui manque, c'est tout ce qu'on refait autour à chaque version, et la preuve de leur origine."
 pillar: "Images système"
-tags: ["images système", "reproductibilité", "chaîne d'approvisionnement", "cosign", "openstack"]
+tags: ["images système", "chaîne d'approvisionnement", "cosign", "openstack", "proxmox"]
+robots: "noindex, nofollow"
+build:
+  list: never
+sitemap:
+  disable: true
 ---
 
-Les images cloud publiées par Debian, Rocky Linux ou Ubuntu sont de bonne
-qualité. Ce n'est pas leur contenu que je remets en cause. C'est le
-travail qui se répète autour d'elles, et ce qu'elles ne disent pas
-d'elles-mêmes.
+Debian, Rocky Linux et Ubuntu publient de bonnes images cloud. Alors
+pourquoi est-ce que je passe du temps à en construire d'autres ?
 
-Ce constat est à l'origine d'[Open Image Cloud](/projets/open-image-cloud/),
-un catalogue d'images qcow2 pour OpenStack et Proxmox, construites en
-public à partir des images officielles, signées et testées au démarrage
-avant chaque publication.
+Pas parce que les leurs sont mauvaises. Parce que je refaisais toujours le
+même travail autour, et parce qu'il y a des questions auxquelles une image
+officielle ne répond pas.
 
-## Ce que fournit une image officielle
+J'ai conçu des images système chez Infomaniak, sur des environnements
+OpenStack de plus de 5 000 serveurs. Depuis 2022, j'en construis aussi en
+public, avec [Open Images](/projets/open-image-cloud/) : plus de trente
+images pour OpenStack et Proxmox, signées et testées. Voici ce que j'y gagne,
+et ce que ça me coûte.
 
-Une image officielle, c'est un fichier qcow2, une somme de contrôle et,
-selon la distribution, une signature GPG du fichier de sommes.
+## Le travail qu'on refait à chaque version
 
-La somme de contrôle prouve une seule chose : le fichier téléchargé est
-celui que le miroir annonce. Elle ne dit rien de la machine qui l'a
-produit, de la révision du dépôt de build, ni des retouches appliquées
-après l'installation de base. Pour un poste de travail, c'est suffisant.
-Pour une flotte de plusieurs milliers d'instances, ces questions finissent
-toujours par être posées, en général pendant un audit ou après un
-incident.
+Prenez une image officielle et mettez-la sur votre cloud. En général, il
+reste à faire ceci :
 
-## Le travail qui se répète
+1. ajouter l'agent invité (`qemu-guest-agent`) quand il manque ;
+2. adapter la configuration de cloud-init à la plateforme ;
+3. renseigner les propriétés Glance : distribution, bus disque, firmware ;
+4. vérifier que l'instance démarre, reçoit sa clé SSH, agrandit son disque
+   et résout les noms.
 
-Tout opérateur de cloud finit par refaire les mêmes gestes, à chaque
-version amont :
+Rien de difficile. Puis la distribution sort une nouvelle version, et on
+recommence. Avec une seule image, ça passe. Avec trente, non.
 
-1. télécharger l'image officielle ;
-2. ajouter l'agent invité (`qemu-guest-agent`) quand il manque ;
-3. corriger la configuration de cloud-init pour l'adapter à la plateforme ;
-4. renseigner les propriétés Glance (`os_distro`, `hw_qemu_guest_agent`,
-   bus disque, firmware) ;
-5. vérifier que l'instance démarre, reçoit sa clé SSH, agrandit son disque
-   et résout les noms ;
-6. recommencer à la version suivante.
+Et chaque opérateur de cloud refait ce travail dans son coin, avec ses
+propres écarts. C'est ce que je voulais arrêter : le faire une fois, en
+public, avec les recettes sous les yeux de tout le monde.
 
-Chaque étape est simple. L'ensemble, répété sur une vingtaine de familles
-de systèmes, ne l'est plus. Et chaque opérateur le refait dans son coin,
-avec ses propres écarts.
+## Ce qu'une somme de contrôle ne dit pas
 
-## Ce qu'on gagne à construire soi-même
+Une image officielle, c'est un fichier, une somme de contrôle et, selon la
+distribution, une signature de cette somme.
 
-### Une politique commune à toutes les images
+La somme prouve que votre fichier est bien celui qui a été publié. Elle ne
+dit pas quelle machine l'a construit, à partir de quoi, ni ce qui a été
+modifié en route.
 
-Toutes les images du catalogue reçoivent la même politique cloud-init,
-injectée par la chaîne de build plutôt que recopiée dans chaque dépôt :
+Pour un poste de travail, je m'en contente. Pour une flotte, la question
+« d'où vient cette image ? » finit par arriver, et il vaut mieux avoir la
+réponse avant l'audit qu'après l'incident.
+
+Chaque version que je publie est donc accompagnée d'un `MANIFEST.json` :
+
+```jsonc
+{
+  "version":      "<version>",
+  "sha256":       "…",
+  "upstream_url": "<l'image officielle de départ>",
+  "built_at":     "2026-…Z",
+  "commit":       "<révision du dépôt de build>",
+  "build_url":    "https://github.com/…/actions/runs/…",
+  "builder_tool": "libguestfs",
+  "builder":      { "image": "<conteneur de build>", "digest": "sha256:…" }
+}
+```
+
+L'image de départ, le commit, l'exécution de la CI, le conteneur de build :
+tout est écrit, et tout se vérifie.
+
+![La chaîne d'Open Images en cinq étapes : image officielle, personnalisation, démarrage dans QEMU, signature et publication, puis démarrage sur un vrai OpenStack. Un échec dans QEMU bloque la publication. Un échec sur OpenStack arrive après la publication et met la release en erreur.](img/articles/images-cloud-maison/chaine.svg "Le parcours d'une image retouchée. Le dernier test arrive après la publication, et ce n'est pas idéal.")
+
+## Une signature sans clé à garder
+
+Je signe les images avec [cosign](https://docs.sigstore.dev/), sans clé
+privée. La signature est liée à l'identité du workflow GitHub qui a construit
+l'image. Je n'ai donc pas de clé à stocker, ni à perdre.
+
+Pour vérifier une image, dont le nom de fichier est dans `$F` :
+
+```bash
+cosign verify-blob "$F" --bundle "$F.bundle" --new-bundle-format \
+  --certificate-identity-regexp '^https://github.com/open-img-cloud/\.github/\.github/workflows/build-(libguestfs|dib|nix-flake|freebsd)-image\.yml@' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Le détail qui compte est dans l'expression régulière. Elle désigne le
+workflow de build partagé, pas le dépôt de l'image. Un dépôt qui utiliserait
+sa propre recette de build ne passerait pas cette vérification.
+
+## La même politique partout
+
+Les images qui utilisent cloud-init partagent la même politique :
 
 ```yaml
 datasource_list: ['ConfigDrive', 'OpenStack', 'NoCloud', 'None']
@@ -62,113 +105,72 @@ ssh_pwauth: false
 preserve_hostname: false
 ```
 
-Le config drive est lu en premier, sans réseau ; le service de métadonnées
-ensuite. Pas de connexion root, pas de mot de passe SSH. Un utilisateur par
-défaut avec `sudo` sans mot de passe, la console série sur `ttyS0`, et
-l'agent invité activé quand la distribution le fournit.
+Pas de connexion root, pas de mot de passe en SSH, et le config drive lu en
+premier parce qu'il ne dépend pas du réseau. Aucun de ces réglages n'est
+original. L'intérêt, c'est de les retrouver à l'identique sur une Rocky Linux
+et sur une Alpine.
 
-Le gain n'est pas tant la qualité de chaque réglage que leur uniformité :
-une Rocky Linux et une Alpine se comportent de la même façon au premier
-démarrage.
+Quelques images n'utilisent pas cloud-init, comme Talos, Flatcar ou OPNsense.
+Elles ont leurs propres règles, et leurs propres tests.
 
-### La provenance écrite à côté de l'image
+## Tester pour de vrai, et ce que ça m'a appris
 
-Chaque version publiée est accompagnée d'un `MANIFEST.json` qui répond aux
-questions que la somme de contrôle laisse ouvertes :
+Avant la publication, les images retouchées démarrent dans QEMU. Si
+cloud-init ne va pas au bout, rien n'est publié.
 
-```jsonc
-{
-  "version":      "<version résolue>",
-  "sha256":       "…",
-  "upstream_url": "<l'image officielle de départ>",
-  "built_at":     "2026-…Z",
-  "commit":       "<révision du dépôt de build>",
-  "build_url":    "https://github.com/…/actions/runs/…",
-  "builder_tool": "libguestfs",
-  "builder":      { "image": "<image OCI du builder>", "digest": "sha256:…" }
-}
-```
+Ensuite, un second test démarre une instance sur un vrai OpenStack. Il vérifie
+la clé SSH, le DNS, le nom d'hôte, l'agrandissement du disque, l'agent invité
+et l'IPv6. Ces deux tests automatiques ne datent que de mai 2026, alors que
+le projet existe depuis 2022. J'aurais dû commencer par là.
 
-Quelle image amont, quel commit, quel run de CI, quel outil de build, quel
-conteneur exact. Tout est vérifiable après coup.
+Le second m'a surtout appris que mes tests aussi avaient des bugs :
 
-### Une signature sans clé à garder
+- **Un nom trop long.** Je donnais aux instances de test des noms à rallonge.
+  Avec le domaine ajouté par le cloud, le nom d'hôte dépassait 64 caractères
+  et cloud-init signalait une erreur. L'image n'y était pour rien.
+- **Un DHCP lent.** J'ai mesuré plus de deux minutes d'attente dans une
+  région. Mon test abandonnait trop tôt.
+- **Un outil de build cassé.** Une nouvelle version de mon conteneur de build
+  a coupé le réseau pendant la personnalisation. J'ai dû revenir à la
+  précédente, le temps de corriger.
 
-Les images sont signées avec [Sigstore cosign](https://docs.sigstore.dev/)
-en mode *keyless* : pas de clé privée à stocker, à faire tourner ni à
-perdre. La signature est liée à l'identité OIDC du workflow GitHub qui a
-construit l'image, et la vérification porte sur cette identité :
+Il reste une limite : ce test passe juste après la publication, pas avant.
+S'il échoue, la release est marquée en erreur, mais l'image est déjà en
+ligne.
 
-```sh
-cosign verify-blob "$F" --bundle "$F.bundle" \
-  --certificate-identity-regexp '^https://github.com/open-img-cloud/\.github/\.github/workflows/build-(libguestfs|dib|nix-flake|freebsd)-image\.yml@' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
+## Ce que ça coûte
 
-Le point important est dans l'expression régulière : elle désigne le
-workflow de build partagé, pas le dépôt qui l'appelle. Un dépôt d'image ne
-peut donc pas produire une signature valide avec sa propre recette de
-build : il doit passer par la chaîne commune.
+- **Du suivi, tout le temps.** Un robot regarde chaque jour si une
+  distribution a sorti une version et ouvre une pull request. Il faut encore
+  la relire et la fusionner, pour plus de trente images.
+- **Des bugs en plus.** Chaque retouche peut casser quelque chose que la
+  distribution n'a jamais testé. Les tests réduisent le risque, ils ne
+  l'annulent pas.
+- **Des exceptions.** Sur NixOS, cloud-init ne sait pas configurer le réseau,
+  c'est donc NixOS qui s'en charge. FreeBSD a son propre outillage. Il faut
+  documenter chaque cas, sinon la promesse d'uniformité devient fausse.
+- **Une infrastructure à tenir.** Du stockage, un routeur devant, un cloud de
+  test. Si l'un des trois tombe, les publications s'arrêtent.
 
-### Un test sur un vrai OpenStack, à chaque version
+## Quand je vous le déconseille
 
-Avant publication, chaque version démarre sur un OpenStack réel et doit
-passer le même contrat : connexion SSH avec la clé injectée, cloud-init
-terminé, résolution DNS, nom d'hôte appliqué, disque racine agrandi,
-`sudo` sans mot de passe, adresse IPv6 et sortie réseau. Une image qui
-échoue n'est pas publiée.
+Gardez l'image officielle si :
 
-### Des chemins immuables
+- vous gérez quelques instances, pas une flotte ;
+- elle démarre bien chez vous, et personne ne vous demandera d'où elle vient ;
+- vous n'avez pas le temps de suivre les nouvelles versions.
 
-Chaque version a son adresse, servie avec un cache d'un an et marquée
-`immutable`. L'alias `latest/` ne reste en cache que cinq minutes. Une
-automatisation peut épingler une version précise ; un humain peut suivre la
-dernière ; un `versions.json` liste tout ce qui a été publié pour revenir
-en arrière.
+Une image maison que personne ne met à jour est pire qu'une image officielle.
 
-## Ce qu'on y perd
+## Ce que je retiens
 
-L'argument ne tient que si l'on énonce le coût.
+- Une somme de contrôle prouve que le fichier est le bon. Elle ne prouve pas
+  d'où il vient.
+- Le plus dur n'est pas de construire une image. C'est de recommencer
+  proprement à chaque version.
+- Il faut tester sur un vrai cloud, et se méfier aussi de ses propres tests.
 
-- **Du suivi permanent.** Un robot quotidien surveille chaque distribution
-  amont et ouvre une demande de fusion à chaque nouvelle version. Il faut
-  la relire et la fusionner. Multiplié par une trentaine d'images, c'est
-  une charge réelle et continue.
-- **Une surface de bug en plus.** Chaque retouche apportée à une image
-  officielle peut casser quelque chose que la distribution n'a jamais
-  testé. Le contrat de démarrage limite le risque, il ne l'annule pas.
-- **Des cas particuliers.** NixOS ne sait pas rendre la configuration
-  réseau via cloud-init, FreeBSD a son propre outillage, certaines
-  distributions n'empaquettent pas l'agent invité. Chaque exception doit
-  être documentée, sinon la promesse d'uniformité devient fausse.
-- **Une infrastructure à tenir.** Stockage objet, routeur devant les
-  buckets, runners de build avec KVM, un cloud de test. Le jour où l'un
-  d'eux tombe, les publications s'arrêtent.
-
-## Quand ça ne vaut pas le coup
-
-L'image officielle reste le bon choix quand :
-
-- on gère quelques instances, pas une flotte ;
-- personne ne vous demandera d'où vient une image ni comment elle a été
-  produite ;
-- la plateforme est déjà configurée pour les images de la distribution, et
-  le premier démarrage se passe bien ;
-- on n'a ni le temps ni l'envie de suivre les versions amont.
-
-Dans ces cas, une image maison ajoute une dépendance sans apporter de
-réponse à une question que personne ne pose.
-
-## À retenir
-
-- Une somme de contrôle prouve l'intégrité du téléchargement, pas l'origine
-  de l'image.
-- Construire ses images, c'est surtout rendre explicites la provenance, la
-  signature et le test, et les rendre identiques d'une distribution à
-  l'autre.
-- Le coût est le suivi des versions amont. Il ne se justifie qu'à partir
-  d'une certaine taille de flotte, ou quand la provenance doit pouvoir être
-  démontrée.
-
-Le catalogue, les recettes de build et la vérification des signatures sont
-publics sur [openimages.cloud](https://openimages.cloud).
+Le catalogue est sur [openimages.cloud](https://openimages.cloud), et les
+recettes de build sont sur
+[github.com/open-img-cloud](https://github.com/open-img-cloud). Si une image
+ne démarre pas chez vous, ouvrez un ticket : c'est ce qui m'aide le plus.

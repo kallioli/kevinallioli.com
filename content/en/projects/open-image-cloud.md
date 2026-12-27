@@ -1,5 +1,5 @@
 ---
-title: "Open Image Cloud"
+title: "Open Images"
 type: projects
 translationKey: "oic"
 weight: 10
@@ -37,7 +37,7 @@ links:
     url: "https://github.com/open-img-cloud"
 ---
 
-Open Image Cloud publishes ready-to-use cloud images for OpenStack and
+Open Images publishes ready-to-use cloud images for OpenStack and
 Proxmox: more than 35 images across 23 families. Seventeen Linux
 distributions (from AlmaLinux and Rocky Linux to NixOS, Talos and
 Flatcar), FreeBSD, OPNsense, a rescue image, and the OpenStack service
@@ -101,5 +101,5 @@ datacentre in Europe booting images whose lineage nobody can reconstruct
 gives you no additional guarantee: it moves the trust, it does not remove
 it.
 
-The point of Open Image Cloud is to make that trust unnecessary. You can
+The point of Open Images is to make that trust unnecessary. You can
 verify what you boot without having to believe me.

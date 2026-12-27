@@ -7,7 +7,7 @@ pillar: "Images système"
 tags: ["nixos", "images système", "reproductibilité", "cloud-init"]
 ---
 
-Parmi les images d'[Open Image Cloud](/projets/open-image-cloud/), NixOS est
+Parmi les images d'[Open Images](/projets/open-image-cloud/), NixOS est
 la seule qui ne part pas d'une image officielle retouchée. Elle est décrite
 entièrement en Nix et construite par le framework d'images natif de NixOS.
 Voici ce que ça donne en pratique, sur une image qui doit respecter les

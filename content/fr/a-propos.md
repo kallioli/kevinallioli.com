@@ -24,8 +24,8 @@ déploiement. La réversibilité se pose avant la migration, pas après.
 
 **Construire les images système.** La couche que presque personne ne
 regarde et dont tout le reste hérite. Builds reproductibles, signature,
-tests de démarrage automatisés. C'est le sujet d'[Open Image
-Cloud](/projets/open-image-cloud/).
+tests de démarrage automatisés. C'est le sujet d'[Open
+Images](/projets/open-image-cloud/).
 
 **Faire tourner le reste du parc.** Proxmox, VMware et Hyper-V côté
 virtualisation ; Zabbix, Grafana et Prometheus côté supervision ;
@@ -66,7 +66,7 @@ réversibilité, en mission chez Médiamétrie, La Poste et Monoprix.
 
 ## Ce que je publie
 
-[Open Image Cloud](/projets/open-image-cloud/) publie plus de trente
+[Open Images](/projets/open-image-cloud/) publie plus de trente
 images cloud pour OpenStack et Proxmox : distributions Linux, FreeBSD,
 Talos, Flatcar, OPNsense et images de service OpenStack. Elles sont
 construites de façon reproductible sur GitHub Actions, signées avec cosign

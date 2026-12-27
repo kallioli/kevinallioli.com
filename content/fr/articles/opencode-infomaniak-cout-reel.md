@@ -64,6 +64,8 @@ Ce qui m'a frappé : Gemma 4, avec 31 milliards de paramètres, fait jeu égal
 avec Qwen 3.5 et ses 397 milliards. Un gros modèle n'est pas forcément
 meilleur pour ce genre de tâche.
 
+![Barres horizontales : Kimi K2.6 et GLM 5.3 Flash réussissent 33 tests sur 33, Gemma 4, Qwen 3.5 et Qwen 3.8 en réussissent 32, Ministral 14B 25, Mistral Small 4 8 et Apertus 2. Les coûts vont de 0,005 € pour Apertus à 0,483 € pour Ministral.](img/articles/opencode-infomaniak/modeles.svg "Le plus cher n'est pas le meilleur : Ministral coûte huit fois plus que Kimi pour 25 tests sur 33.")
+
 Le bas du tableau mérite aussi qu'on s'y arrête :
 
 - **Apertus** écrit ses appels d'outils sous forme de texte au lieu de les
@@ -97,6 +99,11 @@ arrêté dès que les trois tests visibles passaient.
 Kimi n'est pas parfait pour autant : son import JSON plante dès qu'une tâche a
 des étiquettes. Il ne sait donc pas relire son propre export.
 
+Autre détail qui coûte : dès sa première étape, Kimi a réfléchi jusqu'à la
+limite de 32 000 tokens de raisonnement, sans produire une ligne. opencode a
+coupé, et cette étape seule m'a coûté environ 10 centimes. Le raisonnement est
+facturé comme de la sortie, au prix fort.
+
 ## Le piège du modèle qui n'a jamais tourné
 
 Mon premier essai du combo n'a pas testé le combo.
@@ -115,7 +122,11 @@ En fin de journée, j'ai recoupé mes chiffres avec la facture du Manager. Et
 rien ne collait.
 
 Un agent de code renvoie toute la conversation à chaque étape. La plupart de
-ces tokens sont relus depuis le cache. Chez beaucoup de fournisseurs, ils
+ces tokens sont relus depuis le cache.
+
+![Histogramme des 38 étapes de Kimi : à chaque étape, la part relue depuis le cache grandit, de 7 000 tokens à la première étape à plus de 61 000 à la dernière, tandis que les nouveaux tokens d'entrée restent faibles. Au total, 1,48 million de tokens relus.](img/articles/opencode-infomaniak/cache-par-etape.svg "À chaque appel d'outil, l'agent renvoie tout l'historique. La part neuve est minuscule.")
+
+Chez beaucoup de fournisseurs, ces tokens
 coûtent beaucoup moins cher que l'entrée normale. La grille publique
 d'Infomaniak n'en dit rien, alors j'ai testé les deux hypothèses :
 
@@ -131,6 +142,8 @@ sont comptés au prix plein de l'entrée.
 Conséquence : opencode m'affichait un coût quatre à cinq fois trop bas. Sur le
 gros projet, 1,5 million de tokens relus représentent près de 80 % de la
 facture de Kimi.
+
+![Deux barres : opencode estimait 0,25 € pour la phase de construction de Kimi, la facture réelle est de 1,14 €, dont 0,89 € de cache, soit 78 %, 0,21 € de sortie et de raisonnement, et 0,04 € d'entrée.](img/articles/opencode-infomaniak/facture.svg "Même session, deux chiffres : l'estimation d'opencode et ce qui est vraiment facturé.")
 
 Pour un agent de code, le prix du cache compte donc plus que le prix au token.
 

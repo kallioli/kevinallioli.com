@@ -64,6 +64,8 @@ had never seen.
 What struck me: Gemma 4, with 31 billion parameters, ties with Qwen 3.5 and its
 397 billion. A bigger model is not necessarily better at this kind of task.
 
+![Horizontal bars: Kimi K2.6 and GLM 5.3 Flash pass 33 tests out of 33, Gemma 4, Qwen 3.5 and Qwen 3.8 pass 32, Ministral 14B 25, Mistral Small 4 8 and Apertus 2. Costs range from €0.005 for Apertus to €0.483 for Ministral.](img/articles/opencode-infomaniak/en-modeles.svg "The most expensive is not the best: Ministral cost eight times more than Kimi for 25 tests out of 33.")
+
 The bottom of the table is worth a closer look too:
 
 - **Apertus** writes its tool calls as text instead of running them. In
@@ -95,6 +97,11 @@ visible tests passed.
 Kimi is not perfect either: its JSON import crashes as soon as a task has
 labels. So it cannot read back its own export.
 
+Another costly detail: on its very first step, Kimi reasoned up to the 32,000
+reasoning-token limit without writing a single line. opencode cut it off, and
+that step alone cost me about 10 cents. Reasoning is billed as output, at the
+high price.
+
 ## The trap of the model that never ran
 
 My first run of the combo did not test the combo.
@@ -113,7 +120,11 @@ At the end of the day, I checked my numbers against the invoice in the
 Manager. Nothing matched.
 
 A coding agent sends the whole conversation back at every step. Most of those
-tokens are read from the cache. At many providers they cost much less than
+tokens are read from the cache.
+
+![Bar chart of Kimi's 38 steps: at every step the part read from the cache grows, from 7,000 tokens at the first step to more than 61,000 at the last, while new input tokens stay small. In total, 1.48 million tokens read from the cache.](img/articles/opencode-infomaniak/en-cache-par-etape.svg "At every tool call, the agent sends the whole history again. The new part is tiny.")
+
+At many providers, those tokens cost much less than
 normal input. Infomaniak's public price list says nothing about it, so I
 tested both assumptions:
 
@@ -128,6 +139,8 @@ at the full input price.
 
 The result: opencode showed me a cost four to five times too low. On the big
 project, 1.5 million cached tokens made up nearly 80% of Kimi's bill.
+
+![Two bars: opencode estimated €0.25 for Kimi's build phase, the real invoice is €1.14, of which €0.89 is cache, that is 78%, €0.21 output and reasoning, and €0.04 input.](img/articles/opencode-infomaniak/en-facture.svg "Same session, two numbers: opencode's estimate and what is really invoiced.")
 
 For a coding agent, the cache price matters more than the per-token price.
 

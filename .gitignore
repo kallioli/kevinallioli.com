@@ -25,7 +25,6 @@ hugo_stats.json
 .DS_Store
 Thumbs.db
 
-# Local agent and editor configuration stays out of the repository.
+# Local agent and editor configuration stays out of the repository (CLAUDE.md is shared).
 .claude/
-CLAUDE.md
 settings*.local.json

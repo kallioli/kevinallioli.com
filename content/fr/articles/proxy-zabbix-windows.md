@@ -138,6 +138,10 @@ msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-s
 Start-Service "Zabbix Proxy"
 ```
 
+Vous pouvez aussi l'installer depuis l'Explorateur Windows, en
+double-cliquant sur le MSI. L'assistant demande l'adresse du serveur Zabbix,
+le nom du proxy et le port d'écoute.
+
 Il reste à déclarer `proxy-site-a` comme proxy actif côté serveur et à lui
 confier des hôtes. La configuration est dans `%ProgramFiles%\Zabbix Proxy`,
 les journaux et le tampon dans `%ProgramData%\Zabbix Proxy`. Une mise à

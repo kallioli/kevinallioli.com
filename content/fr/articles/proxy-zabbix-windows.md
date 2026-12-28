@@ -82,9 +82,10 @@ dans un dépôt et de le modifier. C'est tentant. Sauf que ça devient vite
 ingérable, dès la première nouvelle version : il faut tout réécrire, tout
 retravailler.
 
-J'ai fait comme les paquets de distribution Linux : le dépôt ne contient
-pas Zabbix. Il contient la version amont visée, les fichiers que j'ajoute,
-et mes modifications sous forme de patches, un par sujet :
+Du coup, je me suis inspiré de la méthode des distributions Linux. Le dépôt
+ne contient pas Zabbix. Il contient le numéro de la version amont visée, les
+fichiers que j'ajoute et mes modifications sous forme de patches, un par
+sujet :
 
 ```text
 0001-build-msvc-makefiles.patch

@@ -78,9 +78,9 @@ The logical first step would be to copy the Zabbix code into a repository and
 change it. It is tempting. Except that it soon becomes unmanageable, from the
 very first new release: you have to rewrite everything, rework everything.
 
-I did what Linux distribution packages do: the repository does not contain
-Zabbix. It holds the upstream version it targets, the files I add, and my
-changes as patches, one per topic:
+So I took inspiration from the way Linux distributions work. The repository
+does not contain Zabbix. It holds the number of the upstream version it
+targets, the files I add, and my changes as patches, one per topic:
 
 ```text
 0001-build-msvc-makefiles.patch

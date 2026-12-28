@@ -102,10 +102,10 @@ sujet :
 ```
 
 Si vous voulez savoir exactement ce qui change, vous lisez ce dossier, et
-c'est tout. Pour une nouvelle version, je réapplique les patches
-et je règle les conflits un par un. Et pour ne pas le découvrir le jour de
+c'est tout. Pour une nouvelle version, on réapplique les patches
+et on règle les conflits un par un. Et pour ne pas le découvrir le jour de
 la sortie, un workflow tourne chaque semaine contre la dernière version
-publiée : si un changement chez Zabbix casse un patch, je le vois avant.
+publiée : si un changement chez Zabbix casse un patch, on le voit avant.
 
 ## Ce qui marche, et ce qui ne marche pas
 

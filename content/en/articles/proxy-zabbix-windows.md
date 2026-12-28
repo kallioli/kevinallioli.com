@@ -97,10 +97,10 @@ targets, the files I add, and my changes as patches, one per topic:
 ```
 
 If you want to know exactly what changes, you read that folder, and that is
-all. For a new release, I reapply the patches and resolve the
-conflicts one by one. And so I do not find out on release day, a workflow runs
+all. For a new release, the patches are reapplied and the
+conflicts resolved one by one. And to avoid finding out on release day, a workflow runs
 every week against the latest published version: if a change in Zabbix breaks
-a patch, I see it first.
+a patch, it shows up first.
 
 ## What works, and what does not
 

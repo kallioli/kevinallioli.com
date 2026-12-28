@@ -101,8 +101,8 @@ sujet :
 0011-vmware-per-thread-state.patch
 ```
 
-Si vous voulez savoir exactement ce que je change dans Zabbix, vous lisez
-ce dossier, et c'est tout. Pour une nouvelle version, je réapplique les patches
+Si vous voulez savoir exactement ce que je change, vous lisez ce dossier, et
+c'est tout. Pour une nouvelle version, je réapplique les patches
 et je règle les conflits un par un. Et pour ne pas le découvrir le jour de
 la sortie, un workflow tourne chaque semaine contre la dernière version
 publiée : si un changement chez Zabbix casse un patch, je le vois avant.

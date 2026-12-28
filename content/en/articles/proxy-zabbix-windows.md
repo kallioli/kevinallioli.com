@@ -72,10 +72,11 @@ The proxy also keeps `synchronous=OFF`, Zabbix's own default for SQLite. With
 `synchronous=NORMAL`, the throughput of a single sender dropped by roughly
 half. The trade-off: in a power cut, the last writes can be lost.
 
-## Why I did not fork Zabbix
+## Why not just fork Zabbix?
 
-The temptation was to copy the Zabbix code into my repository and change it.
-That is quick at first, and unmanageable at the first new release.
+The logical first step would be to copy the Zabbix code into a repository and
+change it. It is tempting. Except that it soon becomes unmanageable, from the
+very first new release: you have to rewrite everything, rework everything.
 
 I did what Linux distribution packages do: the repository does not contain
 Zabbix. It holds the upstream version it targets, the files I add, and my

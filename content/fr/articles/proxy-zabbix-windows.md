@@ -75,11 +75,12 @@ SQLite. Avec `synchronous=NORMAL`, le débit d'un seul émetteur tombait à peu
 près de moitié. La contrepartie : en cas de coupure de courant, les dernières
 écritures peuvent être perdues.
 
-## Pourquoi je n'ai pas forké Zabbix
+## Pourquoi ne pas forker Zabbix directement ?
 
-La tentation, c'était de copier le code de Zabbix dans mon dépôt et de le
-modifier. C'est rapide au début, et ingérable à la première nouvelle
-version.
+La première chose logique à faire, ce serait de copier le code de Zabbix
+dans un dépôt et de le modifier. C'est tentant. Sauf que ça devient vite
+ingérable, dès la première nouvelle version : il faut tout réécrire, tout
+retravailler.
 
 J'ai fait comme les paquets de distribution Linux : le dépôt ne contient
 pas Zabbix. Il contient la version amont visée, les fichiers que j'ajoute,

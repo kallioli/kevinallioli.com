@@ -64,7 +64,7 @@ Ce qui m'a frappé : Gemma 4, avec 31 milliards de paramètres, fait jeu égal
 avec Qwen 3.5 et ses 397 milliards. Un gros modèle n'est pas forcément
 meilleur pour ce genre de tâche.
 
-![Barres horizontales : Kimi K2.6 et GLM 5.3 Flash réussissent 33 tests sur 33, Gemma 4, Qwen 3.5 et Qwen 3.8 en réussissent 32, Ministral 14B 25, Mistral Small 4 8 et Apertus 2. Les coûts vont de 0,005 € pour Apertus à 0,483 € pour Ministral.](img/articles/opencode-infomaniak/modeles.svg "Le plus cher n'est pas le meilleur : Ministral coûte huit fois plus que Kimi pour 25 tests sur 33.")
+![Barres horizontales : Kimi K2.6 et GLM 5.3 Flash réussissent 33 tests sur 33, Gemma 4, Qwen 3.5 et Qwen 3.8 en réussissent 32, Ministral 14B 25, Mistral Small 4 8 et Apertus 2. Les coûts vont de 0,005 € pour Apertus à 0,483 € pour Ministral.](img/articles/opencode-infomaniak/modeles.svg "Le plus cher n'est pas le meilleur : Ministral coûte huit fois plus que Kimi pour 25 tests sur 33. Logos : Lobe Icons (MIT) et Swiss AI Initiative pour Apertus.")
 
 Le bas du tableau mérite aussi qu'on s'y arrête :
 

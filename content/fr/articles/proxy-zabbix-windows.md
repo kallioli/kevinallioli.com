@@ -56,12 +56,23 @@ Concrètement :
   avant de les envoyer. Avec des threads, plusieurs syncers écrivent en même
   temps dans la même base, et le mode par défaut les faisait s'attendre.
 
-Sur ce dernier point, j'ai mesuré avant d'affirmer quoi que ce soit. Sur
-mon poste de développement (disque NVMe, deux passes, six flux trapper en
-parallèle), le mode WAL vide la file d'attente 2,7 fois plus vite et encaisse
-trois fois plus de données entrantes que le mode par défaut. Le réglage
-`synchronous=OFF` fait partie du compromis, et il est expliqué dans les
-notes de version.
+Sur ce dernier point, j'ai fait des mesures sur un serveur de développement
+et sur mon poste. Les chiffres ci-dessous viennent de mon poste, dans ces
+conditions :
+
+- **Disque** : NVMe.
+- **Charge** : six flux trapper en parallèle.
+- **Répétitions** : deux passes.
+
+| Mesure | WAL, comparé au mode par défaut |
+| --- | --- |
+| Vidage de la file d'attente | 2,7 fois plus rapide |
+| Données entrantes absorbées | 3 fois plus |
+
+Le proxy garde aussi `synchronous=OFF`, le réglage par défaut de Zabbix pour
+SQLite. Avec `synchronous=NORMAL`, le débit d'un seul émetteur tombait à peu
+près de moitié. La contrepartie : en cas de coupure de courant, les dernières
+écritures peuvent être perdues.
 
 ## Pourquoi je n'ai pas forké Zabbix
 

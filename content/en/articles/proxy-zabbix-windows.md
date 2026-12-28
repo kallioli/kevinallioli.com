@@ -74,7 +74,7 @@ half. The trade-off: in a power cut, the last writes can be lost.
 
 ## Why not just fork Zabbix?
 
-The logical first step would be to copy the Zabbix code into a repository and
+The first instinct would be to copy the Zabbix code into a repository and
 change it. It is tempting. Except that it soon becomes unmanageable, from the
 very first new release: you have to rewrite everything, rework everything.
 

@@ -77,8 +77,8 @@ près de moitié. La contrepartie : en cas de coupure de courant, les dernières
 
 ## Pourquoi ne pas forker Zabbix directement ?
 
-La première chose logique à faire, ce serait de copier le code de Zabbix
-dans un dépôt et de le modifier. C'est tentant. Sauf que ça devient vite
+Le premier réflexe serait de copier le code de Zabbix dans un dépôt et de le
+modifier. C'est tentant. Sauf que ça devient vite
 ingérable, dès la première nouvelle version : il faut tout réécrire, tout
 retravailler.
 

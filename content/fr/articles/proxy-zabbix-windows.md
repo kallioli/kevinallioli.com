@@ -32,8 +32,8 @@ Voilà comment ça marche, et ce qui coince encore.
 Sous Linux, le proxy n'est pas un programme, c'est une famille. Un processus
 principal démarre, puis crée par `fork()` un processus pour chaque type de
 travail : les pollers, les trappers, les pingers, les syncers, les
-préprocesseurs, et d'autres encore. Tout ce petit monde partage des
-caches en mémoire partagée et se parle par des sockets Unix.
+préprocesseurs, etc. Tout ce petit monde partage des caches en mémoire
+partagée et se parle par des sockets Unix.
 
 Windows n'a pas de `fork()`. On peut l'émuler, mais c'est lent et fragile, et
 je ne voulais pas bâtir là-dessus. J'ai pris l'autre chemin : **chaque

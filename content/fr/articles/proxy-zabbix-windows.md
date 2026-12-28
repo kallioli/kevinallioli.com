@@ -14,8 +14,8 @@ Mais la réalité est souvent tout autre. Certaines entreprises ne déploient
 que du Microsoft. D'autres n'ont personne en interne qui connaît Linux, ou
 sont tout simplement réticentes à installer un autre système.
 
-Dans ces cas-là, un proxy Zabbix sous Linux pose vite problème. On se
-retrouve à installer une machine que personne ne maintiendra, qu'on finira
+Dans ces cas-là, un proxy Zabbix sous Linux peut vite poser problème. On
+se retrouve à installer une machine que personne ne maintiendra, qu'on finira
 par oublier, voire par abandonner.
 
 Alors j'ai voulu savoir si on pouvait faire tourner le vrai proxy Zabbix,

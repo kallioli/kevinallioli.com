@@ -14,8 +14,8 @@ Reality is often quite different. Some companies deploy nothing but
 Microsoft. Others have nobody in-house who knows Linux, or are simply
 reluctant to install another operating system.
 
-In those cases, a Zabbix proxy on Linux quickly becomes a problem. You end up
-deploying a machine that nobody will maintain, that gets forgotten, and
+In those cases, a Zabbix proxy on Linux can quickly become a problem. You end
+up deploying a machine that nobody will maintain, that gets forgotten, and
 sometimes abandoned.
 
 So I wanted to find out whether the real Zabbix proxy, built from the

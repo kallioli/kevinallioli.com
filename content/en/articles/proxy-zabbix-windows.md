@@ -96,7 +96,7 @@ targets, the files I add, and my changes as patches, one per topic:
 0011-vmware-per-thread-state.patch
 ```
 
-If you want to know exactly what I change, you read that folder, and that is
+If you want to know exactly what changes, you read that folder, and that is
 all. For a new release, I reapply the patches and resolve the
 conflicts one by one. And so I do not find out on release day, a workflow runs
 every week against the latest published version: if a change in Zabbix breaks

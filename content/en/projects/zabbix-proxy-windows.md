@@ -39,7 +39,8 @@ Active and passive proxy with SQLite buffer, agent, simple, trapper and
 HTTP agent checks, native ICMP ping (Windows API, no fping, no
 elevation), SNMP v1, v2c and v3 authPriv, SNMP traps, SSH, ODBC and LDAP
 checks, JavaScript preprocessing. VMware monitoring is built but not yet
-tested against a live vCenter; IPMI is not supported.
+tested against a live vCenter. IPMI is supported on the 8.0 series, tested
+against a simulator but not yet on real hardware.
 
 ## How
 

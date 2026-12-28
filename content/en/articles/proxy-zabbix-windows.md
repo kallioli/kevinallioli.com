@@ -80,6 +80,8 @@ changes as patches, one per topic:
 0007-snmp-ssh.patch
 0008-sqlite-wal.patch
 0009-portability-fixes.patch
+0010-ipmi.patch
+0011-vmware-per-thread-state.patch
 ```
 
 If you want to know exactly what I change in Zabbix, you read that folder, and
@@ -99,11 +101,12 @@ a patch, I see it first.
 | SNMP traps (`snmptrapd` service included) | Yes |
 | SSH, ODBC, LDAP | Yes |
 | Preprocessing, including JavaScript | Yes |
+| IPMI 1.5 and 2.0 (8.0 series only) | Yes, tested on a simulator, not on real hardware |
 | VMware monitoring | Compiled, not yet tested against a real vCenter |
-| IPMI | No |
 
 I would rather say it plainly: VMware has never seen a real vCenter, and IPMI
-is not there. If that is what you need, this is not the right tool yet.
+has only run against a simulator. If that is what you need, test it before you
+rely on it.
 
 On the testing side, CI runs on Windows Server 2022 and 2025: install, start,
 stop, upgrade, end-to-end collection, and the whole proxy under
@@ -113,7 +116,7 @@ and 7.4. The proxy version has to match your server's.
 ## Installing it
 
 ```powershell
-msiexec /i zabbix_proxy-8.0.0-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
+msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
 Start-Service "Zabbix Proxy"
 ```
 

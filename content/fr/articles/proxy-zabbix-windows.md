@@ -83,6 +83,8 @@ et mes modifications sous forme de patches, un par sujet :
 0007-snmp-ssh.patch
 0008-sqlite-wal.patch
 0009-portability-fixes.patch
+0010-ipmi.patch
+0011-vmware-per-thread-state.patch
 ```
 
 Si vous voulez savoir exactement ce que je change dans Zabbix, vous lisez
@@ -102,12 +104,12 @@ publiée : si un changement chez Zabbix casse un patch, je le vois avant.
 | Traps SNMP (service `snmptrapd` inclus) | Oui |
 | SSH, ODBC, LDAP | Oui |
 | Prétraitement, y compris JavaScript | Oui |
+| IPMI 1.5 et 2.0 (série 8.0 seulement) | Oui, testé sur simulateur, pas sur du vrai matériel |
 | Supervision VMware | Compilée, pas encore testée sur un vCenter réel |
-| IPMI | Non |
 
 Je préfère le dire franchement : VMware n'a jamais vu un vrai vCenter, et
-l'IPMI n'est pas là. Si c'est ce dont vous avez besoin, ce n'est pas encore le
-bon outil.
+l'IPMI n'a tourné que contre un simulateur. Si c'est ce dont vous avez besoin,
+testez avant de compter dessus.
 
 Côté tests, la CI tourne sur Windows Server 2022 et 2025 : installation,
 démarrage, arrêt, mise à jour, collecte de bout en bout, et le proxy entier
@@ -118,7 +120,7 @@ de votre serveur.
 ## L'installer
 
 ```powershell
-msiexec /i zabbix_proxy-8.0.0-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
+msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
 Start-Service "Zabbix Proxy"
 ```
 

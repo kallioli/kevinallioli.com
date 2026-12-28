@@ -55,11 +55,17 @@ In practice:
   data before sending it. With threads, several syncers write to the same
   database at once, and the default mode made them wait for each other.
 
-On that last point, I measured before claiming anything. On my development
-machine (NVMe disk, two runs, six concurrent trapper streams), WAL mode drains
-the queue 2.7 times faster and takes in three times more incoming data than
-the default mode. The `synchronous=OFF` setting is part of the trade-off, and
-the release notes explain it.
+On that last point, I ran measurements on my development machine, with an
+NVMe disk, six concurrent trapper streams and two runs:
+
+| Measurement | WAL, compared to the default mode |
+| --- | --- |
+| Draining the queue | 2.7 times faster |
+| Incoming data absorbed | 3 times more |
+
+The proxy also keeps `synchronous=OFF`, Zabbix's own default for SQLite. With
+`synchronous=NORMAL`, the throughput of a single sender dropped by roughly
+half. The trade-off: in a power cut, the last writes can be lost.
 
 ## Why I did not fork Zabbix
 

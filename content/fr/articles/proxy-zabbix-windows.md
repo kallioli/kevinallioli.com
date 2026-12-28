@@ -56,14 +56,8 @@ Concrètement :
   avant de les envoyer. Avec des threads, plusieurs syncers écrivent en même
   temps dans la même base, et le mode par défaut les faisait s'attendre.
 
-Sur ce dernier point, j'ai fait des mesures sur deux machines :
-
-- **un serveur de développement**, sur le Public Cloud d'Infomaniak : 2 vCPU,
-  4 Go de RAM et 20 Go de disque perf1 ;
-- **mon poste**, avec un disque NVMe.
-
-Voici les résultats sur mon poste, avec six flux trapper en parallèle et deux
-passes :
+Sur ce dernier point, j'ai fait des mesures sur mon poste de développement,
+avec un disque NVMe, six flux trapper en parallèle et deux passes :
 
 | Mesure | WAL, comparé au mode par défaut |
 | --- | --- |

@@ -55,8 +55,13 @@ In practice:
   data before sending it. With threads, several syncers write to the same
   database at once, and the default mode made them wait for each other.
 
-On that last point, I ran measurements on my development machine, with an
-NVMe disk, six concurrent trapper streams and two runs:
+On that last point, tests were run with the following setup:
+
+- **Machine**: development workstation, NVMe disk.
+- **Load**: six concurrent trapper streams.
+- **Repetitions**: two runs.
+
+Here are the results:
 
 | Measurement | WAL, compared to the default mode |
 | --- | --- |

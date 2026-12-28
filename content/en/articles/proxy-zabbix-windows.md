@@ -31,7 +31,7 @@ is how it works, and where it still falls short.
 
 On Linux, the proxy is not one program, it is a family. A main process starts,
 then uses `fork()` to create one process per kind of work: pollers, trappers,
-pingers, syncers, preprocessors. They all share caches in shared memory and
+pingers, syncers, preprocessors, and more. They all share caches in shared memory and
 talk to each other over Unix sockets.
 
 Windows has no `fork()`. You can emulate it, but it is slow and fragile, and I

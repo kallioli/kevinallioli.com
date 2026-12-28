@@ -74,7 +74,7 @@ half. The trade-off: in a power cut, the last writes can be lost.
 
 ## Why not just fork Zabbix?
 
-The logical first step would be to copy the Zabbix code into a repository and
+The first instinct would be to copy the Zabbix code into a repository and
 change it. It is tempting. Except that it soon becomes unmanageable, from the
 very first new release: you have to rewrite everything, rework everything.
 
@@ -96,11 +96,11 @@ targets, the files I add, and my changes as patches, one per topic:
 0011-vmware-per-thread-state.patch
 ```
 
-If you want to know exactly what I change, you read that folder, and that is
-all. For a new release, I reapply the patches and resolve the
-conflicts one by one. And so I do not find out on release day, a workflow runs
+If you want to know exactly what changes, you read that folder, and that is
+all. For a new release, the patches are reapplied and the
+conflicts resolved one by one. And to avoid finding out on release day, a workflow runs
 every week against the latest published version: if a change in Zabbix breaks
-a patch, I see it first.
+a patch, it shows up first.
 
 ## What works, and what does not
 
@@ -116,21 +116,25 @@ a patch, I see it first.
 | IPMI 1.5 and 2.0 (8.0 series only) | Yes, tested on a simulator, not on real hardware |
 | VMware monitoring | Compiled, not yet tested against a real vCenter |
 
-I would rather say it plainly: VMware has never seen a real vCenter, and IPMI
+I would rather be honest: VMware has never seen a real vCenter, and IPMI
 has only run against a simulator. If that is what you need, test it before you
 rely on it.
 
 On the testing side, CI runs on Windows Server 2022 and 2025: install, start,
 stop, upgrade, end-to-end collection, and the whole proxy under
-AddressSanitizer to catch memory errors. I maintain two series, Zabbix 8.0 LTS
-and 7.4. The proxy version has to match your server's.
+AddressSanitizer to catch memory errors. Two series are currently
+maintained: Zabbix 8.0 LTS and 7.4. The proxy version has to match your server's.
 
-## Installing it
+## Installation
 
 ```powershell
 msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
 Start-Service "Zabbix Proxy"
 ```
+
+You can also install it from Windows Explorer, by double-clicking the MSI. The
+wizard asks for the Zabbix server address, the proxy name and the listening
+port.
 
 All that is left is to declare `proxy-site-a` as an active proxy on the server
 and assign it some hosts. The configuration lives in

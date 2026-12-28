@@ -77,8 +77,8 @@ près de moitié. La contrepartie : en cas de coupure de courant, les dernières
 
 ## Pourquoi ne pas forker Zabbix directement ?
 
-La première chose logique à faire, ce serait de copier le code de Zabbix
-dans un dépôt et de le modifier. C'est tentant. Sauf que ça devient vite
+Le premier réflexe serait de copier le code de Zabbix dans un dépôt et de le
+modifier. C'est tentant. Sauf que ça devient vite
 ingérable, dès la première nouvelle version : il faut tout réécrire, tout
 retravailler.
 
@@ -101,11 +101,11 @@ sujet :
 0011-vmware-per-thread-state.patch
 ```
 
-Si vous voulez savoir exactement ce que je change, vous lisez ce dossier, et
-c'est tout. Pour une nouvelle version, je réapplique les patches
-et je règle les conflits un par un. Et pour ne pas le découvrir le jour de
+Si vous voulez savoir exactement ce qui change, vous lisez ce dossier, et
+c'est tout. Pour une nouvelle version, on réapplique les patches
+et on règle les conflits un par un. Et pour ne pas le découvrir le jour de
 la sortie, un workflow tourne chaque semaine contre la dernière version
-publiée : si un changement chez Zabbix casse un patch, je le vois avant.
+publiée : si un changement chez Zabbix casse un patch, on le voit avant.
 
 ## Ce qui marche, et ce qui ne marche pas
 
@@ -121,22 +121,26 @@ publiée : si un changement chez Zabbix casse un patch, je le vois avant.
 | IPMI 1.5 et 2.0 (série 8.0 seulement) | Oui, testé sur simulateur, pas sur du vrai matériel |
 | Supervision VMware | Compilée, pas encore testée sur un vCenter réel |
 
-Je préfère le dire franchement : VMware n'a jamais vu un vrai vCenter, et
+Je préfère être honnête : VMware n'a jamais vu un vrai vCenter, et
 l'IPMI n'a tourné que contre un simulateur. Si c'est ce dont vous avez besoin,
 testez avant de compter dessus.
 
 Côté tests, la CI tourne sur Windows Server 2022 et 2025 : installation,
 démarrage, arrêt, mise à jour, collecte de bout en bout, et le proxy entier
-sous AddressSanitizer pour attraper les erreurs mémoire. Je maintiens deux
-séries, Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
+sous AddressSanitizer pour attraper les erreurs mémoire. Deux séries sont
+maintenues actuellement : Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
 de votre serveur.
 
-## L'installer
+## Installation
 
 ```powershell
 msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn
 Start-Service "Zabbix Proxy"
 ```
+
+Vous pouvez aussi l'installer depuis l'Explorateur Windows, en
+double-cliquant sur le MSI. L'assistant demande l'adresse du serveur Zabbix,
+le nom du proxy et le port d'écoute.
 
 Il reste à déclarer `proxy-site-a` comme proxy actif côté serveur et à lui
 confier des hôtes. La configuration est dans `%ProgramFiles%\Zabbix Proxy`,

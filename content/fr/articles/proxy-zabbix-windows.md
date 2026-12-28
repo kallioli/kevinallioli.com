@@ -121,7 +121,7 @@ publiée : si un changement chez Zabbix casse un patch, on le voit avant.
 | IPMI 1.5 et 2.0 (série 8.0 seulement) | Oui, testé sur simulateur, pas sur du vrai matériel |
 | Supervision VMware | Compilée, pas encore testée sur un vCenter réel |
 
-Je préfère le dire franchement : VMware n'a jamais vu un vrai vCenter, et
+Je préfère être honnête : VMware n'a jamais vu un vrai vCenter, et
 l'IPMI n'a tourné que contre un simulateur. Si c'est ce dont vous avez besoin,
 testez avant de compter dessus.
 

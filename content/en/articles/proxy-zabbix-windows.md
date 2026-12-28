@@ -116,7 +116,7 @@ a patch, it shows up first.
 | IPMI 1.5 and 2.0 (8.0 series only) | Yes, tested on a simulator, not on real hardware |
 | VMware monitoring | Compiled, not yet tested against a real vCenter |
 
-I would rather say it plainly: VMware has never seen a real vCenter, and IPMI
+I would rather be honest: VMware has never seen a real vCenter, and IPMI
 has only run against a simulator. If that is what you need, test it before you
 rely on it.
 

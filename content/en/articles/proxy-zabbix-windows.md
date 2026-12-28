@@ -35,9 +35,9 @@ pingers, syncers, preprocessors, etc. They all share caches in shared memory
 and talk to each other over Unix sockets.
 
 Windows has no `fork()`. You can emulate it, but it is slow and fragile, and I
-did not want to build on that. I took a different route: **every worker becomes a
-thread, inside a single process**. Once that choice is made, most of the rest
-follows on its own.
+did not want to build on that. I made a different architecture choice: **every
+worker becomes a thread, inside a single process**. Once that choice is made,
+most of the rest follows on its own.
 
 ![On Linux, the main zabbix_proxy process forks one process per kind of worker; they share memory, talk over Unix sockets and ping through fping. In the Windows port, a single service holds one thread per worker, shares the heap, talks over local TCP, uses the Windows ICMP API and a SQLite buffer in WAL mode.](img/articles/proxy-zabbix-windows/en-processus-threads.svg "Same Zabbix code, two execution models. Icons: selfh.st/icons, CC BY 4.0.")
 

@@ -127,8 +127,8 @@ testez avant de compter dessus.
 
 Côté tests, la CI tourne sur Windows Server 2022 et 2025 : installation,
 démarrage, arrêt, mise à jour, collecte de bout en bout, et le proxy entier
-sous AddressSanitizer pour attraper les erreurs mémoire. Je maintiens deux
-séries, Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
+sous AddressSanitizer pour attraper les erreurs mémoire. Deux séries sont
+maintenues actuellement : Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
 de votre serveur.
 
 ## L'installer

@@ -122,8 +122,8 @@ rely on it.
 
 On the testing side, CI runs on Windows Server 2022 and 2025: install, start,
 stop, upgrade, end-to-end collection, and the whole proxy under
-AddressSanitizer to catch memory errors. I maintain two series, Zabbix 8.0 LTS
-and 7.4. The proxy version has to match your server's.
+AddressSanitizer to catch memory errors. Two series are currently
+maintained: Zabbix 8.0 LTS and 7.4. The proxy version has to match your server's.
 
 ## Installing it
 

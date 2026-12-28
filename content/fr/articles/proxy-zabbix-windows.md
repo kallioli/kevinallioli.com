@@ -14,8 +14,8 @@ Mais la réalité est souvent tout autre. Certaines entreprises ne déploient
 que du Microsoft. D'autres n'ont personne en interne qui connaît Linux, ou
 sont tout simplement réticentes à installer un autre système.
 
-Dans ces cas-là, un proxy Zabbix sous Linux pose vite problème. On se
-retrouve à installer une machine que personne ne maintiendra, qu'on finira
+Dans ces cas-là, un proxy Zabbix sous Linux peut vite poser problème. On
+se retrouve à installer une machine que personne ne maintiendra, qu'on finira
 par oublier, voire par abandonner.
 
 Alors j'ai voulu savoir si on pouvait faire tourner le vrai proxy Zabbix,
@@ -32,13 +32,13 @@ Voilà comment ça marche, et ce qui coince encore.
 Sous Linux, le proxy n'est pas un programme, c'est une famille. Un processus
 principal démarre, puis crée par `fork()` un processus pour chaque type de
 travail : les pollers, les trappers, les pingers, les syncers, les
-préprocesseurs. Tout ce petit monde partage des caches en mémoire partagée
-et se parle par des sockets Unix.
+préprocesseurs, etc. Tout ce petit monde partage des caches en mémoire
+partagée et se parle par des sockets Unix.
 
 Windows n'a pas de `fork()`. On peut l'émuler, mais c'est lent et fragile, et
-je ne voulais pas bâtir là-dessus. J'ai pris l'autre chemin : **chaque
-worker devient un thread, dans un seul processus**. Une fois ce choix fait,
-le reste suit presque tout seul.
+je ne voulais pas bâtir là-dessus. J'ai fait un autre choix d'architecture :
+**chaque worker devient un thread, dans un seul processus**. Une fois ce choix
+fait, le reste suit presque tout seul.
 
 ![Sur Linux, le processus principal zabbix_proxy crée par fork un processus par type de worker, qui partagent une mémoire partagée, communiquent par sockets Unix et pinguent avec fping. Dans le portage Windows, un seul service contient un thread par worker, partage le tas, communique en TCP local, utilise l'API ICMP de Windows et un tampon SQLite en mode WAL.](img/articles/proxy-zabbix-windows/processus-threads.svg "Même code de Zabbix, deux modèles d'exécution. Icônes : selfh.st/icons, CC BY 4.0.")
 
@@ -56,22 +56,36 @@ Concrètement :
   avant de les envoyer. Avec des threads, plusieurs syncers écrivent en même
   temps dans la même base, et le mode par défaut les faisait s'attendre.
 
-Sur ce dernier point, j'ai mesuré avant d'affirmer quoi que ce soit. Sur
-mon poste de développement (disque NVMe, deux passes, six flux trapper en
-parallèle), le mode WAL vide la file d'attente 2,7 fois plus vite et encaisse
-trois fois plus de données entrantes que le mode par défaut. Le réglage
-`synchronous=OFF` fait partie du compromis, et il est expliqué dans les
-notes de version.
+Sur ce dernier point, des tests ont été réalisés avec la configuration
+suivante :
 
-## Pourquoi je n'ai pas forké Zabbix
+- **Machine** : poste de développement, disque NVMe.
+- **Charge** : six flux trapper en parallèle.
+- **Répétitions** : deux passes.
 
-La tentation, c'était de copier le code de Zabbix dans mon dépôt et de le
-modifier. C'est rapide au début, et ingérable à la première nouvelle
-version.
+Voici les résultats obtenus :
 
-J'ai fait comme les paquets de distribution Linux : le dépôt ne contient
-pas Zabbix. Il contient la version amont visée, les fichiers que j'ajoute,
-et mes modifications sous forme de patches, un par sujet :
+| Mesure | WAL, comparé au mode par défaut |
+| --- | --- |
+| Vidage de la file d'attente | 2,7 fois plus rapide |
+| Données entrantes absorbées | 3 fois plus |
+
+Le proxy garde aussi `synchronous=OFF`, le réglage par défaut de Zabbix pour
+SQLite. Avec `synchronous=NORMAL`, le débit d'un seul émetteur tombait à peu
+près de moitié. La contrepartie : en cas de coupure de courant, les dernières
+écritures peuvent être perdues.
+
+## Pourquoi ne pas forker Zabbix directement ?
+
+La première chose logique à faire, ce serait de copier le code de Zabbix
+dans un dépôt et de le modifier. C'est tentant. Sauf que ça devient vite
+ingérable, dès la première nouvelle version : il faut tout réécrire, tout
+retravailler.
+
+Du coup, je me suis inspiré de la méthode des distributions Linux. Le dépôt
+ne contient pas Zabbix. Il contient le numéro de la version amont visée, les
+fichiers que j'ajoute et mes modifications sous forme de patches, un par
+sujet :
 
 ```text
 0001-build-msvc-makefiles.patch
@@ -87,8 +101,8 @@ et mes modifications sous forme de patches, un par sujet :
 0011-vmware-per-thread-state.patch
 ```
 
-Si vous voulez savoir exactement ce que je change dans Zabbix, vous lisez
-ce dossier, et c'est tout. Pour une nouvelle version, je réapplique les patches
+Si vous voulez savoir exactement ce que je change, vous lisez ce dossier, et
+c'est tout. Pour une nouvelle version, je réapplique les patches
 et je règle les conflits un par un. Et pour ne pas le découvrir le jour de
 la sortie, un workflow tourne chaque semaine contre la dernière version
 publiée : si un changement chez Zabbix casse un patch, je le vois avant.

@@ -14,8 +14,8 @@ Reality is often quite different. Some companies deploy nothing but
 Microsoft. Others have nobody in-house who knows Linux, or are simply
 reluctant to install another operating system.
 
-In those cases, a Zabbix proxy on Linux quickly becomes a problem. You end up
-deploying a machine that nobody will maintain, that gets forgotten, and
+In those cases, a Zabbix proxy on Linux can quickly become a problem. You end
+up deploying a machine that nobody will maintain, that gets forgotten, and
 sometimes abandoned.
 
 So I wanted to find out whether the real Zabbix proxy, built from the
@@ -31,13 +31,13 @@ is how it works, and where it still falls short.
 
 On Linux, the proxy is not one program, it is a family. A main process starts,
 then uses `fork()` to create one process per kind of work: pollers, trappers,
-pingers, syncers, preprocessors. They all share caches in shared memory and
-talk to each other over Unix sockets.
+pingers, syncers, preprocessors, etc. They all share caches in shared memory
+and talk to each other over Unix sockets.
 
 Windows has no `fork()`. You can emulate it, but it is slow and fragile, and I
-did not want to build on that. I went the other way: **every worker becomes a
-thread, inside a single process**. Once that choice is made, most of the rest
-follows on its own.
+did not want to build on that. I made a different architecture choice: **every
+worker becomes a thread, inside a single process**. Once that choice is made,
+most of the rest follows on its own.
 
 ![On Linux, the main zabbix_proxy process forks one process per kind of worker; they share memory, talk over Unix sockets and ping through fping. In the Windows port, a single service holds one thread per worker, shares the heap, talks over local TCP, uses the Windows ICMP API and a SQLite buffer in WAL mode.](img/articles/proxy-zabbix-windows/en-processus-threads.svg "Same Zabbix code, two execution models. Icons: selfh.st/icons, CC BY 4.0.")
 
@@ -55,20 +55,32 @@ In practice:
   data before sending it. With threads, several syncers write to the same
   database at once, and the default mode made them wait for each other.
 
-On that last point, I measured before claiming anything. On my development
-machine (NVMe disk, two runs, six concurrent trapper streams), WAL mode drains
-the queue 2.7 times faster and takes in three times more incoming data than
-the default mode. The `synchronous=OFF` setting is part of the trade-off, and
-the release notes explain it.
+On that last point, tests were run with the following setup:
 
-## Why I did not fork Zabbix
+- **Machine**: development workstation, NVMe disk.
+- **Load**: six concurrent trapper streams.
+- **Repetitions**: two runs.
 
-The temptation was to copy the Zabbix code into my repository and change it.
-That is quick at first, and unmanageable at the first new release.
+Here are the results:
 
-I did what Linux distribution packages do: the repository does not contain
-Zabbix. It holds the upstream version it targets, the files I add, and my
-changes as patches, one per topic:
+| Measurement | WAL, compared to the default mode |
+| --- | --- |
+| Draining the queue | 2.7 times faster |
+| Incoming data absorbed | 3 times more |
+
+The proxy also keeps `synchronous=OFF`, Zabbix's own default for SQLite. With
+`synchronous=NORMAL`, the throughput of a single sender dropped by roughly
+half. The trade-off: in a power cut, the last writes can be lost.
+
+## Why not just fork Zabbix?
+
+The logical first step would be to copy the Zabbix code into a repository and
+change it. It is tempting. Except that it soon becomes unmanageable, from the
+very first new release: you have to rewrite everything, rework everything.
+
+So I took inspiration from the way Linux distributions work. The repository
+does not contain Zabbix. It holds the number of the upstream version it
+targets, the files I add, and my changes as patches, one per topic:
 
 ```text
 0001-build-msvc-makefiles.patch
@@ -84,8 +96,8 @@ changes as patches, one per topic:
 0011-vmware-per-thread-state.patch
 ```
 
-If you want to know exactly what I change in Zabbix, you read that folder, and
-that is all. For a new release, I reapply the patches and resolve the
+If you want to know exactly what I change, you read that folder, and that is
+all. For a new release, I reapply the patches and resolve the
 conflicts one by one. And so I do not find out on release day, a workflow runs
 every week against the latest published version: if a change in Zabbix breaks
 a patch, I see it first.

@@ -40,8 +40,9 @@ Proxy actif et passif avec tampon SQLite, vérifications agent, simples,
 trapper et agent HTTP, ping ICMP natif (API Windows, sans fping ni
 élévation), SNMP v1, v2c et v3 authPriv, traps SNMP, vérifications SSH,
 ODBC et LDAP, prétraitement JavaScript. La supervision VMware est
-compilée mais pas encore validée contre un vCenter réel ; IPMI n'est pas
-pris en charge.
+compilée mais pas encore validée contre un vCenter réel. L'IPMI est pris
+en charge sur la série 8.0, testé sur simulateur mais pas encore sur du
+vrai matériel.
 
 ## Comment
 

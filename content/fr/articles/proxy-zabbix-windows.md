@@ -131,7 +131,7 @@ sous AddressSanitizer pour attraper les erreurs mémoire. Deux séries sont
 maintenues actuellement : Zabbix 8.0 LTS et 7.4. La version du proxy doit correspondre à celle
 de votre serveur.
 
-## L'installer
+## Installation
 
 ```powershell
 msiexec /i zabbix_proxy-8.0.1-x64.msi SERVER=zabbix.example.com HOSTNAME=proxy-site-a /qn

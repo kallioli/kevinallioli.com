@@ -36,7 +36,7 @@ préprocesseurs, etc. Tout ce petit monde partage des caches en mémoire
 partagée et se parle par des sockets Unix.
 
 Windows n'a pas de `fork()`. On peut l'émuler, mais c'est lent et fragile, et
-je ne voulais pas bâtir là-dessus. J'ai pris l'autre chemin : **chaque
+je ne voulais pas bâtir là-dessus. J'ai pris un autre chemin : **chaque
 worker devient un thread, dans un seul processus**. Une fois ce choix fait,
 le reste suit presque tout seul.
 

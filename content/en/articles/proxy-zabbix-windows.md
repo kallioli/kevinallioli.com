@@ -35,7 +35,7 @@ pingers, syncers, preprocessors, etc. They all share caches in shared memory
 and talk to each other over Unix sockets.
 
 Windows has no `fork()`. You can emulate it, but it is slow and fragile, and I
-did not want to build on that. I went the other way: **every worker becomes a
+did not want to build on that. I took a different route: **every worker becomes a
 thread, inside a single process**. Once that choice is made, most of the rest
 follows on its own.
 

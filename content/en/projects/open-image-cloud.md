@@ -17,7 +17,7 @@ facts:
     value: "github.com/open-img-cloud"
     url: "https://github.com/open-img-cloud"
   - key: "licence"
-    value: "Apache-2.0 / MIT depending on the repository"
+    value: "GPL-2.0 for most repositories"
   - key: "role"
     value: "Author and maintainer"
 summary: "Ready-to-use cloud images for OpenStack and Proxmox. Linux distributions, FreeBSD, Talos, Flatcar, OPNsense and OpenStack service images (Octavia, Manila, Trove). Built on GitHub Actions, signed with keyless cosign, shipped with their provenance in a MANIFEST.json."
@@ -89,9 +89,9 @@ workflows and composite actions. Each image repository stays thin: a
 depending on the distribution), an upstream version watcher, and two
 caller workflows.
 
-For storage, the source of truth is a self-hosted
-[Garage](https://garagehq.deuxfleurs.fr) cluster, mirrored to Cloudflare R2
-and served behind the CDN. A small Worker routes `/<os>/*` paths to the
+For storage, the source of truth is
+[Infomaniak Object Storage](https://www.infomaniak.com/en/hosting/public-cloud/object-storage)
+in Switzerland, served behind the Cloudflare CDN. A small Worker routes `/<os>/*` paths to the
 matching buckets.
 
 ## Why it matters

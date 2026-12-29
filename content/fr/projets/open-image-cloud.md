@@ -17,7 +17,7 @@ facts:
     value: "github.com/open-img-cloud"
     url: "https://github.com/open-img-cloud"
   - key: "licence"
-    value: "Apache-2.0 / MIT selon les dépôts"
+    value: "GPL-2.0 pour la plupart des dépôts"
   - key: "rôle"
     value: "Auteur et mainteneur"
 summary: "Images cloud prêtes à l'emploi pour OpenStack et Proxmox. Distributions Linux, FreeBSD, Talos, Flatcar, OPNsense et images de service OpenStack (Octavia, Manila, Trove). Construites sur GitHub Actions, signées avec cosign sans clé à conserver, livrées avec leur provenance dans un MANIFEST.json."
@@ -90,9 +90,9 @@ reste mince : un `VERSION`, un script de personnalisation (libguestfs ou
 diskimage-builder selon la distribution), un détecteur de nouvelle version
 amont, et deux workflows appelants.
 
-Côté stockage, la source de vérité est un
-[Garage](https://garagehq.deuxfleurs.fr) auto-hébergé, miroité vers
-Cloudflare R2 et servi derrière le CDN. Un petit Worker route les chemins
+Côté stockage, la source de vérité est
+[l'Object Storage d'Infomaniak](https://www.infomaniak.com/en/hosting/public-cloud/object-storage),
+en Suisse, servi derrière le CDN de Cloudflare. Un petit Worker route les chemins
 `/<os>/*` vers les compartiments correspondants.
 
 ## Pourquoi ça compte

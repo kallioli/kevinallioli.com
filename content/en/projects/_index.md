@@ -6,13 +6,6 @@ description: "Open source projects by Kevin Allioli: signed cloud images for Ope
 seoTitle: "Open source projects"
 toolsTitle: "Tools"
 tools:
-  - title: "zabctl"
-    meta: "Rust · MIT · 2026"
-    icon: rust
-    text: "A Zabbix command-line client built to be driven by AI agents as well as people: short commands, TSV output, no secret ever printed."
-    cmd: "zabctl problems --severity high"
-    url: "https://github.com/kallioli/zabctl"
-    link: "kallioli/zabctl"
   - title: "swisstransfer-cli"
     meta: "Go · MIT · 2026"
     icon: go
